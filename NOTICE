@@ -1,0 +1,51 @@
+WinkLang (Open-Core Browser-Native Language Understanding Runtime)
+Copyright 2026 WinkLingo (https://winklingo.com)
+
+This product includes software and open weights developed by WinkLingo
+and licensed under the Apache License, Version 2.0.
+
+========================================================================
+Third-Party Open-Source & Open-Weight Attributions
+========================================================================
+
+1. Ettin Encoder 17M (`jhu-clsp/ettin-encoder-17m`)
+   - Upstream: Johns Hopkins University CLSP (ModernBERT architecture)
+   - License: MIT License
+   - Modifications: Fine-tuned on contrastive multi-word expression (MWE)
+     gold corpora and exported to Block-32 INT4 ONNX (`MatMulNBits` +
+     `GatherBlockQuantized`).
+
+2. ONNX Runtime (`microsoft/onnxruntime`) & Hugging Face Tokenizers
+   - `onnxruntime` / `onnxruntime-web`: MIT License
+   - `tokenizers`: Apache License, Version 2.0
+   - `numpy`: BSD-3-Clause License
+
+3. Browser Webpage Denoising Stack (Recommended Companion Libraries)
+   - `defuddle`: MIT License
+   - `@mozilla/readability`: Apache License, Version 2.0
+   - `trafilatura` (offline Python ETL): Apache License, Version 2.0
+
+4. Offline Teacher Baseline Reference (Evaluation Only — Not Bundled)
+   - `Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`: Apache License, Version 2.0
+   - Used strictly for offline A100 Wave 0 benchmarking and distillation
+     ablation; never bundled in the WinkLang runtime.
+
+5. Optional Local Speech Pronunciation Lane (Not Bundled; Referenced in COMPLIANCE.md)
+   - `k2-fsa/sherpa-onnx`: Apache License, Version 2.0
+   - `anyspeech/zipa-small-crctc-500k` (and base `300k` / `large-500k` / `noncausal-500k`):
+     Creative Commons Attribution 4.0 International (CC BY 4.0)
+     https://creativecommons.org/licenses/by/4.0/
+     Attribution: ZIPA authors (`anyspeech`). Any quantization or pruning
+     applied to base ZIPA checkpoints must be disclosed per CC BY 4.0.
+   - `mispeech/speechocean762` / OpenSLR SLR101:
+     CC BY 4.0 / Apache-2.0.
+     Citation: Junbo Zhang et al., "speechocean762: An Open-Source Non-native
+     English Speech Corpus For Pronunciation Assessment," Proc. Interspeech 2021.
+
+========================================================================
+Explicit Exclusions (Zero Copyleft / Zero Non-Commercial Contamination)
+========================================================================
+This distribution contains ZERO AGPL-licensed code or weights and ZERO
+CC-BY-NC / CC-BY-NC-SA artifacts. In particular, `OpenPronounce/wav2vec2-base-phones-en`
+(AGPL-3.0) and ZIPA noisy-student `-ns-` checkpoints (CC-BY-NC-SA-4.0) are
+permanently excluded. See `COMPLIANCE.md` for the full audit trail.

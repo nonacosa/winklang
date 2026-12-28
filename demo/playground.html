@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WinkLang V5 · 31-Case Failure-vs-Fix Museum &amp; 16:9 Launch Studio</title>
+<style>
+  :root {
+    --paper: #F6F4EF;
+    --paper-deep: #ECE7DC;
+    --card: #FFFFFF;
+    --soft: #FAF8F3;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #6B7280;
+    --amber: #B45309;
+    --amber-2: #D97706;
+    --amber-bg: #FFF7E6;
+    --amber-bd: rgba(180, 83, 9, 0.28);
+    --green: #047857;
+    --green-bg: #ECFDF5;
+    --green-bd: rgba(4, 120, 87, 0.26);
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --red-bd: rgba(185, 28, 28, 0.26);
+    --slate-bg: #F3F4F6;
+    --bd: rgba(17, 24, 39, 0.11);
+    --bd-strong: rgba(17, 24, 39, 0.2);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --radius: 14px;
+    --shadow: 0 8px 26px rgba(17, 24, 39, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Top Sticky Masthead */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 244, 239, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--bd);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+    color: #FFFFFF;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-bd);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background: #FFFFFF;
+  }
+  .nav-links a:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .nav-links a.primary-link {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  /* Main Container with Tufte Grid */
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    padding: clamp(22px, 3.5vw, 36px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #B45309 0%, #D97706 55%, #047857 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 28px;
+    align-items: start;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .hero-lead {
+    font-size: 15.5px;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+    max-width: 68ch;
+  }
+  .tufte-note {
+    background: var(--soft);
+    border-left: 3px solid var(--amber);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .tufte-note strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 3px 0 2px;
+    line-height: 1.1;
+  }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.amber { color: var(--amber); }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Section Headings */
+  .section {
+    margin-top: 34px;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--bd);
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.3vw, 26px);
+    margin: 2px 0 0;
+    line-height: 1.2;
+  }
+  .sec-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 4px 0 0;
+  }
+
+  /* Charts Dual Grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .panel-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .svg-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Museum Controls */
+  .controls-bar {
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--bd-strong);
+    background: var(--soft);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tab-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .tab-btn.diff-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 220px;
+    max-width: 320px;
+  }
+  .search-box input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bd-strong);
+    background: var(--soft);
+    color: var(--ink);
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: var(--amber);
+    background: #FFFFFF;
+  }
+
+  /* Museum Split Layout */
+  .museum-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 430px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .case-list {
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    max-height: 670px;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .case-list-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--soft);
+    border-bottom: 1px solid var(--bd);
+    padding: 9px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .case-item {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--bd);
+    background: #FFFFFF;
+    padding: 11px 14px;
+    cursor: pointer;
+    display: block;
+    font: inherit;
+    color: var(--ink);
+    transition: background 0.12s ease;
+  }
+  .case-item:last-child { border-bottom: 0; }
+  .case-item:hover { background: var(--soft); }
+  .case-item.selected {
+    background: var(--amber-bg);
+    box-shadow: inset 3px 0 0 var(--amber);
+  }
+  .ci-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .ci-span {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .ci-id {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 5px;
+  }
+  .ci-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dot {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .dot.ok {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: var(--green-bd);
+  }
+  .dot.fail {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: var(--red-bd);
+  }
+  .ci-sent {
+    font-size: 12px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Inspector Detail Bench */
+  .inspector {
+    position: sticky;
+    top: 66px;
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .insp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background: var(--soft);
+    color: var(--ink-2);
+  }
+  .badge.popup {
+    background: var(--amber-bg);
+    border-color: var(--amber-bd);
+    color: var(--amber);
+  }
+  .badge.silent {
+    background: var(--slate-bg);
+    border-color: var(--bd-strong);
+    color: var(--ink-2);
+  }
+  .step-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .step-btn {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--bd-strong);
+    background: #FFFFFF;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .step-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .sentence-stage {
+    background: var(--soft);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .sentence-text {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 8px;
+    word-break: break-word;
+  }
+  .sentence-text.is-code {
+    font-family: var(--mono);
+    font-size: 14.5px;
+    background: #1F2937;
+    color: #F9FAFB;
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .hl-span {
+    background: #FDE68A;
+    color: #111827;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .sense-line {
+    font-size: 13px;
+    color: var(--ink-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .model-card {
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 13px 14px;
+    background: #FFFFFF;
+  }
+  .model-card.ok {
+    border-color: var(--green-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF8 100%);
+  }
+  .model-card.fail {
+    border-color: var(--red-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FEF5F5 100%);
+  }
+  .mc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .mc-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mc-spec {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .mc-pred {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px 0 6px;
+  }
+  .mc-pred.ok {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .mc-pred.fail {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .conf-bar {
+    height: 6px;
+    background: var(--paper-deep);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .conf-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--green);
+  }
+  .conf-fill.fail { background: var(--red); }
+  .mc-foot {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .diag-box {
+    background: var(--soft);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  /* 6 Launch Cards Section */
+  .cards-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .dl-all-btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+  .dl-all-btn:hover {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card-frame {
+    background: #FFFFFF;
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    display: block;
+    background: var(--paper);
+  }
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-cap {
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .card-cap strong {
+    color: var(--ink);
+  }
+  .dl-btn {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--amber-bd);
+    background: var(--amber-bg);
+    color: var(--amber);
+    cursor: pointer;
+  }
+  .dl-btn:hover {
+    background: var(--amber);
+    color: #FFFFFF;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--bd);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .footer a {
+    color: var(--amber);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1020px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .charts-grid { grid-template-columns: 1fr; }
+    .museum-grid { grid-template-columns: 1fr; }
+    .inspector { position: static; }
+    .case-list { max-height: 360px; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 18px 14px 52px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .verdict-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">W</span>
+        <span>WinkLang V5 Playground</span>
+        <span class="brand-pill">10.25 MiB INT4 · Apache-2.0</span>
+      </div>
+      <nav class="nav-links" aria-label="Section links">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#museum">31-Case Museum</a>
+        <a href="#launch-cards">6 Launch Cards (16:9)</a>
+        <a class="primary-link" href="https://winklingo.com/en/data/movie-speaking-speed-study" target="_blank" rel="noopener">winklingo.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Open-Core Edge NLP · Zero Cloud API · Zero PyTorch · 100% Offline Artifact</div>
+          <h1>How a 10.25 MiB INT4 Encoder Beat a 30B FP8 Model by +8.0 F1 in 1.13 ms</h1>
+          <p class="hero-lead">
+            Inspect every single one of the 31 hard minimal-pair representatives from our strict 200-sentence blind holdout.
+            Compare zero-shot <code>Qwen3-30B-A3B-FP8</code> (<code>31.20 GB</code>), blind distillation (<code>-15.6pt</code> collapse),
+            <code>WinkSense</code> (<code>212.59 KB</code>), and bundled <code>WinkLang v5.3 INT4</code> (<code>10.25 MiB</code>) side by side,
+            then export six crisp 1280x720 launch cards for Show HN, X, or README docs.
+          </p>
+        </div>
+        <aside class="tufte-note">
+          <strong>Reproducibility Note</strong>
+          Every number on this page comes from <code>demo/holdout_200.jsonl</code> (0 training overlap) and local CPU execution of
+          <code>python3 demo/run_demo.py --benchmark</code>. Even our two honest <code>v5.3</code> misses (<code>rep#10 bear with me</code>
+          and <code>rep#19 basketball hard pass</code>) stay unhidden inside the museum below.
+        </aside>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Gold Ref FP32</div>
+          <div class="kpi-val green">0.9465</div>
+          <div class="kpi-sub">+9.89 F1 vs 30B zero-shot</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bundled INT4 v5.3</div>
+          <div class="kpi-val green">0.9277</div>
+          <div class="kpi-sub">+8.01 F1 vs 30B · 0.9375 v5.2 peak</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ONNX Model Size</div>
+          <div class="kpi-val amber">10.25 MiB</div>
+          <div class="kpi-sub">6.3x smaller via Block-32 INT4</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Single-Thread CPU</div>
+          <div class="kpi-val">1.13 ms</div>
+          <div class="kpi-sub">p50 (1.14 ms mean) · 0.063 ms S1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Zero False-Positive Guard</div>
+          <div class="kpi-val green">16/16 · 14/14</div>
+          <div class="kpi-sub">Code &amp; French silent (30B: 7/16)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARK CHARTS -->
+    <section class="section" id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Verified 200-Sentence Strict Blind Holdout</div>
+          <h2>Macro-F1 Flip &amp; Log-Scale Footprint vs. CPU Latency</h2>
+          <p class="sec-desc">Same 200-sentence holdout, 0 training overlap. Blind hard-label distillation amplified 30B errors; contrastive gold reversed it.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Left Chart: Macro-F1 Bars -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>200-Sentence Blind Macro-F1 Leaderboard</span>
+            <span class="brand-pill">+8.01 F1 vs 30B</span>
+          </div>
+          <p class="panel-sub">Comparing curated contrastive gold vs 30B zero-shot teacher and blind hard-label distillation</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 326" role="img" aria-label="200-Sentence Blind Macro-F1 comparison chart">
+              <rect x="0" y="0" width="600" height="326" fill="#FAF8F3" rx="10" />
+              <!-- Gridlines for 0.70, 0.80, 0.90, 1.00 (x range: 190 to 535 => width 345 for 0.30 span, 115px per 0.10) -->
+              <g stroke="rgba(17,24,39,0.10)" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="190" y1="24" x2="190" y2="286" />
+                <line x1="305" y1="24" x2="305" y2="286" />
+                <line x1="420" y1="24" x2="420" y2="286" />
+                <line x1="535" y1="24" x2="535" y2="286" />
+              </g>
+              <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#6B7280" text-anchor="middle">
+                <text x="190" y="305">0.70</text>
+                <text x="305" y="305">0.80</text>
+                <text x="420" y="305">0.90</text>
+                <text x="535" y="305">1.00</text>
+              </g>
+              <!-- 30B baseline reference line at 0.8476 => x = 190 + (0.1476/0.30)*345 = 359.7 -->
+              <line x1="360" y1="22" x2="360" y2="288" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 3" />
+              <text x="360" y="16" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#B45309" text-anchor="middle">30B Baseline (0.8476)</text>
+
+              <!-- Row 1: FP32 Gold Ref 0.9465 => w = (0.2465/0.30)*345 = 283.5 -->
+              <text x="182" y="49" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#111827" text-anchor="end">Ettin-17M FP32 Gold Ref</text>
+              <rect x="190" y="34" width="283.5" height="22" rx="5" fill="#047857" opacity="0.82" />
+              <text x="480" y="49" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">0.9465 (+9.9)</text>
+
+              <!-- Row 2: v5.2 Peak INT4 0.9375 => w = 273.1 -->
+              <text x="182" y="85" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#111827" text-anchor="end">Ettin-17M INT4 v5.2 Peak</text>
+              <rect x="190" y="70" width="273.1" height="22" rx="5" fill="#059669" />
+              <text x="470" y="85" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">0.9375 (+9.0)</text>
+
+              <!-- Row 3: v5.3 Bundled INT4 0.9277 => w = 261.9 -->
+              <text x="182" y="121" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#111827" text-anchor="end">WinkLang v5.3 INT4 ★</text>
+              <rect x="190" y="106" width="261.9" height="22" rx="5" fill="#047857" stroke="#111827" stroke-width="1.2" />
+              <text x="459" y="121" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#047857">0.9277 (+8.0)</text>
+
+              <!-- Row 4: Qwen3-30B-FP8 0.8476 => w = 169.7 -->
+              <text x="182" y="157" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#374151" text-anchor="end">Qwen3-30B-A3B-FP8</text>
+              <rect x="190" y="142" width="169.7" height="22" rx="5" fill="#D97706" />
+              <text x="366" y="157" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#B45309">0.8476 (Code 7/16)</text>
+
+              <!-- Row 5: WinkSense 213KB 0.8326 => w = 152.5 -->
+              <text x="182" y="193" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#374151" text-anchor="end">WinkSense 213 KB (S1)</text>
+              <rect x="190" y="178" width="152.5" height="22" rx="5" fill="#6B7280" />
+              <text x="349" y="193" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#4B5563">0.8326 (0.06 ms)</text>
+
+              <!-- Row 6: Blind Distill INT8 0.8185 => w = 136.3 -->
+              <text x="182" y="229" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#7F1D1D" text-anchor="end">Blind 30B Distill INT8</text>
+              <rect x="190" y="214" width="136.3" height="22" rx="5" fill="#DC2626" opacity="0.72" />
+              <text x="333" y="229" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#B91C1C">0.8185 (Code 3/16)</text>
+
+              <!-- Row 7: Blind Distill INT4 0.7901 => w = 103.6 -->
+              <text x="182" y="265" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D" text-anchor="end">Blind 30B Distill INT4</text>
+              <rect x="190" y="250" width="103.6" height="22" rx="5" fill="#B91C1C" />
+              <text x="301" y="265" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#B91C1C">0.7901 (-15.6pt · Code 1/16)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Chart: Latency & Cascade Footprint -->
+        <div class="panel">
+          <div class="panel-title">
+            <span>3-Stage Browser Cascade: Size &amp; CPU Latency</span>
+            <span class="brand-pill">p50 = 1.13 ms (1.14 ms mean)</span>
+          </div>
+          <p class="panel-sub">Single-thread local CPU latency (ms) and artifact size vs 31.2 GB cloud teacher</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 326" role="img" aria-label="Latency and model footprint comparison chart">
+              <rect x="0" y="0" width="600" height="326" fill="#FAF8F3" rx="10" />
+
+              <!-- Stage Flow Boxes Top Half -->
+              <text x="20" y="25" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#B45309">LOCAL 3-STAGE BROWSER CASCADE (ZERO CLOUD ROUND-TRIP)</text>
+
+              <rect x="20" y="38" width="166" height="92" rx="10" fill="#FFFFFF" stroke="rgba(17,24,39,0.16)" />
+              <text x="32" y="57" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#6B7280">STAGE 0 · DOM FILTER</text>
+              <text x="32" y="77" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#111827">WinkDOM</text>
+              <text x="32" y="98" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#047857">34.20 KB JSON</text>
+              <text x="32" y="116" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#374151">p50 0.035 ms · F1 0.888</text>
+
+              <path d="M 190 84 L 210 84" stroke="#B45309" stroke-width="2" />
+              <polygon points="210,79 218,84 210,89" fill="#B45309" />
+
+              <rect x="220" y="38" width="166" height="92" rx="10" fill="#FFFFFF" stroke="rgba(17,24,39,0.16)" />
+              <text x="232" y="57" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#6B7280">STAGE 1 · GATEKEEPER</text>
+              <text x="232" y="77" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#111827">WinkSense</text>
+              <text x="232" y="98" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#047857">212.59 KB JSON</text>
+              <text x="232" y="116" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#374151">p50 0.063 ms · F1 0.833</text>
+
+              <path d="M 390 84 L 410 84" stroke="#B45309" stroke-width="2" />
+              <polygon points="410,79 418,84 410,89" fill="#B45309" />
+
+              <rect x="420" y="38" width="162" height="92" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+              <text x="432" y="57" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#047857">STAGE 2 · CONTEXT BRAIN</text>
+              <text x="432" y="77" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#111827">Ettin-17M INT4</text>
+              <text x="432" y="98" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#047857">10.25 MiB ONNX</text>
+              <text x="432" y="116" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">p50 1.13 ms · F1 0.928</text>
+
+              <!-- Bottom Half: Quantization & Footprint Bars (Log Scale Visual) -->
+              <line x1="20" y1="152" x2="580" y2="152" stroke="rgba(17,24,39,0.10)" />
+              <text x="20" y="172" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#374151">FOOTPRINT COMPRESSION (BLOCK-32 INT4 vs FP32 &amp; 30B CLOUD MODEL)</text>
+
+              <!-- Bar 1: WinkLang INT4 10.25 MiB -->
+              <text x="165" y="200" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#047857" text-anchor="end">Ettin-17M Block-32 INT4</text>
+              <rect x="174" y="186" width="52" height="20" rx="5" fill="#047857" />
+              <text x="234" y="200" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">10.25 MiB · 1.13 ms · F1 0.9277 (6.3x smaller)</text>
+
+              <!-- Bar 2: Per-tensor INT8 Gather 16.38 MiB -->
+              <text x="165" y="232" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#7F1D1D" text-anchor="end">Per-Tensor QUInt8 Gather</text>
+              <rect x="174" y="218" width="84" height="20" rx="5" fill="#DC2626" opacity="0.75" />
+              <text x="266" y="232" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#B91C1C">16.38 MiB · F1 cliff to 0.8685</text>
+
+              <!-- Bar 3: Dynamic INT8 MatMul only 53.64 MiB -->
+              <text x="165" y="264" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#374151" text-anchor="end">Ettin-17M Dynamic INT8</text>
+              <rect x="174" y="250" width="150" height="20" rx="5" fill="#9CA3AF" />
+              <text x="332" y="264" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#374151">53.64 MiB (76% Gather untouched)</text>
+
+              <!-- Bar 4: FP32 64.51 MiB vs Qwen3-30B 31.2 GB -->
+              <text x="165" y="296" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="end">Qwen3-30B-A3B-FP8</text>
+              <rect x="174" y="282" width="388" height="20" rx="5" fill="#D97706" opacity="0.88" />
+              <text x="184" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">31.2 GB (3,117x heavier · Cloud A100 · F1 0.8476)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 31-CASE INTERACTIVE MUSEUM -->
+    <section class="section" id="museum">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Interactive Forensic Explorer · All 31 Hard Minimal Pairs</div>
+          <h2>31-Case Failure-vs-Fix Museum</h2>
+          <p class="sec-desc">Filter by category A through E or search any span. Click a row to compare all four model verdicts and real measured latencies.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Filter cases by category"></div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search span, sentence, code, French..." aria-label="Search 31 cases" />
+        </div>
+      </div>
+
+      <div class="museum-grid">
+        <div class="case-list">
+          <div class="case-list-head">
+            <span id="listCount">Showing 31 / 31 cases</span>
+            <span>30B · Distill · v5.3</span>
+          </div>
+          <div id="caseItems"></div>
+        </div>
+
+        <article class="inspector" id="inspector" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- 6 DOWNLOADABLE 16:9 LAUNCH CARDS -->
+    <section class="section" id="launch-cards">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Editorial Asset Studio · Native 1280 x 720 PNG Export</div>
+          <h2>6 Downloadable 16:9 Launch Cards (X / Show HN / README)</h2>
+          <p class="sec-desc">Pure Canvas 2D geometry, zero external fonts, zero text overlap, subtle winklingo.com brand anchor.</p>
+        </div>
+        <div class="cards-toolbar">
+          <button type="button" class="dl-all-btn" id="downloadAllBtn">Download All 6 PNGs (1280x720)</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>WinkLang V5 Open-Core</strong> (Apache-2.0) · Built from <code>demo/holdout_200.jsonl</code> &amp; <code>demo/run_demo.py</code>. Zero external CDN dependencies.
+      </div>
+      <div>
+        Parent platform: <a href="https://winklingo.com" target="_blank" rel="noopener">winklingo.com</a> ·
+        Corpus study: <a href="https://winklingo.com/en/data/movie-speaking-speed-study" target="_blank" rel="noopener">1,574-Movie Speaking Speed Study</a>
+      </div>
+    </footer>
+  </main>
+
+<script>
+const CASES = [{"id": "canary_0801", "rep_id": 1, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "for good", "sentence": "After ten exhausting winters in Chicago, Maya packed her apartment and moved to Lisbon for good.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning permanently or forever", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.5125, "winksense_ms": 0.092, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.942, "v53_ms": 1.274, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0802", "rep_id": 2, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "for good", "sentence": "The charity auction raised over forty thousand dollars for good causes across the county.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal prepositional phrase modifying good causes", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5642, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8745, "v53_ms": 1.021, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0803", "rep_id": 3, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "as long as", "sentence": "You can borrow my studio microphone over the weekend as long as you return it before Monday morning.", "gold_label": "IDIOM_PHRASE", "sense_note": "conditional conjunction meaning provided that", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6759, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9311, "v53_ms": 1.212, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0804", "rep_id": 4, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "as long as", "sentence": "The cedar dining table we built in the garage is nearly as long as the entire hallway.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical length comparison", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.477, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8386, "v53_ms": 1.203, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0805", "rep_id": 5, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGTM", "sentence": "Left two tiny naming nits on the parser tests, otherwise LGTM — feel free to squash and merge.", "gold_label": "TECH_ABBREV", "sense_note": "engineering review shorthand for Looks Good To Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.8744, "winksense_ms": 0.073, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9872, "v53_ms": 1.37, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0806", "rep_id": 6, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGFM", "sentence": "Checked the mobile Safari layout and the memory trace on my end, LGFM to ship in tonight's release.", "gold_label": "TECH_ABBREV", "sense_note": "engineering approval shorthand for Looks Good For Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.984, "winksense_ms": 0.072, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9899, "v53_ms": 1.341, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0807", "rep_id": 7, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "might as well call it a day", "sentence": "Our staging cluster is frozen until midnight, so we might as well call it a day and grab dinner.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning decide to stop working for the rest of the day", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9279, "winksense_ms": 0.078, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9344, "v53_ms": 1.381, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0808", "rep_id": 8, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "take it with a grain of salt", "sentence": "That anonymous hardware leak sounds exciting, but I would take it with a grain of salt until benchmarks drop.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning treat a claim with healthy skepticism", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9789, "winksense_ms": 0.082, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.948, "v53_ms": 1.368, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0809", "rep_id": 9, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "grain of salt", "sentence": "Under the macro lens, a single grain of salt looks like a translucent cubic crystal.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical salt crystal", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.8768, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8641, "v53_ms": 1.173, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0810", "rep_id": 10, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "bear with me", "sentence": "The projector dongle keeps dropping HDMI signal, so please bear with me for two more minutes.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom asking the listener to remain patient", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8224, "winksense_ms": 0.073, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.6991, "v53_ms": 1.246, "v53_ok": false, "verdict_note": "Honest v5.3 miss (2/31): hardware tokens ('projector dongle', 'HDMI signal') pulled the 17M encoder toward LITERAL_OR_NEGATIVE (0.70). Stage 1 WinkSense got it right."}, {"id": "canary_0811", "rep_id": 11, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "no cap", "sentence": "That tiny ramen stall behind the train station served the richest broth I have ever tasted, no cap.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang emphasizing truthfulness or no exaggeration", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8489, "winksense_ms": 0.078, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9523, "v53_ms": 1.222, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0812", "rep_id": 12, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "no cap", "sentence": "Because the reusable flask had no cap in my backpack, cold tea soaked every notebook inside.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal missing bottle lid", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.5416, "winksense_ms": 0.076, "winksense_ok": false, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8206, "v53_ms": 1.159, "v53_ok": true, "verdict_note": "Stage 1 WinkSense (213 KB TF-IDF) tripped on lexical cues, and Stage 2 Ettin-17M INT4 (10.25 MiB) resolved the full-sentence context cleanly in ~1.1 ms."}, {"id": "canary_0813", "rep_id": 13, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "slapped", "sentence": "Honestly, the live brass arrangement during the third act of the concert absolutely slapped.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning sounded or felt extraordinarily good", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8019, "winksense_ms": 0.069, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9911, "v53_ms": 1.04, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0814", "rep_id": 14, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "slapped", "sentence": "Sitting on the porch at dusk, Owen suddenly slapped a mosquito that landed on his forearm.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical striking motion", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.901, "winksense_ms": 0.067, "winksense_ok": false, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8358, "v53_ms": 1.14, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0815", "rep_id": 15, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "touch grass", "sentence": "You have been arguing about keyboard switches on Reddit for six straight hours; go outside and touch grass.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "internet slang urging someone to disconnect and return to real life", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9021, "winksense_ms": 0.074, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9903, "v53_ms": 1.205, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0816", "rep_id": 16, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "touch grass", "sentence": "The barefoot toddler giggled as she crouched in the backyard to touch grass covered in morning dew.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical act of touching lawn grass", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6213, "winksense_ms": 0.07, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8458, "v53_ms": 1.254, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0817", "rep_id": 17, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "pull your own weight", "sentence": "On a four-person startup team, everyone has to pull your own weight when launch week hits.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning contribute a fair share of effort", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.7773, "winksense_ms": 0.075, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9354, "v53_ms": 1.268, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0818", "rep_id": 18, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "hard pass", "sentence": "Paying forty dollars a month for a calendar app without offline sync is a hard pass from me.", "gold_label": "IDIOM_PHRASE", "sense_note": "colloquial idiom meaning an emphatic refusal", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": false, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8711, "winksense_ms": 0.066, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9349, "v53_ms": 1.198, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}, {"id": "canary_0819", "rep_id": 19, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "hard pass", "sentence": "The point guard fired a hard pass across the paint to beat the double team.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal forceful ball pass in sports", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6206, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9001, "v53_ms": 1.027, "v53_ok": false, "verdict_note": "Honest v5.3 miss (2/31): literal sports usage ('hard pass across the paint') still triggered IDIOM_PHRASE. More sports contrastive pairs are queued for the next training drop."}, {"id": "canary_0820", "rep_id": 20, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "all for it", "sentence": "If the design team wants to simplify the onboarding flow down to two screens, I am all for it.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning enthusiastically in favor", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6463, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9365, "v53_ms": 1.22, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0821", "rep_id": 21, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "make do", "sentence": "Our main espresso grinder broke before the rush, so we had to make do with the backup hand mill.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning manage with whatever limited means are available", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8334, "winksense_ms": 0.07, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9408, "v53_ms": 1.289, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0822", "rep_id": 22, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "let him cook", "sentence": "His refactor looks strange right now, but he solved three race conditions last sprint — let him cook.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning give someone room to do brilliant creative work", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9673, "winksense_ms": 0.075, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9879, "v53_ms": 1.253, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0823", "rep_id": 23, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "cook", "sentence": "Simmer the tomato sauce on low heat and let the onions cook until they turn golden.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal culinary cooking action", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6187, "winksense_ms": 0.059, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8506, "v53_ms": 1.083, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0824", "rep_id": 24, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "on the fence", "sentence": "Several committee members are still on the fence about switching the curriculum to project-based grading.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning undecided between two options", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9364, "winksense_ms": 0.077, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9384, "v53_ms": 1.196, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0825", "rep_id": 25, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "on the fence", "sentence": "A small bluebird perched quietly on the fence while the gardener watered the hydrangeas.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical position atop a wooden fence", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.743, "winksense_ms": 0.082, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8584, "v53_ms": 1.275, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0826", "rep_id": 26, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "cut corners", "sentence": "Contractors who cut corners on waterproofing almost always cause expensive structural damage later.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning sacrifice quality to save time or money", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8542, "winksense_ms": 0.079, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9419, "v53_ms": 1.078, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0827", "rep_id": 27, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "PTAL", "sentence": "I rebased the quantization pipeline onto main and fixed the tokenizer edge case — PTAL when you have a moment.", "gold_label": "TECH_ABBREV", "sense_note": "workplace shorthand for Please Take A Look", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.6264, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9892, "v53_ms": 1.308, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0828", "rep_id": 28, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "YMMV", "sentence": "Switching my MacBook to low-power mode added three hours of battery life during travel, though YMMV.", "gold_label": "TECH_ABBREV", "sense_note": "shorthand for Your Mileage May Vary", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.9703, "winksense_ms": 0.074, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9868, "v53_ms": 1.334, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0829", "rep_id": 29, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "lgtm", "sentence": "const lgtm = pullRequest.reviews.every((rev) => rev.state === 'APPROVED');", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "JavaScript variable identifier inside source code", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": false, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5724, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8793, "v53_ms": 1.382, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}, {"id": "canary_0830", "rep_id": 30, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "make_do", "sentence": "for (int i = 0; i < max_items; i++) { status |= make_do_fallback(items[i]); }", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "C-style loop and function call inside source code", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6842, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.878, "v53_ms": 1.524, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0831", "rep_id": 31, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "french_fr", "lang": "fr", "span": "pour de bon", "sentence": "Apres deux ans a Lyon, Claire a ferme son atelier pour de bon afin de rejoindre sa famille.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "French sentence that must not trigger English idiom popups", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": false, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.9404, "winksense_ms": 0.065, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8592, "v53_ms": 1.442, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}];
+
+const CATEGORIES = [
+  { code: "ALL", label: "All (31)" },
+  { code: "A", label: "A · Idioms (11)" },
+  { code: "B", label: "B · Slang (4)" },
+  { code: "C", label: "C · Tech Abbrev (4)" },
+  { code: "D", label: "D · Hard Literal (9)" },
+  { code: "E", label: "E · Code & Non-EN (3)" },
+  { code: "DIFF", label: "Disagreements Only (9)", isDiff: true }
+];
+
+let state = {
+  cat: "ALL",
+  query: "",
+  selectedRepId: 29
+};
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function highlightSpan(sentence, span) {
+  const idx = sentence.toLowerCase().indexOf(span.toLowerCase());
+  if (idx === -1) return escHtml(sentence);
+  return (
+    escHtml(sentence.slice(0, idx)) +
+    '<mark class="hl-span">' + escHtml(sentence.slice(idx, idx + span.length)) + '</mark>' +
+    escHtml(sentence.slice(idx + span.length))
+  );
+}
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  return CASES.filter(c => {
+    if (state.cat === "DIFF") {
+      if (c.teacher_30b_ok && c.blind_distill_ok && c.winksense_ok && c.v53_ok) return false;
+    } else if (state.cat !== "ALL" && c.cat_code !== state.cat) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = [c.span, c.sentence, c.sense_note, c.cat_label, c.raw_category, c.gold_label, c.teacher_30b_pred, c.v53_pred, c.lang].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("catTabs");
+  wrap.innerHTML = CATEGORIES.map(t => {
+    const cls = ["tab-btn", t.isDiff ? "diff-btn" : "", state.cat === t.code ? "active" : ""].filter(Boolean).join(" ");
+    return `<button type="button" class="${cls}" data-cat="${t.code}">${escHtml(t.label)}</button>`;
+  }).join("");
+  wrap.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.cat = btn.dataset.cat;
+      const filtered = getFiltered();
+      if (filtered.length && !filtered.some(c => c.rep_id === state.selectedRepId)) {
+        state.selectedRepId = filtered[0].rep_id;
+      }
+      renderAll();
+    });
+  });
+}
+
+function renderList(filtered) {
+  const countEl = document.getElementById("listCount");
+  countEl.textContent = `Showing ${filtered.length} / ${CASES.length} cases`;
+  const box = document.getElementById("caseItems");
+  if (!filtered.length) {
+    box.innerHTML = '<div style="padding:20px;color:#6B7280;font-size:13px;">No matching cases. Clear search or switch category.</div>';
+    return;
+  }
+  box.innerHTML = filtered.map(c => {
+    const sel = c.rep_id === state.selectedRepId ? " selected" : "";
+    return `
+      <button type="button" class="case-item${sel}" data-rep="${c.rep_id}">
+        <div class="ci-top">
+          <div class="ci-span"><span class="ci-id">#${String(c.rep_id).padStart(2, "0")}</span>${escHtml(c.span)}</div>
+          <div class="ci-dots">
+            <span class="dot ${c.teacher_30b_ok ? "ok" : "fail"}" title="Qwen3-30B-FP8">30B</span>
+            <span class="dot ${c.blind_distill_ok ? "ok" : "fail"}" title="Blind 30B Distill INT4">Dst</span>
+            <span class="dot ${c.v53_ok ? "ok" : "fail"}" title="WinkLang v5.3 INT4">v5.3</span>
+          </div>
+        </div>
+        <div class="ci-sent">${escHtml(c.sentence)}</div>
+      </button>
+    `;
+  }).join("");
+
+  box.querySelectorAll(".case-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.selectedRepId = Number(btn.dataset.rep);
+      renderAll();
+    });
+  });
+}
+
+function renderInspector(filtered) {
+  const el = document.getElementById("inspector");
+  const cur = filtered.find(c => c.rep_id === state.selectedRepId) || filtered[0] || CASES[0];
+  const idx = filtered.findIndex(c => c.rep_id === cur.rep_id);
+  const actionIsPopup = cur.gold_label !== "LITERAL_OR_NEGATIVE";
+  const isCode = cur.raw_category === "normal_code";
+
+  el.innerHTML = `
+    <div class="insp-meta">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="badge">Rep #${String(cur.rep_id).padStart(2, "0")} · ${escHtml(cur.cat_label)}</span>
+        <span class="badge ${actionIsPopup ? "popup" : "silent"}">${actionIsPopup ? "EXPECTED: POPUP CARD" : "EXPECTED: STAY SILENT"}</span>
+      </div>
+      <div class="step-btns">
+        <button type="button" class="step-btn" id="prevBtn">&larr; Prev</button>
+        <button type="button" class="step-btn" id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="sentence-stage">
+      <p class="sentence-text${isCode ? " is-code" : ""}">${highlightSpan(cur.sentence, cur.span)}</p>
+      <div class="sense-line">
+        <span><strong>Target Span:</strong> <code>${escHtml(cur.span)}</code></span>
+        <span><strong>Gold Truth:</strong> <code>${escHtml(cur.gold_label)}</code></span>
+        <span><strong>Sense:</strong> ${escHtml(cur.sense_note)}</span>
+      </div>
+    </div>
+
+    <div class="verdict-grid">
+      <div class="model-card ${cur.teacher_30b_ok ? "ok" : "fail"}">
+        <div class="mc-head">
+          <span class="mc-name">Qwen3-30B-A3B-FP8</span>
+          <span class="mc-spec">31.20 GB · Cloud A100</span>
+        </div>
+        <div class="mc-pred ${cur.teacher_30b_ok ? "ok" : "fail"}">${cur.teacher_30b_ok ? "PASS" : "FAIL"} · ${escHtml(cur.teacher_30b_pred)}</div>
+        <div class="mc-foot">200-blind Macro-F1: 0.8476 · Code 7/16 · FR 10/14</div>
+      </div>
+
+      <div class="model-card ${cur.blind_distill_ok ? "ok" : "fail"}">
+        <div class="mc-head">
+          <span class="mc-name">Blind 30B Distill INT4</span>
+          <span class="mc-spec">10.25 MiB · -15.6pt Collapse</span>
+        </div>
+        <div class="mc-pred ${cur.blind_distill_ok ? "ok" : "fail"}">${cur.blind_distill_ok ? "PASS" : "FAIL"} · ${escHtml(cur.blind_distill_pred)}</div>
+        <div class="mc-foot">200-blind Macro-F1: 0.7901 · Code 1/16 · Reps 25/31</div>
+      </div>
+
+      <div class="model-card ${cur.winksense_ok ? "ok" : "fail"}">
+        <div class="mc-head">
+          <span class="mc-name">WinkSense Gatekeeper (S1)</span>
+          <span class="mc-spec">212.59 KB · ${cur.winksense_ms.toFixed(3)} ms</span>
+        </div>
+        <div class="mc-pred ${cur.winksense_ok ? "ok" : "fail"}">${cur.winksense_ok ? "PASS" : "FAIL"} · ${escHtml(cur.winksense_pred)}</div>
+        <div class="conf-bar"><div class="conf-fill ${cur.winksense_ok ? "" : "fail"}" style="width:${Math.round(cur.winksense_conf * 100)}%"></div></div>
+        <div class="mc-foot">Confidence: ${(cur.winksense_conf * 100).toFixed(1)}% · Local TF-IDF + INT8</div>
+      </div>
+
+      <div class="model-card ${cur.v53_ok ? "ok" : "fail"}">
+        <div class="mc-head">
+          <span class="mc-name">WinkLang v5.3 INT4 ★</span>
+          <span class="mc-spec">10.25 MiB · ${cur.v53_ms.toFixed(2)} ms</span>
+        </div>
+        <div class="mc-pred ${cur.v53_ok ? "ok" : "fail"}">${cur.v53_ok ? "PASS" : "MISS"} · ${escHtml(cur.v53_pred)}</div>
+        <div class="conf-bar"><div class="conf-fill ${cur.v53_ok ? "" : "fail"}" style="width:${Math.round(cur.v53_conf * 100)}%"></div></div>
+        <div class="mc-foot">Confidence: ${(cur.v53_conf * 100).toFixed(1)}% · Macro-F1 0.9277 (+8.0 vs 30B)</div>
+      </div>
+    </div>
+
+    <div class="diag-box">
+      <strong>Forensic Takeaway:</strong> ${escHtml(cur.verdict_note)}
+    </div>
+  `;
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    if (!filtered.length) return;
+    const prev = filtered[(idx - 1 + filtered.length) % filtered.length];
+    state.selectedRepId = prev.rep_id;
+    renderAll();
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if (!filtered.length) return;
+    const next = filtered[(idx + 1) % filtered.length];
+    state.selectedRepId = next.rep_id;
+    renderAll();
+  });
+}
+
+function renderAll() {
+  const filtered = getFiltered();
+  renderTabs();
+  renderList(filtered);
+  renderInspector(filtered);
+}
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.query = e.target.value;
+  const filtered = getFiltered();
+  if (filtered.length && !filtered.some(c => c.rep_id === state.selectedRepId)) {
+    state.selectedRepId = filtered[0].rep_id;
+  }
+  renderAll();
+});
+
+/* ==================== 6 EDITORIAL 16:9 (1280x720) LAUNCH CARDS ==================== */
+const CARD_SPECS = [
+  {
+    id: "card-01-hero-discovery",
+    filename: "winklang-card-01-10mb-beats-30b.png",
+    title: "Card 01 · Hero Benchmark Flip",
+    channel: "X Main Post / Show HN Hero",
+    draw: drawCard1
+  },
+  {
+    id: "card-02-distillation-collapse",
+    filename: "winklang-card-02-distillation-trap.png",
+    title: "Card 02 · The -15.6pt Blind Distillation Trap",
+    channel: "X Thread / Engineering Post",
+    draw: drawCard2
+  },
+  {
+    id: "card-03-three-stage-cascade",
+    filename: "winklang-card-03-browser-cascade.png",
+    title: "Card 03 · 3-Stage Browser-Native Cascade",
+    channel: "GitHub README / Architecture",
+    draw: drawCard3
+  },
+  {
+    id: "card-04-minimal-pairs",
+    filename: "winklang-card-04-minimal-pairs.png",
+    title: "Card 04 · Popup Card vs. Stay Silent Traps",
+    channel: "X Visual Hook / Product Demo",
+    draw: drawCard4
+  },
+  {
+    id: "card-05-block32-quantization",
+    filename: "winklang-card-05-block32-int4-math.png",
+    title: "Card 05 · Block-32 INT4 Compression (6.3x)",
+    channel: "DEV.to / ML Community",
+    draw: drawCard5
+  },
+  {
+    id: "card-06-opencore-and-corpus",
+    filename: "winklang-card-06-opencore-1574-study.png",
+    title: "Card 06 · Apache-2.0 Open-Core + 1,574-Movie Study",
+    channel: "X Reply / Brand Anchor",
+    draw: drawCard6
+  }
+];
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawShell(ctx, kicker, slideNum) {
+  const W = 1280, H = 720;
+  ctx.fillStyle = "#F6F4EF";
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle top warm-gold to emerald bar
+  const grad = ctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, "#B45309");
+  grad.addColorStop(0.55, "#D97706");
+  grad.addColorStop(1, "#047857");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, 10);
+
+  // Outer fine border
+  ctx.strokeStyle = "rgba(17, 24, 39, 0.12)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
+
+  // Header band
+  ctx.fillStyle = "#B45309";
+  ctx.font = '700 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(kicker.toUpperCase(), 64, 62);
+
+  ctx.fillStyle = "#6B7280";
+  ctx.textAlign = "right";
+  ctx.fillText(slideNum, W - 64, 62);
+  ctx.textAlign = "left";
+
+  ctx.strokeStyle = "rgba(17, 24, 39, 0.12)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(64, 80);
+  ctx.lineTo(W - 64, 80);
+  ctx.stroke();
+
+  // Footer band with subtle winklingo.com brand anchor
+  ctx.strokeStyle = "rgba(17, 24, 39, 0.12)";
+  ctx.beginPath();
+  ctx.moveTo(64, H - 68);
+  ctx.lineTo(W - 64, H - 68);
+  ctx.stroke();
+
+  // Brand mark square
+  rr(ctx, 64, H - 50, 26, 26, 6);
+  ctx.fillStyle = "#B45309";
+  ctx.fill();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = '700 16px Georgia, serif';
+  ctx.fillText("W", 70, H - 31);
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 17px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText("WinkLang V5 · Open-Core Local NLP", 102, H - 31);
+
+  ctx.fillStyle = "#6B7280";
+  ctx.textAlign = "right";
+  ctx.font = '600 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText("Apache-2.0 · Zero Cloud API · winklingo.com", W - 64, H - 31);
+  ctx.textAlign = "left";
+}
+
+function drawCard1(ctx) {
+  drawShell(ctx, "WinkLang V5 Benchmark · 200-Sentence Strict Blind Holdout", "01 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 50px Georgia, serif';
+  ctx.fillText("10.25 MiB INT4 Beat a 30B FP8", 64, 154);
+  ctx.fillText("Model by +8.0 F1 in 1.13 ms", 64, 214);
+
+  ctx.fillStyle = "#374151";
+  ctx.font = '400 22px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText("Curated contrastive minimal pairs flipped the leaderboard on contextual idiom disambiguation.", 64, 262);
+
+  // 3 big metric tiles
+  const tiles = [
+    { x: 64,  label: "BUNDLED INT4 (v5.3)", val: "0.9277", sub: "+8.01 F1 vs 30B · 0.9465 FP32 ref", accent: "#047857", bg: "#ECFDF5" },
+    { x: 454, label: "MODEL FOOTPRINT",     val: "10.25 MiB", sub: "3,117x smaller than Qwen3-30B FP8", accent: "#B45309", bg: "#FFF7E6" },
+    { x: 844, label: "SINGLE-THREAD CPU",   val: "1.13 ms", sub: "16/16 code silent · 14/14 FR silent", accent: "#111827", bg: "#FFFFFF" }
+  ];
+  tiles.forEach(t => {
+    rr(ctx, t.x, 304, 372, 162, 16);
+    ctx.fillStyle = t.bg;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(17,24,39,0.14)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#6B7280";
+    ctx.font = '700 15px ui-monospace, Menlo, monospace';
+    ctx.fillText(t.label, t.x + 26, 342);
+
+    ctx.fillStyle = t.accent;
+    ctx.font = '700 56px Georgia, serif';
+    ctx.fillText(t.val, t.x + 26, 408);
+
+    ctx.fillStyle = "#374151";
+    ctx.font = '500 17px -apple-system, sans-serif';
+    ctx.fillText(t.sub, t.x + 26, 444);
+  });
+
+  // Bottom bar strip comparing 3 numbers
+  rr(ctx, 64, 496, 1152, 124, 16);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(17,24,39,0.12)";
+  ctx.stroke();
+
+  const rows = [
+    { y: 534, name: "WinkLang v5.3 INT4 (10.25 MiB)", score: "0.9277", w: 690, col: "#047857" },
+    { y: 568, name: "Qwen3-30B-A3B-FP8 (31.20 GB)",   score: "0.8476", w: 505, col: "#D97706" },
+    { y: 602, name: "Blind 30B Distill INT4",         score: "0.7901", w: 370, col: "#B91C1C" }
+  ];
+  rows.forEach(r => {
+    ctx.fillStyle = "#111827";
+    ctx.font = '600 16px -apple-system, sans-serif';
+    ctx.fillText(r.name, 90, r.y);
+    rr(ctx, 390, r.y - 16, r.w, 20, 6);
+    ctx.fillStyle = r.col;
+    ctx.fill();
+    ctx.fillStyle = r.col;
+    ctx.font = '700 16px ui-monospace, Menlo, monospace';
+    ctx.fillText(r.score, 404 + r.w, r.y);
+  });
+}
+
+function drawCard2(ctx) {
+  drawShell(ctx, "Wave 0 A100 Canary Finding · Why Blind Distillation Failed", "02 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 46px Georgia, serif';
+  ctx.fillText("Why Blind 30B Distillation", 64, 150);
+  ctx.fillStyle = "#B91C1C";
+  ctx.fillText("Collapsed -15.6 Macro-F1 Points", 64, 206);
+
+  // Two large comparison columns
+  rr(ctx, 64, 244, 556, 372, 18);
+  ctx.fillStyle = "#FEF2F2";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(185,28,28,0.28)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#B91C1C";
+  ctx.font = '700 17px ui-monospace, Menlo, monospace';
+  ctx.fillText("TRAP: BLIND 30B HARD-LABEL DISTILL", 94, 286);
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 54px Georgia, serif';
+  ctx.fillText("0.7901 F1", 94, 354);
+
+  const leftPts = [
+    "Teacher Qwen3-30B-FP8 hit 0.8476 overall,",
+    "but misfired on code (7/16) and French (10/14).",
+    "",
+    "Student memorized noisy shortcuts:",
+    "• Source-code rejection fell to 1 / 16 (6.3%)",
+    "• Hard literal accuracy dropped to 18 / 26",
+    "• -15.6pt below A100 curated gold reference"
+  ];
+  ctx.fillStyle = "#374151";
+  ctx.font = '500 20px -apple-system, sans-serif';
+  leftPts.forEach((ln, i) => ctx.fillText(ln, 94, 404 + i * 31));
+
+  // Right column: Fix
+  rr(ctx, 660, 244, 556, 372, 18);
+  ctx.fillStyle = "#ECFDF5";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(4,120,87,0.32)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#047857";
+  ctx.font = '700 17px ui-monospace, Menlo, monospace';
+  ctx.fillText("FIX: CONTRASTIVE GOLD + NEGATIVE ANCHORS", 690, 286);
+
+  ctx.fillStyle = "#047857";
+  ctx.font = '700 54px Georgia, serif';
+  ctx.fillText("0.9277 F1", 690, 354);
+
+  const rightPts = [
+    "Same 17M encoder, same 10.25 MiB INT4 file.",
+    "Paired every span with literal & domain traps:",
+    "",
+    "• Source-code silent: 16 / 16 (100%)",
+    "• French text silent: 14 / 14 (100%)",
+    "• +13.8 F1 over blind distill, +8.0 vs 30B",
+    "• v5.2 peak: 0.9375 (30/31) · Gold ref: 0.9465"
+  ];
+  ctx.fillStyle = "#1F2937";
+  ctx.font = '500 20px -apple-system, sans-serif';
+  rightPts.forEach((ln, i) => ctx.fillText(ln, 690, 404 + i * 31));
+}
+
+function drawCard3(ctx) {
+  drawShell(ctx, "Browser-Native Architecture · Zero Cloud API · Zero PyTorch", "03 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 46px Georgia, serif';
+  ctx.fillText("The 3-Stage Local CPU Cascade", 64, 152);
+
+  ctx.fillStyle = "#374151";
+  ctx.font = '400 22px -apple-system, sans-serif';
+  ctx.fillText("Filter webpage noise in 35 microseconds before touching the 10.25 MiB transformer.", 64, 198);
+
+  const stages = [
+    {
+      x: 64, tag: "STAGE 0 · HTML DOM", name: "WinkDOM",
+      size: "34.20 KB JSON", lat: "0.035 ms p50", f1: "0.888 F1 (384 HTML)",
+      desc: ["Strips cookie banners, navs,", "sidebars, and <pre>/<code>", "blocks before scanning text."],
+      bg: "#FFFFFF", bd: "rgba(17,24,39,0.16)", col: "#B45309"
+    },
+    {
+      x: 458, tag: "STAGE 1 · FAST TRIAGE", name: "WinkSense",
+      size: "212.59 KB JSON", lat: "0.063 ms p50", f1: "0.8326 F1 (29/31 reps)",
+      desc: ["Word + char-wb TF-IDF with", "INT8 linear weights. Pure JS", "or NumPy, zero ML runtime."],
+      bg: "#FFFFFF", bd: "rgba(17,24,39,0.16)", col: "#B45309"
+    },
+    {
+      x: 852, tag: "STAGE 2 · CONTEXT BRAIN", name: "Ettin-17M INT4",
+      size: "10.25 MiB ONNX", lat: "1.13 ms p50", f1: "0.9277 F1 (+8.0 vs 30B)",
+      desc: ["Block-32 INT4 ModernBERT.", "Resolves hard minimal pairs", "with 16/16 code rejection."],
+      bg: "#ECFDF5", bd: "#047857", col: "#047857"
+    }
+  ];
+
+  stages.forEach((s, idx) => {
+    rr(ctx, s.x, 246, 364, 344, 18);
+    ctx.fillStyle = s.bg;
+    ctx.fill();
+    ctx.strokeStyle = s.bd;
+    ctx.lineWidth = idx === 2 ? 2.5 : 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = s.col;
+    ctx.font = '700 15px ui-monospace, Menlo, monospace';
+    ctx.fillText(s.tag, s.x + 26, 286);
+
+    ctx.fillStyle = "#111827";
+    ctx.font = '700 34px Georgia, serif';
+    ctx.fillText(s.name, s.x + 26, 336);
+
+    rr(ctx, s.x + 26, 356, 312, 42, 10);
+    ctx.fillStyle = idx === 2 ? "#D1FAE5" : "#FAF8F3";
+    ctx.fill();
+    ctx.fillStyle = s.col;
+    ctx.font = '700 18px ui-monospace, Menlo, monospace';
+    ctx.fillText(`${s.size} · ${s.lat}`, s.x + 40, 383);
+
+    ctx.fillStyle = "#111827";
+    ctx.font = '700 17px ui-monospace, Menlo, monospace';
+    ctx.fillText(s.f1, s.x + 26, 434);
+
+    ctx.fillStyle = "#374151";
+    ctx.font = '400 19px -apple-system, sans-serif';
+    s.desc.forEach((d, j) => ctx.fillText(d, s.x + 26, 474 + j * 30));
+
+    if (idx < 2) {
+      const ax = s.x + 368;
+      ctx.strokeStyle = "#B45309";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ax, 418);
+      ctx.lineTo(ax + 18, 418);
+      ctx.stroke();
+      ctx.fillStyle = "#B45309";
+      ctx.beginPath();
+      ctx.moveTo(ax + 18, 410);
+      ctx.lineTo(ax + 28, 418);
+      ctx.lineTo(ax + 18, 426);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+}
+
+function drawCard4(ctx) {
+  drawShell(ctx, "Minimal-Pair Disambiguation · Popup Card vs. Stay Silent", "04 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 44px Georgia, serif';
+  ctx.fillText("Same Words. Opposite UX Decisions.", 64, 148);
+
+  const pairs = [
+    {
+      span: "for good",
+      pos: "Maya moved to Lisbon for good.", posTag: "IDIOM -> POPUP",
+      neg: "Raised $40k for good causes.", negTag: "LITERAL -> SILENT"
+    },
+    {
+      span: "slapped",
+      pos: "The live brass section absolutely slapped.", posTag: "SLANG -> POPUP",
+      neg: "Owen slapped a mosquito on his arm.", negTag: "LITERAL -> SILENT"
+    },
+    {
+      span: "LGTM",
+      pos: "Left two tiny nits, otherwise LGTM.", posTag: "ABBREV -> POPUP",
+      neg: "const lgtm = reviews.every(r => APPROVED);", negTag: "CODE -> SILENT (30B FAILED)"
+    },
+    {
+      span: "pour de bon",
+      pos: "(Non-English text must never fire)", posTag: "SKIP NON-EN",
+      neg: "Claire a ferme son atelier pour de bon.", negTag: "FRENCH -> SILENT (30B FAILED)"
+    }
+  ];
+
+  // Column headers
+  ctx.fillStyle = "#6B7280";
+  ctx.font = '700 15px ui-monospace, Menlo, monospace';
+  ctx.fillText("SPAN", 82, 198);
+  ctx.fillText("FIGURATIVE / TRIGGER", 256, 198);
+  ctx.fillText("LITERAL / CODE / NON-EN TRAP", 748, 198);
+
+  pairs.forEach((p, i) => {
+    const y = 216 + i * 102;
+    rr(ctx, 64, y, 1152, 88, 14);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(17,24,39,0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Span pill
+    rr(ctx, 80, y + 24, 152, 40, 8);
+    ctx.fillStyle = "#FFF7E6";
+    ctx.fill();
+    ctx.fillStyle = "#B45309";
+    ctx.font = '700 18px ui-monospace, Menlo, monospace';
+    ctx.fillText(p.span, 94, y + 50);
+
+    // Positive side
+    ctx.fillStyle = "#111827";
+    ctx.font = '500 19px Georgia, serif';
+    ctx.fillText(p.pos, 256, y + 38);
+    ctx.fillStyle = "#047857";
+    ctx.font = '700 14px ui-monospace, Menlo, monospace';
+    ctx.fillText(p.posTag, 256, y + 66);
+
+    // Divider
+    ctx.strokeStyle = "rgba(17,24,39,0.10)";
+    ctx.beginPath();
+    ctx.moveTo(724, y + 14);
+    ctx.lineTo(724, y + 74);
+    ctx.stroke();
+
+    // Negative trap side
+    ctx.fillStyle = "#1F2937";
+    ctx.font = i === 2 ? '500 16px ui-monospace, Menlo, monospace' : '500 19px Georgia, serif';
+    ctx.fillText(p.neg, 748, y + 38);
+    ctx.fillStyle = i >= 2 ? "#B91C1C" : "#4B5563";
+    ctx.font = '700 14px ui-monospace, Menlo, monospace';
+    ctx.fillText(p.negTag, 748, y + 66);
+  });
+}
+
+function drawCard5(ctx) {
+  drawShell(ctx, "ONNX Quantization Engineering · Solving the Embedding Cliff", "05 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 46px Georgia, serif';
+  ctx.fillText("Shrinking ModernBERT 6.3x", 64, 150);
+  ctx.fillText("Without Falling Off the Gather Cliff", 64, 206);
+
+  ctx.fillStyle = "#374151";
+  ctx.font = '400 21px -apple-system, sans-serif';
+  ctx.fillText("In Ettin-17M, the 50,368 x 256 token embedding table is 76% of all weights (51.5 MiB in FP32).", 64, 252);
+
+  // 4 step horizontal ladder
+  const steps = [
+    { x: 64,  label: "1. FP32 ONNX",       size: "64.51 MiB", f1: "0.9285 F1", note: "Too large for MV3",     bg: "#FFFFFF", col: "#4B5563" },
+    { x: 358, label: "2. Dynamic INT8",    size: "53.64 MiB", f1: "0.9285 F1", note: "Gather untouched",      bg: "#FFFFFF", col: "#4B5563" },
+    { x: 652, label: "3. Per-Tensor INT8", size: "16.38 MiB", f1: "0.8685 F1", note: "Outlier cliff (-6pt!)", bg: "#FEF2F2", col: "#B91C1C" },
+    { x: 946, label: "4. Block-32 INT4 ★", size: "10.25 MiB", f1: "0.9277 F1", note: "6.3x smaller, 1.13ms",  bg: "#ECFDF5", col: "#047857" }
+  ];
+  steps.forEach((s, i) => {
+    rr(ctx, s.x, 294, 270, 210, 16);
+    ctx.fillStyle = s.bg;
+    ctx.fill();
+    ctx.strokeStyle = i === 3 ? "#047857" : (i === 2 ? "#B91C1C" : "rgba(17,24,39,0.14)");
+    ctx.lineWidth = i >= 2 ? 2.2 : 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = s.col;
+    ctx.font = '700 15px ui-monospace, Menlo, monospace';
+    ctx.fillText(s.label, s.x + 22, 332);
+
+    ctx.fillStyle = "#111827";
+    ctx.font = '700 36px Georgia, serif';
+    ctx.fillText(s.size, s.x + 22, 390);
+
+    ctx.fillStyle = s.col;
+    ctx.font = '700 22px ui-monospace, Menlo, monospace';
+    ctx.fillText(s.f1, s.x + 22, 434);
+
+    ctx.fillStyle = "#374151";
+    ctx.font = '500 17px -apple-system, sans-serif';
+    ctx.fillText(s.note, s.x + 22, 474);
+  });
+
+  // Code callout bottom
+  rr(ctx, 64, 532, 1152, 86, 14);
+  ctx.fillStyle = "#1F2937";
+  ctx.fill();
+  ctx.fillStyle = "#FDE68A";
+  ctx.font = '700 16px ui-monospace, Menlo, monospace';
+  ctx.fillText("KEY OP PAIR:", 92, 566);
+  ctx.fillStyle = "#F9FAFB";
+  ctx.font = '500 16px ui-monospace, Menlo, monospace';
+  ctx.fillText("MatMulNBits (block_size=32, 4-bit) + GatherBlockQuantized (block_size=32, 4-bit)", 224, 566);
+  ctx.fillStyle = "#9CA3AF";
+  ctx.font = '500 15.5px ui-monospace, Menlo, monospace';
+  ctx.fillText("Local 32-weight scales protect embedding vectors from single-token outliers -> 4e-6 pre-quant parity.", 92, 598);
+}
+
+function drawCard6(ctx) {
+  drawShell(ctx, "Open-Core Release & First-Party Spoken English Research", "06 / 06");
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 44px Georgia, serif';
+  ctx.fillText("Reproduce in 10 Seconds on CPU.", 64, 148);
+  ctx.fillText("Backed by 1,574-Movie Speech Data.", 64, 202);
+
+  // Left box: CLI + Compliance
+  rr(ctx, 64, 240, 574, 376, 18);
+  ctx.fillStyle = "#1F2937";
+  ctx.fill();
+
+  ctx.fillStyle = "#FDE68A";
+  ctx.font = '700 15px ui-monospace, Menlo, monospace';
+  ctx.fillText("APACHE-2.0 · ZERO PYTORCH · ZERO API KEYS", 94, 282);
+
+  const cli = [
+    "$ pip install -r requirements.txt",
+    "# onnxruntime + tokenizers + numpy only",
+    "",
+    "$ python3 demo/run_demo.py --benchmark",
+    "WinkSense 213KB : Macro-F1 0.8326 (0.06 ms)",
+    "Ettin-17M INT4  : Macro-F1 0.9277 (1.13 ms)",
+    "Code silent     : 16/16  |  FR silent: 14/14",
+    "",
+    "Compliance audit: 0 AGPL · 0 CC-BY-NC"
+  ];
+  ctx.fillStyle = "#F9FAFB";
+  ctx.font = '500 18px ui-monospace, Menlo, monospace';
+  cli.forEach((ln, i) => {
+    if (ln.startsWith("#")) ctx.fillStyle = "#9CA3AF";
+    else if (ln.startsWith("Ettin") || ln.startsWith("Code")) ctx.fillStyle = "#6EE7B7";
+    else if (ln.startsWith("Compliance")) ctx.fillStyle = "#FDE68A";
+    else ctx.fillStyle = "#F9FAFB";
+    ctx.fillText(ln, 94, 326 + i * 31);
+  });
+
+  // Right box: WinkLingo 1,574-movie study anchor
+  rr(ctx, 666, 240, 550, 376, 18);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(180,83,9,0.32)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#B45309";
+  ctx.font = '700 15px ui-monospace, Menlo, monospace';
+  ctx.fillText("WHY WE BUILT THIS · WINKLINGO CORPUS STUDY", 696, 282);
+
+  ctx.fillStyle = "#111827";
+  ctx.font = '700 44px Georgia, serif';
+  ctx.fillText("194 WPM", 696, 344);
+  ctx.fillStyle = "#374151";
+  ctx.font = '500 18px -apple-system, sans-serif';
+  ctx.fillText("median active dialogue across 1,574 films (1.89M lines)", 696, 376);
+
+  const studyPts = [
+    "• 92.0% of film words sit inside the top 3,000",
+    "• Burst peaks hit 271 WPM (vs 100 WPM textbooks)",
+    "• 0 / 1,574 mainstream films score CEFR A1 or A2",
+    "• Open dataset: doi.org/10.5281/zenodo.25167036"
+  ];
+  ctx.fillStyle = "#1F2937";
+  ctx.font = '500 19px -apple-system, sans-serif';
+  studyPts.forEach((ln, i) => ctx.fillText(ln, 696, 426 + i * 33));
+
+  rr(ctx, 696, 554, 490, 42, 10);
+  ctx.fillStyle = "#FFF7E6";
+  ctx.fill();
+  ctx.fillStyle = "#B45309";
+  ctx.font = '700 16px ui-monospace, Menlo, monospace';
+  ctx.fillText("winklingo.com/en/data/movie-speaking-speed-study", 714, 580);
+}
+
+function initCards() {
+  const grid = document.getElementById("cardsGrid");
+  grid.innerHTML = CARD_SPECS.map((spec, idx) => `
+    <div class="card-frame">
+      <canvas class="card-canvas" id="${spec.id}" width="1280" height="720" aria-label="${escHtml(spec.title)}"></canvas>
+      <div class="card-foot">
+        <div class="card-cap"><strong>${escHtml(spec.title)}</strong> · ${escHtml(spec.channel)}</div>
+        <button type="button" class="dl-btn" data-idx="${idx}">Download PNG (1280x720)</button>
+      </div>
+    </div>
+  `).join("");
+
+  CARD_SPECS.forEach((spec, idx) => {
+    const canvas = document.getElementById(spec.id);
+    const ctx = canvas.getContext("2d");
+    spec.draw(ctx);
+  });
+
+  grid.querySelectorAll(".dl-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const spec = CARD_SPECS[Number(btn.dataset.idx)];
+      triggerDownload(spec);
+    });
+  });
+
+  document.getElementById("downloadAllBtn").addEventListener("click", () => {
+    CARD_SPECS.forEach((spec, i) => {
+      setTimeout(() => triggerDownload(spec), i * 240);
+    });
+  });
+}
+
+function triggerDownload(spec) {
+  const canvas = document.getElementById(spec.id);
+  const a = document.createElement("a");
+  a.download = spec.filename;
+  a.href = canvas.toDataURL("image/png");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+renderAll();
+initCards();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="WinkLang Open-Core Browser-Native Architecture and Wave 0 17M vs 30B Ablation">
+  <defs>
+    <style>
+      .bg { fill: #F6F4EF; }
+      .panel { fill: #FFFFFF; stroke: #D8D1C4; stroke-width: 1.5; rx: 14; }
+      .panel-amber { fill: #FFF9EC; stroke: #D97706; stroke-width: 1.8; rx: 14; }
+      .panel-green { fill: #ECFDF5; stroke: #047857; stroke-width: 1.6; rx: 14; }
+      .panel-red { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.4; rx: 14; }
+      .panel-private { fill: #FAF7F2; stroke: #9CA3AF; stroke-width: 1.5; stroke-dasharray: 6 5; rx: 14; }
+      .title { font: 700 21px Georgia, "Times New Roman", serif; fill: #111827; }
+      .subtitle { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4B5563; }
+      .sec-label { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1px; fill: #B45309; }
+      .sec-label-priv { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1px; fill: #6B7280; }
+      .box-title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .box-sub { font: 500 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+      .metric { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
+      .metric-amber { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
+      .metric-red { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B91C1C; }
+      .pill { fill: #F2EDE3; rx: 6; }
+      .pill-txt { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .arrow { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-soft { stroke: #9CA3AF; stroke-width: 1.6; stroke-dasharray: 4 4; fill: none; marker-end: url(#arrowhead-soft); }
+      .foot { font: 500 11.2px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
+    </style>
+    <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#374151" />
+    </marker>
+    <marker id="arrowhead-soft" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#9CA3AF" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="660" class="bg" />
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">WinkLang Open-Core: 10.25 MiB Local Browser Cascade Outperforming 30B Zero-Shot</text>
+  <text x="36" y="64" class="subtitle">Apache-2.0 Open Weights &amp; Demo | Zero Cloud API | 1.13 ms CPU p50 | Zero AGPL / Zero CC-BY-NC Dependencies</text>
+
+  <!-- Open-Core Outer Container -->
+  <rect x="28" y="82" width="1064" height="422" fill="#FDFCF9" stroke="#E5DEC9" stroke-width="1.5" rx="18" />
+  <text x="46" y="106" class="sec-label">OPEN-CORE PUBLIC RUNTIME (APACHE-2.0 / MIT / CC-BY-4.0)  ·  LOCAL CPU &amp; CHROME MV3 / OPFS / WASM SIMD</text>
+
+  <!-- Stage 0: WinkDOM -->
+  <rect x="46" y="124" width="206" height="154" class="panel" />
+  <rect x="58" y="136" width="66" height="20" class="pill" />
+  <text x="66" y="150" class="pill-txt">STAGE 0</text>
+  <text x="58" y="178" class="box-title">WinkDOM Filter</text>
+  <text x="58" y="197" class="box-sub">34.20 KB INT8 DOM model</text>
+  <text x="58" y="214" class="box-sub">+ defuddle (MIT) &amp; code strip</text>
+  <text x="58" y="238" class="metric">F1 0.888 | 0.035 ms CPU</text>
+  <text x="58" y="256" class="metric">100% Recall | 0% Code Leak</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <path d="M 252 201 L 284 201" class="arrow" />
+
+  <!-- Stage 1: WinkSense -->
+  <rect x="288" y="124" width="224" height="154" class="panel" />
+  <rect x="300" y="136" width="66" height="20" class="pill" />
+  <text x="308" y="150" class="pill-txt">STAGE 1</text>
+  <text x="300" y="178" class="box-title">WinkSense Gatekeeper</text>
+  <text x="300" y="197" class="box-sub">Word+Char TF-IDF + INT8 Linear</text>
+  <text x="300" y="214" class="box-sub">Zero sklearn · Pure NumPy/JS</text>
+  <text x="300" y="238" class="metric">212.59 KB | 0.063 ms p50</text>
+  <text x="300" y="256" class="metric-amber">F1 0.8326 | Reps 29/31</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 512 201 L 544 201" class="arrow" />
+
+  <!-- Stage 2: Ettin-17M INT4 ONNX -->
+  <rect x="548" y="124" width="276" height="154" class="panel-amber" />
+  <rect x="560" y="136" width="136" height="20" fill="#FEF3C7" rx="6" />
+  <text x="568" y="150" class="pill-txt" style="fill:#92400E;">STAGE 2 · HERO BRAIN</text>
+  <text x="560" y="178" class="box-title">Ettin-17M INT4 ONNX (MIT)</text>
+  <text x="560" y="197" class="box-sub">ModernBERT · Block-32 MatMul + Gather</text>
+  <text x="560" y="214" class="box-sub">Contrastive gold supervision (0 CU)</text>
+  <text x="560" y="238" class="metric-amber">10.25 MiB (6.3x) | 1.13 ms p50</text>
+  <text x="560" y="256" class="metric">F1 0.9277 (v5.2 peak 0.9375)</text>
+
+  <!-- Arrow 2 -> Output -->
+  <path d="M 824 201 L 856 201" class="arrow" />
+
+  <!-- Output Card -->
+  <rect x="860" y="124" width="212" height="154" class="panel-green" />
+  <rect x="872" y="136" width="96" height="20" fill="#D1FAE5" rx="6" />
+  <text x="880" y="150" class="pill-txt" style="fill:#065F46;">UI DELIVERY</text>
+  <text x="872" y="178" class="box-title">Quiet Context Card</text>
+  <text x="872" y="197" class="box-sub">"for good" -> permanently</text>
+  <text x="872" y="214" class="box-sub">"for good causes" -> silent</text>
+  <text x="872" y="238" class="metric">Code Neg: 16/16 (100%)</text>
+  <text x="872" y="256" class="metric">French Neg: 14/14 (100%)</text>
+
+  <!-- Wave 0 A100 Reversal Finding Box (Bottom Left) -->
+  <rect x="46" y="302" width="590" height="182" class="panel-red" />
+  <rect x="60" y="316" width="290" height="20" fill="#FEE2E2" rx="6" />
+  <text x="68" y="330" class="pill-txt" style="fill:#991B1B;">WAVE 0 A100 ABLATION (1.08 CU REAL RUN)</text>
+  <text x="60" y="356" class="box-title">Why Curated Gold Beats Blind 30B Distillation by +13.8 to +15.6 F1</text>
+
+  <!-- Mini Horizontal Bars inside Ablation Box -->
+  <text x="60" y="382" class="box-sub">Blind 30B Distill -> Ettin-17M INT4 (10.25 MiB)</text>
+  <rect x="355" y="370" width="150" height="14" rx="4" fill="#EF4444" />
+  <text x="512" y="382" class="metric-red">0.7901 (-15.6pt)</text>
+
+  <text x="60" y="408" class="box-sub">Qwen3-30B-A3B-FP8 Zero-Shot (40,831 tok/s)</text>
+  <rect x="355" y="396" width="168" height="14" rx="4" fill="#9CA3AF" />
+  <text x="530" y="408" class="box-sub" style="font-weight:700;">0.8476 (code 7/16)</text>
+
+  <text x="60" y="434" class="box-sub">Bundled Ettin-17M INT4 (v5.3 · 10.25 MiB)</text>
+  <rect x="355" y="422" width="196" height="14" rx="4" fill="#D97706" />
+  <text x="558" y="434" class="metric-amber">0.9277 (+8.0 F1)</text>
+
+  <text x="60" y="460" class="box-sub">Gold Contrastive Peak v5.2 / A100 Gold Ref</text>
+  <rect x="355" y="448" width="204" height="14" rx="4" fill="#047857" />
+  <text x="566" y="460" class="metric">0.9375 / 0.9465</text>
+
+  <!-- Compliance & Optional Speech Box (Bottom Right) -->
+  <rect x="654" y="302" width="418" height="182" class="panel" />
+  <rect x="668" y="316" width="218" height="20" class="pill" />
+  <text x="676" y="330" class="pill-txt">COMMERCIAL COMPLIANCE GUARD</text>
+  <text x="668" y="356" class="box-title">Zero AGPL · Zero CC-BY-NC Contamination</text>
+  <text x="668" y="382" class="metric">PASS: Apache-2.0 / MIT / BSD / CC-BY-4.0</text>
+  <text x="668" y="404" class="box-sub">Speech lane: sherpa-onnx (Apache-2.0)</text>
+  <text x="668" y="422" class="box-sub">+ anyspeech/zipa-small-crctc-500k (CC-BY-4.0)</text>
+  <text x="668" y="440" class="box-sub">+ SpeechOcean762 (CC-BY-4.0 / Apache-2.0)</text>
+  <text x="668" y="466" class="metric-red">BLOCKED: AGPL wav2vec2 &amp; ZIPA -ns- (NC-SA)</text>
+
+  <!-- Private Moat Separation -->
+  <rect x="28" y="522" width="1064" height="100" class="panel-private" />
+  <text x="46" y="546" class="sec-label-priv">OPEN-CORE BOUNDARY: PRIVATE WINKLINGO COMMERCIAL MOAT (NOT IN THIS REPO)</text>
+  <text x="46" y="572" class="box-title">WinkLingo Learning Platform (https://winklingo.com)</text>
+  <text x="46" y="594" class="box-sub">1.89M Curated Movie Clips  ·  333M YouTube Bilingual Subtitles  ·  Cinematic Sense-Alignment Head  ·  Personal FSRS Memory Flywheel</text>
+  <text x="46" y="612" class="foot">Zero API keys, zero private hostnames, zero user PII inside this Apache-2.0 open-core repository.</text>
+
+  <text x="36" y="644" class="foot">WinkLang Open-Core Release · Verified locally on 200-sentence blind holdout (0 train overlap) and Wave 0 A100 canary (1.08 CU).</text>
+</svg>
