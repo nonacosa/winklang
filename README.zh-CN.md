@@ -1,10 +1,14 @@
 # WinkLang
 
-**10.25 MiB 的 17M 小模型如何靠黄金对比集反超 30B FP8 零样本教师最高 +9.0 F1，并实锤揭穿「盲目大模型蒸馏」掉点 -15.6pt 的真相。**
+> **v6.0 Wave 1 更新（2026-12-28）：** 随包 `ettin_17m_int4.onnx` 升级为 **9,700 条零泄露对比金标 + FP32 分类头**（`Macro-F1: 0.9277 → 0.9455`，反超 30B **`+9.79 F1`**，`30/31` 代表难例，`hard_literal 25/26`，`代码 16/16`，`法语 14/14`，`CPU p50 = 1.097ms`，`10.46 MiB` INT4）。同步新增 `models/zipa_gop_calibration_v1.json`（CC-BY-4.0 `zipa-small-crctc-500k` + `speechocean762`，人类总分 **Spearman `0.6827`**，`22.3ms` CPU）。
+
+> **在线交互式 Playground（零安装纯离线 HTML）：** [逐条对比 31 个难例 + 导出 6 张 16:9 宣传卡 →](https://nonacosa.github.io/winklang/)
+
+**10.46 MiB 的 17M 小模型如何靠黄金对比集反超 30B FP8 零样本教师 +9.79 F1，并实锤揭穿「盲目大模型蒸馏」掉点 -15.6pt 的真相。**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/Ettin--17M_INT4-10.25_MiB-047857.svg)](models/ettin_17m_int4.onnx)
-[![Latency](https://img.shields.io/badge/CPU_p50-1.13_ms-D97706.svg)](demo/run_demo.py)
+[![Size](https://img.shields.io/badge/Ettin--17M_INT4_v6-10.46_MiB-047857.svg)](models/ettin_17m_int4.onnx)
+[![Latency](https://img.shields.io/badge/CPU_p50-1.097_ms-D97706.svg)](demo/run_demo.py)
 [![Compliance](https://img.shields.io/badge/AGPL_%2F_NC-0_Hits-047857.svg)](COMPLIANCE.md)
 
 [English](README.md) | 简体中文 | [日本語](README.ja.md) | [商用合规与协议审计](COMPLIANCE.md) | [NOTICE](NOTICE)
@@ -26,7 +30,7 @@
 3. **黄金对比集直训 17M 小模型全线反杀（反超 30B 最高 `+9.0 ~ +9.9 F1`）**：同样是 17M 参数的 `jhu-clsp/ettin-encoder-17m`（MIT），改用「习语 vs 字面最小对比对 + 代码/非英语负锚点」直接训练后：
    - A100 同源 800 条黄金参考（FP32）高达 **`0.9465`**（反超 30B **`+9.9 F1`**）；
    - 本地 8,000 条均衡对比集峰值（`v5.2` Block-32 INT4，`10.25 MiB`）达 **`0.9375`**（反超 30B **`+9.0 F1`**，`30/31` 代表例，`1.13 ms`）；
-   - 本仓库随包附带的 `v5.3` 零误伤平衡版（`models/ettin_17m_int4.onnx`，`10.25 MiB`）实测 **`0.9277`**（反超 30B **`+8.0 F1`**，反超盲目蒸馏 **`+13.8 F1`**，**代码 `16/16` 零误弹、法语 `14/14` 零误弹**，单核 CPU `1.13 ms`）。
+   - 本仓库随包附带的 **`v6.0` Block-32 INT4 + FP32 头版本**（`models/ettin_17m_int4.onnx`，`10.46 MiB`）实测 **`0.9455`**（反超 30B **`+9.79 F1`**，反超盲目蒸馏 **`+15.54 F1`**，**`30/31` 代表难例、`25/26` 极难字面、代码 `16/16` 零误弹、法语 `14/14` 零误弹**，单核 CPU **`1.097 ms`**）。
 
 **工程结论**：端侧小模型胜负不在教师参数量，而在对比数据校准。跳过负样本锚定与一致性过滤，盲目把大模型硬标签喂给小模型只会放大偏见。
 
@@ -43,11 +47,13 @@
 | `Ettin-17M` INT8（盲目 30B 蒸馏） | 30B 硬标签（800 句） | `53.64 MiB` INT8 | `0.8185` | `-2.91` | `28 / 31` | `23 / 26` | `3/16` · `14/14` | `0.82 ms` (VM) |
 | `Ettin-17M` FP32（A100 金标参考） | 800 条人工金标 | PyTorch FP32 | **`0.9465`** | **`+9.89 F1`** | `27 / 31` | `17 / 26` | `16/16` · `14/14` | A100 参考 |
 | `Ettin-17M` INT4（`v5.2` 峰值） | 8,000 条均衡对比金标 | `10.25 MiB` INT4 | **`0.9375`** | **`+8.99 (+9.0) F1`** | **`30 / 31`** | — | — | `1.13 ms` |
-| **`Ettin-17M` INT4（`v5.3` 随包实测 ★）** | 9,700 条对比金标 | **`10.25 MiB` ONNX** | **`0.9277`** | **`+8.01 F1`（较蒸馏 `+13.8`）** | **`29 / 31`** | **`23 / 26`** | **`16/16` · `14/14`** | **`1.13 ms`** |
+| **`Ettin-17M` INT4（`v6.0` 随包实测 ★）** | 9,700 条零泄露对比金标 + FP32 头 | **`10.46 MiB` ONNX** | **`0.9455`** | **`+9.79 F1`（较蒸馏 `+15.5`）** | **`30 / 31`** | **`25 / 26`** | **`16/16` · `14/14`** | **`1.097 ms`** |
+| `Ettin-17M` INT4（`v5.3` 旧版） | 9,700 条对比金标 | `10.25 MiB` ONNX | `0.9277` | `+8.01 F1`（较蒸馏 `+13.8`） | `29 / 31` | `23 / 26` | `16/16` · `14/14` | `1.13 ms` |
 | **`WinkSense` 门控（随包实测 ★）** | 8,000 条均衡对比金标 | **`212.59 KB` JSON** | `0.8326` | Stage-1 毫秒拦截器 | `29 / 31` | `21 / 26` | `14/16` · `14/14` | **`0.063 ms`** |
 | **`WinkDOM` 过滤（随包实测 ★）** | 1,536 条 HTML DOM 片段 | **`34.20 KB` JSON** | `0.8880` (`384` 测) | Stage-0 网页去噪 | — | — | — | **`0.035 ms`** |
+| **`Head D · ZIPA GOP` 校准（随包 ★）** | 2,500 条 SpeechOcean762 评测 | **`4.15 KB` JSON** | **`0.6827` Spearman ρ** | 人类口语总分（`MAE 0.88`） | — | — | `CC-BY-4.0` 合规 | **`22.3 ms`** |
 
-> **为什么 Block-32 INT4 能把体积压到 `10.25 MiB` 且不掉点？** `ettin-encoder-17m` 有 76% 的参数都在 `50,368 x 256` 词向量 `Gather` 表中（FP32 占 51.5 MiB）。常规全局 `QUInt8` 量化词表会让 F1 暴跌至 `0.8685`（`16.38 MiB`）；而对 `MatMul` 和 `Gather` 同时启用 Block-32 4-bit 量化（`MatMulNBits` + `GatherBlockQuantized`），把整图压缩 **6.3 倍**至 **`10.25 MiB`**，精度几乎无损。
+> **为什么 Block-32 INT4 + FP32 分类头能把体积压到 `10.46 MiB` 且不掉点？** `ettin-encoder-17m` 有 76% 的参数都在 `50,368 x 256` 词向量 `Gather` 表中（FP32 占 51.5 MiB）。常规全局 `QUInt8` 量化词表会让 F1 暴跌至 `0.8685`（`16.38 MiB`）；而对 `MatMul` 和 `Gather` 同时启用对称 Block-32 4-bit 量化（`MatMulNBits` + `GatherBlockQuantized`）并保留 `/inner/head/dense/MatMul` 为 FP32，把整图压缩 **6.2 倍**至 **`10.46 MiB`**，Macro-F1 稳住 **`0.9455`**。
 
 ---
 
@@ -58,7 +64,7 @@
 ```bash
 pip install -r requirements.txt
 
-# 1. 运行端到端三级级联演示（WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 10.25MiB）
+# 1. 运行端到端三级级联演示（WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 v6.0 10.46MiB）
 python3 demo/run_demo.py
 
 # 2. 一键复现 200 句严格盲测 Macro-F1、31 难例与单核 CPU 延迟
@@ -85,7 +91,7 @@ python3 demo/run_demo.py \
 
 WinkLang 是从真实影视与网页语境英语学习平台 **[WinkLingo](https://winklingo.com)** 抽离出的开源端侧语言小脑：
 
-- **开源部分（本仓库，Apache-2.0）**：`WinkDOM` (`34.20 KB`)、`WinkSense` (`212.59 KB`)、`Ettin-17M INT4` (`10.25 MiB`)、快分词器、零 PyTorch 本地推理 Demo、200 句盲测基准及完整商用合规清单。
+- **开源部分（本仓库，Apache-2.0）**：`WinkDOM` (`34.20 KB`)、`WinkSense` (`212.59 KB`)、`Ettin-17M INT4 v6.0` (`10.46 MiB`, `0.9455` F1, `30/31`)、`ZIPA GOP` 校准 (`Spearman 0.6827`, `22.3 ms`)、快分词器、零 PyTorch 本地推理 Demo、200 句盲测基准及完整商用合规清单。
 - **商业闭源部分（[WinkLingo](https://winklingo.com)）**：189 万精选电影/美剧对白切片库、3.33 亿 YouTube 双语字幕检索库、影视多义项对齐头与个人 FSRS 记忆复习飞轮。
 
 如果你想直接用上「网页划词不误弹 + 电影原声语境精学」完整体验，欢迎访问 **[WinkLingo](https://winklingo.com)**。

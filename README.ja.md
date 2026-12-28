@@ -1,10 +1,14 @@
 # WinkLang
 
-**わずか 10.25 MiB の 17M 小型モデルが対照ゴールドデータで 30B FP8 ゼロショット教師を最大 +9.0 F1 上回り、盲目的な LLM 蒸留による -15.6pt 精度崩壊を実証したオープンコア NLP ランタイム。**
+> **v6.0 Wave 1 更新（2026-12-28）：** 同梱 `ettin_17m_int4.onnx` を **9,700 文ゼロリーク対照ゴールド + FP32 ヘッド** へ強化（`Macro-F1: 0.9277 → 0.9455`、30B 比 **`+9.79 F1`**、`30/31` 代表難例、`hard_literal 25/26`、コード `16/16`、仏語 `14/14`、`CPU p50 = 1.097ms`、`10.46 MiB` INT4）。また `models/zipa_gop_calibration_v1.json` を追加（CC-BY-4.0 `zipa-small-crctc-500k` + `speechocean762`、人間スコア **Spearman `0.6827`**、`22.3ms` CPU）。
+
+> **ライブ対話 Playground（インストール不要・オフライン HTML）：** [31 難例の全比較と 16:9 カード生成 →](https://nonacosa.github.io/winklang/)
+
+**わずか 10.46 MiB の 17M 小型モデルが対照ゴールドデータで 30B FP8 ゼロショット教師を +9.79 F1 上回り、盲目的な LLM 蒸留による -15.6pt 精度崩壊を実証したオープンコア NLP ランタイム。**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/Ettin--17M_INT4-10.25_MiB-047857.svg)](models/ettin_17m_int4.onnx)
-[![Latency](https://img.shields.io/badge/CPU_p50-1.13_ms-D97706.svg)](demo/run_demo.py)
+[![Size](https://img.shields.io/badge/Ettin--17M_INT4_v6-10.46_MiB-047857.svg)](models/ettin_17m_int4.onnx)
+[![Latency](https://img.shields.io/badge/CPU_p50-1.097_ms-D97706.svg)](demo/run_demo.py)
 [![Compliance](https://img.shields.io/badge/AGPL_%2F_NC-0_Hits-047857.svg)](COMPLIANCE.md)
 
 [English](README.md) | [简体中文](README.zh-CN.md) | 日本語 | [ライセンス・商用監査](COMPLIANCE.md) | [NOTICE](NOTICE)
@@ -26,7 +30,7 @@
 3. **対照ゴールド学習の 17M モデルが 30B を逆転（+8.0 〜 +9.9 F1）**：同じ 17M エンコーダ（`jhu-clsp/ettin-encoder-17m`, MIT）を、イディオム対文字通りペア＋コード・非英語負例で直接学習すると：
    - A100 800 文ゴールド参照（FP32）：**`0.9465`**（30B 比 **`+9.9 F1`**）
    - ローカル 8,000 文均衡対照セット（`v5.2` INT4 / `10.25 MiB` ピーク）：**`0.9375`**（30B 比 **`+9.0 F1`**、`30/31`、`1.13 ms`）
-   - 本リポジトリ同梱の `v5.3` ゼロ誤爆バランス版（`models/ettin_17m_int4.onnx`, `10.25 MiB`）：**`0.9277`**（30B 比 **`+8.0 F1`**、盲目蒸留比 **`+13.8 F1`**、**コード `16/16`・仏語 `14/14` 完全サイレント**、CPU 単スレッド **`1.13 ms`**）
+   - 本リポジトリ同梱の **`v6.0` Block-32 INT4 + FP32 ヘッド版**（`models/ettin_17m_int4.onnx`, `10.46 MiB`）：**`0.9455`**（30B 比 **`+9.79 F1`**、盲目蒸留比 **`+15.54 F1`**、**`30/31` 代表難例、`25/26` 難文字通り、コード `16/16`・仏語 `14/14` 完全サイレント**、CPU 単スレッド **`1.097 ms`**）
 
 ---
 
@@ -41,9 +45,11 @@
 | `Ettin-17M` INT8（盲目 30B 蒸留） | 30B ハードラベル（800 文） | `53.64 MiB` INT8 | `0.8185` | `-2.91` | `28 / 31` | `23 / 26` | `3/16` · `14/14` | `0.82 ms` (VM) |
 | `Ettin-17M` FP32（A100 金標参照） | 800 文ゴールド | PyTorch FP32 | **`0.9465`** | **`+9.89 F1`** | `27 / 31` | `17 / 26` | `16/16` · `14/14` | A100 参照 |
 | `Ettin-17M` INT4（`v5.2` ピーク） | 8,000 文均衡対照ゴールド | `10.25 MiB` INT4 | **`0.9375`** | **`+8.99 (+9.0) F1`** | **`30 / 31`** | — | — | `1.13 ms` |
-| **`Ettin-17M` INT4（`v5.3` 同梱 ★）** | 9,700 文対照ゴールド | **`10.25 MiB` ONNX** | **`0.9277`** | **`+8.01 F1`（蒸留比 `+13.8`）** | **`29 / 31`** | **`23 / 26`** | **`16/16` · `14/14`** | **`1.13 ms`** |
+| **`Ettin-17M` INT4（`v6.0` 同梱 ★）** | 9,700 文ゼロリーク対照ゴールド + FP32 ヘッド | **`10.46 MiB` ONNX** | **`0.9455`** | **`+9.79 F1`（蒸留比 `+15.5`）** | **`30 / 31`** | **`25 / 26`** | **`16/16` · `14/14`** | **`1.097 ms`** |
+| `Ettin-17M` INT4（`v5.3` 旧版） | 9,700 文対照ゴールド | `10.25 MiB` ONNX | `0.9277` | `+8.01 F1`（蒸留比 `+13.8`） | `29 / 31` | `23 / 26` | `16/16` · `14/14` | `1.13 ms` |
 | **`WinkSense` ゲート（同梱 ★）** | 8,000 文均衡対照ゴールド | **`212.59 KB` JSON** | `0.8326` | Stage-1 高速フィルタ | `29 / 31` | `21 / 26` | `14/16` · `14/14` | **`0.063 ms`** |
 | **`WinkDOM` フィルタ（同梱 ★）** | 1,536 HTML ブロック | **`34.20 KB` JSON** | `0.8880` (`384` 評価) | Stage-0 本文判定 | — | — | — | **`0.035 ms`** |
+| **`Head D · ZIPA GOP` 較正（同梱 ★）** | 2,500 SpeechOcean762 発話 | **`4.15 KB` JSON** | **`0.6827` Spearman ρ** | 人間総合スコア（`MAE 0.88`） | — | — | `CC-BY-4.0` 準拠 | **`22.3 ms`** |
 
 ---
 
@@ -54,7 +60,7 @@
 ```bash
 pip install -r requirements.txt
 
-# 1. 3 段階ローカルカスケード実行（WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 10.25MiB）
+# 1. 3 段階ローカルカスケード実行（WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 v6.0 10.46MiB）
 python3 demo/run_demo.py
 
 # 2. 同梱 200 文ブラインドベンチマークと CPU レイテンシを再現
@@ -81,7 +87,7 @@ python3 demo/run_demo.py \
 
 WinkLang は映画・実用文脈から英語を学ぶプラットフォーム **[WinkLingo](https://winklingo.com)** のオンデバイス文脈判定基盤をオープンコア化したプロジェクトです。
 
-- **公開（本リポジトリ, Apache-2.0）**：`WinkDOM`（`34.20 KB`）、`WinkSense`（`212.59 KB`）、`Ettin-17M INT4`（`10.25 MiB`）、高速トークナイザ、ローカル CPU デモ、200 文ブラインド評価、商用ライセンス監査。
+- **公開（本リポジトリ, Apache-2.0）**：`WinkDOM`（`34.20 KB`）、`WinkSense`（`212.59 KB`）、`Ettin-17M INT4 v6.0`（`10.46 MiB`, `0.9455` F1, `30/31`）、`ZIPA GOP` 較正（`Spearman 0.6827`, `22.3 ms`）、高速トークナイザ、ローカル CPU デモ、200 文ブラインド評価、商用ライセンス監査。
 - **非公開（[WinkLingo](https://winklingo.com)）**：189 万映画クリップ、3.33 億 YouTube 二言語字幕コーパス、映像語義アライメントモデル、個人向け FSRS 復習エンジン。
 
 映画クリップと実用文脈でイディオム・スラングをすぐ学びたい方は **[WinkLingo](https://winklingo.com)** をご覧ください。

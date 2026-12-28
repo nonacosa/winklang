@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>WinkLang V5 · 31-Case Failure-vs-Fix Museum &amp; 16:9 Launch Studio</title>
+<title>WinkLang v6.0 · 31-Case Failure-vs-Fix Museum &amp; 16:9 Launch Studio</title>
 <style>
   :root {
     --paper: #F6F4EF;
@@ -753,8 +753,8 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark">W</span>
-        <span>WinkLang V5 Playground</span>
-        <span class="brand-pill">10.25 MiB INT4 · Apache-2.0</span>
+        <span>WinkLang v6.0 Playground</span>
+        <span class="brand-pill">10.46 MiB INT4 · Apache-2.0</span>
       </div>
       <nav class="nav-links" aria-label="Section links">
         <a href="#benchmarks">Benchmarks</a>
@@ -771,47 +771,47 @@
       <div class="hero-grid">
         <div>
           <div class="kicker">Open-Core Edge NLP · Zero Cloud API · Zero PyTorch · 100% Offline Artifact</div>
-          <h1>How a 10.25 MiB INT4 Encoder Beat a 30B FP8 Model by +8.0 F1 in 1.13 ms</h1>
+          <h1>How a 10.46 MiB INT4 Encoder Beat a 30B FP8 Model by +9.79 F1 in 1.097 ms</h1>
           <p class="hero-lead">
             Inspect every single one of the 31 hard minimal-pair representatives from our strict 200-sentence blind holdout.
             Compare zero-shot <code>Qwen3-30B-A3B-FP8</code> (<code>31.20 GB</code>), blind distillation (<code>-15.6pt</code> collapse),
-            <code>WinkSense</code> (<code>212.59 KB</code>), and bundled <code>WinkLang v5.3 INT4</code> (<code>10.25 MiB</code>) side by side,
-            then export six crisp 1280x720 launch cards for Show HN, X, or README docs.
+            <code>WinkSense</code> (<code>212.59 KB</code>), and bundled <code>WinkLang v6.0 INT4</code> (<code>10.46 MiB</code>, <code>0.9455</code> Macro-F1, <code>30/31</code> reps) side by side,
+            plus Head D ZIPA speech GOP calibration (<code>Spearman 0.6827</code>, <code>22.3 ms</code> CPU), then export six crisp 1280x720 launch cards.
           </p>
         </div>
         <aside class="tufte-note">
           <strong>Reproducibility Note</strong>
           Every number on this page comes from <code>demo/holdout_200.jsonl</code> (0 training overlap) and local CPU execution of
-          <code>python3 demo/run_demo.py --benchmark</code>. Even our two honest <code>v5.3</code> misses (<code>rep#10 bear with me</code>
-          and <code>rep#19 basketball hard pass</code>) stay unhidden inside the museum below.
+          <code>python3 demo/run_demo.py --benchmark</code>. Both former <code>v5.3</code> misses (<code>rep#10 bear with me</code> and <code>rep#19 basketball hard pass</code>)
+          are now fixed in <code>v6.0</code> (<code>30/31</code>); the single remaining miss (<code>rep#11 no cap</code>, idiom vs slang) stays unhidden below.
         </aside>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Gold Ref FP32</div>
-          <div class="kpi-val green">0.9465</div>
-          <div class="kpi-sub">+9.89 F1 vs 30B zero-shot</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Bundled INT4 v5.3</div>
-          <div class="kpi-val green">0.9277</div>
-          <div class="kpi-sub">+8.01 F1 vs 30B · 0.9375 v5.2 peak</div>
+          <div class="kpi-label">Bundled INT4 v6.0</div>
+          <div class="kpi-val green">0.9455</div>
+          <div class="kpi-sub">+9.79 F1 vs 30B · 30/31 hard reps</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">ONNX Model Size</div>
-          <div class="kpi-val amber">10.25 MiB</div>
-          <div class="kpi-sub">6.3x smaller via Block-32 INT4</div>
+          <div class="kpi-val amber">10.46 MiB</div>
+          <div class="kpi-sub">6.2x smaller · Block-32 INT4 + FP32 head</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Single-Thread CPU</div>
-          <div class="kpi-val">1.13 ms</div>
-          <div class="kpi-sub">p50 (1.14 ms mean) · 0.063 ms S1</div>
+          <div class="kpi-val">1.097 ms</div>
+          <div class="kpi-sub">p50 local CPU · 0.063 ms Stage 1</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Zero False-Positive Guard</div>
           <div class="kpi-val green">16/16 · 14/14</div>
-          <div class="kpi-sub">Code &amp; French silent (30B: 7/16)</div>
+          <div class="kpi-sub">Code &amp; French silent · 25/26 hard literal</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Head D · ZIPA GOP</div>
+          <div class="kpi-val green">0.6827 &rho;</div>
+          <div class="kpi-sub">Spearman vs human · 22.3 ms CPU</div>
         </div>
       </div>
     </section>
@@ -831,7 +831,7 @@
         <div class="panel">
           <div class="panel-title">
             <span>200-Sentence Blind Macro-F1 Leaderboard</span>
-            <span class="brand-pill">+8.01 F1 vs 30B</span>
+            <span class="brand-pill">+9.79 F1 vs 30B</span>
           </div>
           <p class="panel-sub">Comparing curated contrastive gold vs 30B zero-shot teacher and blind hard-label distillation</p>
           <div class="svg-wrap">
@@ -859,15 +859,15 @@
               <rect x="190" y="34" width="283.5" height="22" rx="5" fill="#047857" opacity="0.82" />
               <text x="480" y="49" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">0.9465 (+9.9)</text>
 
-              <!-- Row 2: v5.2 Peak INT4 0.9375 => w = 273.1 -->
-              <text x="182" y="85" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#111827" text-anchor="end">Ettin-17M INT4 v5.2 Peak</text>
-              <rect x="190" y="70" width="273.1" height="22" rx="5" fill="#059669" />
-              <text x="470" y="85" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">0.9375 (+9.0)</text>
+              <!-- Row 2: v6.0 Bundled INT4 0.9455 => w = (0.2455/0.30)*345 = 282.3 -->
+              <text x="182" y="85" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#111827" text-anchor="end">WinkLang v6.0 INT4 ★</text>
+              <rect x="190" y="70" width="282.3" height="22" rx="5" fill="#047857" stroke="#111827" stroke-width="1.2" />
+              <text x="479" y="85" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#047857">0.9455 (+9.79)</text>
 
-              <!-- Row 3: v5.3 Bundled INT4 0.9277 => w = 261.9 -->
-              <text x="182" y="121" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#111827" text-anchor="end">WinkLang v5.3 INT4 ★</text>
-              <rect x="190" y="106" width="261.9" height="22" rx="5" fill="#047857" stroke="#111827" stroke-width="1.2" />
-              <text x="459" y="121" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#047857">0.9277 (+8.0)</text>
+              <!-- Row 3: v5.3 Prior INT4 0.9277 => w = 261.9 -->
+              <text x="182" y="121" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#374151" text-anchor="end">WinkLang v5.3 INT4 (prev)</text>
+              <rect x="190" y="106" width="261.9" height="22" rx="5" fill="#10B981" opacity="0.72" />
+              <text x="459" y="121" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">0.9277 (+8.01)</text>
 
               <!-- Row 4: Qwen3-30B-FP8 0.8476 => w = 169.7 -->
               <text x="182" y="157" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#374151" text-anchor="end">Qwen3-30B-A3B-FP8</text>
@@ -896,7 +896,7 @@
         <div class="panel">
           <div class="panel-title">
             <span>3-Stage Browser Cascade: Size &amp; CPU Latency</span>
-            <span class="brand-pill">p50 = 1.13 ms (1.14 ms mean)</span>
+            <span class="brand-pill">p50 = 1.097 ms · 10.46 MiB</span>
           </div>
           <p class="panel-sub">Single-thread local CPU latency (ms) and artifact size vs 31.2 GB cloud teacher</p>
           <div class="svg-wrap">
@@ -927,8 +927,8 @@
               <rect x="420" y="38" width="162" height="92" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
               <text x="432" y="57" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#047857">STAGE 2 · CONTEXT BRAIN</text>
               <text x="432" y="77" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#111827">Ettin-17M INT4</text>
-              <text x="432" y="98" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#047857">10.25 MiB ONNX</text>
-              <text x="432" y="116" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">p50 1.13 ms · F1 0.928</text>
+              <text x="432" y="98" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#047857">10.46 MiB ONNX</text>
+              <text x="432" y="116" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">p50 1.097 ms · F1 0.9455</text>
 
               <!-- Bottom Half: Quantization & Footprint Bars (Log Scale Visual) -->
               <line x1="20" y1="152" x2="580" y2="152" stroke="rgba(17,24,39,0.10)" />
@@ -937,7 +937,7 @@
               <!-- Bar 1: WinkLang INT4 10.25 MiB -->
               <text x="165" y="200" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#047857" text-anchor="end">Ettin-17M Block-32 INT4</text>
               <rect x="174" y="186" width="52" height="20" rx="5" fill="#047857" />
-              <text x="234" y="200" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">10.25 MiB · 1.13 ms · F1 0.9277 (6.3x smaller)</text>
+              <text x="234" y="200" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#047857">10.46 MiB · 1.097 ms · F1 0.9455 (6.2x smaller)</text>
 
               <!-- Bar 2: Per-tensor INT8 Gather 16.38 MiB -->
               <text x="165" y="232" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#7F1D1D" text-anchor="end">Per-Tensor QUInt8 Gather</text>
@@ -952,7 +952,7 @@
               <!-- Bar 4: FP32 64.51 MiB vs Qwen3-30B 31.2 GB -->
               <text x="165" y="296" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="end">Qwen3-30B-A3B-FP8</text>
               <rect x="174" y="282" width="388" height="20" rx="5" fill="#D97706" opacity="0.88" />
-              <text x="184" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">31.2 GB (3,117x heavier · Cloud A100 · F1 0.8476)</text>
+              <text x="184" y="296" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">31.2 GB (3,054x heavier · Cloud A100 · F1 0.8476)</text>
             </svg>
           </div>
         </div>
@@ -980,7 +980,7 @@
         <div class="case-list">
           <div class="case-list-head">
             <span id="listCount">Showing 31 / 31 cases</span>
-            <span>30B · Distill · v5.3</span>
+            <span>30B · Distill · v6.0</span>
           </div>
           <div id="caseItems"></div>
         </div>
@@ -1007,7 +1007,7 @@
 
     <footer class="footer">
       <div>
-        <strong>WinkLang V5 Open-Core</strong> (Apache-2.0) · Built from <code>demo/holdout_200.jsonl</code> &amp; <code>demo/run_demo.py</code>. Zero external CDN dependencies.
+        <strong>WinkLang v6.0 Open-Core</strong> (Apache-2.0) · Built from <code>demo/holdout_200.jsonl</code> &amp; <code>demo/run_demo.py</code>. Zero external CDN dependencies.
       </div>
       <div>
         Parent platform: <a href="https://winklingo.com" target="_blank" rel="noopener">winklingo.com</a> ·
@@ -1017,7 +1017,7 @@
   </main>
 
 <script>
-const CASES = [{"id": "canary_0801", "rep_id": 1, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "for good", "sentence": "After ten exhausting winters in Chicago, Maya packed her apartment and moved to Lisbon for good.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning permanently or forever", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.5125, "winksense_ms": 0.092, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.942, "v53_ms": 1.274, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0802", "rep_id": 2, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "for good", "sentence": "The charity auction raised over forty thousand dollars for good causes across the county.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal prepositional phrase modifying good causes", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5642, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8745, "v53_ms": 1.021, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0803", "rep_id": 3, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "as long as", "sentence": "You can borrow my studio microphone over the weekend as long as you return it before Monday morning.", "gold_label": "IDIOM_PHRASE", "sense_note": "conditional conjunction meaning provided that", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6759, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9311, "v53_ms": 1.212, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0804", "rep_id": 4, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "as long as", "sentence": "The cedar dining table we built in the garage is nearly as long as the entire hallway.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical length comparison", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.477, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8386, "v53_ms": 1.203, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0805", "rep_id": 5, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGTM", "sentence": "Left two tiny naming nits on the parser tests, otherwise LGTM — feel free to squash and merge.", "gold_label": "TECH_ABBREV", "sense_note": "engineering review shorthand for Looks Good To Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.8744, "winksense_ms": 0.073, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9872, "v53_ms": 1.37, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0806", "rep_id": 6, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGFM", "sentence": "Checked the mobile Safari layout and the memory trace on my end, LGFM to ship in tonight's release.", "gold_label": "TECH_ABBREV", "sense_note": "engineering approval shorthand for Looks Good For Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.984, "winksense_ms": 0.072, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9899, "v53_ms": 1.341, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0807", "rep_id": 7, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "might as well call it a day", "sentence": "Our staging cluster is frozen until midnight, so we might as well call it a day and grab dinner.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning decide to stop working for the rest of the day", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9279, "winksense_ms": 0.078, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9344, "v53_ms": 1.381, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0808", "rep_id": 8, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "take it with a grain of salt", "sentence": "That anonymous hardware leak sounds exciting, but I would take it with a grain of salt until benchmarks drop.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning treat a claim with healthy skepticism", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9789, "winksense_ms": 0.082, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.948, "v53_ms": 1.368, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0809", "rep_id": 9, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "grain of salt", "sentence": "Under the macro lens, a single grain of salt looks like a translucent cubic crystal.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical salt crystal", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.8768, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8641, "v53_ms": 1.173, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0810", "rep_id": 10, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "bear with me", "sentence": "The projector dongle keeps dropping HDMI signal, so please bear with me for two more minutes.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom asking the listener to remain patient", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8224, "winksense_ms": 0.073, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.6991, "v53_ms": 1.246, "v53_ok": false, "verdict_note": "Honest v5.3 miss (2/31): hardware tokens ('projector dongle', 'HDMI signal') pulled the 17M encoder toward LITERAL_OR_NEGATIVE (0.70). Stage 1 WinkSense got it right."}, {"id": "canary_0811", "rep_id": 11, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "no cap", "sentence": "That tiny ramen stall behind the train station served the richest broth I have ever tasted, no cap.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang emphasizing truthfulness or no exaggeration", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8489, "winksense_ms": 0.078, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9523, "v53_ms": 1.222, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0812", "rep_id": 12, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "no cap", "sentence": "Because the reusable flask had no cap in my backpack, cold tea soaked every notebook inside.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal missing bottle lid", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.5416, "winksense_ms": 0.076, "winksense_ok": false, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8206, "v53_ms": 1.159, "v53_ok": true, "verdict_note": "Stage 1 WinkSense (213 KB TF-IDF) tripped on lexical cues, and Stage 2 Ettin-17M INT4 (10.25 MiB) resolved the full-sentence context cleanly in ~1.1 ms."}, {"id": "canary_0813", "rep_id": 13, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "slapped", "sentence": "Honestly, the live brass arrangement during the third act of the concert absolutely slapped.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning sounded or felt extraordinarily good", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8019, "winksense_ms": 0.069, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9911, "v53_ms": 1.04, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0814", "rep_id": 14, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "slapped", "sentence": "Sitting on the porch at dusk, Owen suddenly slapped a mosquito that landed on his forearm.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical striking motion", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.901, "winksense_ms": 0.067, "winksense_ok": false, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8358, "v53_ms": 1.14, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0815", "rep_id": 15, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "touch grass", "sentence": "You have been arguing about keyboard switches on Reddit for six straight hours; go outside and touch grass.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "internet slang urging someone to disconnect and return to real life", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9021, "winksense_ms": 0.074, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9903, "v53_ms": 1.205, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0816", "rep_id": 16, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "touch grass", "sentence": "The barefoot toddler giggled as she crouched in the backyard to touch grass covered in morning dew.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical act of touching lawn grass", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6213, "winksense_ms": 0.07, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8458, "v53_ms": 1.254, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0817", "rep_id": 17, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "pull your own weight", "sentence": "On a four-person startup team, everyone has to pull your own weight when launch week hits.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning contribute a fair share of effort", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.7773, "winksense_ms": 0.075, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9354, "v53_ms": 1.268, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0818", "rep_id": 18, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "hard pass", "sentence": "Paying forty dollars a month for a calendar app without offline sync is a hard pass from me.", "gold_label": "IDIOM_PHRASE", "sense_note": "colloquial idiom meaning an emphatic refusal", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": false, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8711, "winksense_ms": 0.066, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9349, "v53_ms": 1.198, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}, {"id": "canary_0819", "rep_id": 19, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "hard pass", "sentence": "The point guard fired a hard pass across the paint to beat the double team.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal forceful ball pass in sports", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6206, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9001, "v53_ms": 1.027, "v53_ok": false, "verdict_note": "Honest v5.3 miss (2/31): literal sports usage ('hard pass across the paint') still triggered IDIOM_PHRASE. More sports contrastive pairs are queued for the next training drop."}, {"id": "canary_0820", "rep_id": 20, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "all for it", "sentence": "If the design team wants to simplify the onboarding flow down to two screens, I am all for it.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning enthusiastically in favor", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6463, "winksense_ms": 0.067, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9365, "v53_ms": 1.22, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0821", "rep_id": 21, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "make do", "sentence": "Our main espresso grinder broke before the rush, so we had to make do with the backup hand mill.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning manage with whatever limited means are available", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8334, "winksense_ms": 0.07, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9408, "v53_ms": 1.289, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0822", "rep_id": 22, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "let him cook", "sentence": "His refactor looks strange right now, but he solved three race conditions last sprint — let him cook.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning give someone room to do brilliant creative work", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9673, "winksense_ms": 0.075, "winksense_ok": true, "v53_pred": "SLANG_COLLOQUIAL", "v53_conf": 0.9879, "v53_ms": 1.253, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0823", "rep_id": 23, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "cook", "sentence": "Simmer the tomato sauce on low heat and let the onions cook until they turn golden.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal culinary cooking action", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6187, "winksense_ms": 0.059, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8506, "v53_ms": 1.083, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0824", "rep_id": 24, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "on the fence", "sentence": "Several committee members are still on the fence about switching the curriculum to project-based grading.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning undecided between two options", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9364, "winksense_ms": 0.077, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9384, "v53_ms": 1.196, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0825", "rep_id": 25, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "on the fence", "sentence": "A small bluebird perched quietly on the fence while the gardener watered the hydrangeas.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical position atop a wooden fence", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.743, "winksense_ms": 0.082, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8584, "v53_ms": 1.275, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0826", "rep_id": 26, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "cut corners", "sentence": "Contractors who cut corners on waterproofing almost always cause expensive structural damage later.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning sacrifice quality to save time or money", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8542, "winksense_ms": 0.079, "winksense_ok": true, "v53_pred": "IDIOM_PHRASE", "v53_conf": 0.9419, "v53_ms": 1.078, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0827", "rep_id": 27, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "PTAL", "sentence": "I rebased the quantization pipeline onto main and fixed the tokenizer edge case — PTAL when you have a moment.", "gold_label": "TECH_ABBREV", "sense_note": "workplace shorthand for Please Take A Look", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.6264, "winksense_ms": 0.083, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9892, "v53_ms": 1.308, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0828", "rep_id": 28, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "YMMV", "sentence": "Switching my MacBook to low-power mode added three hours of battery life during travel, though YMMV.", "gold_label": "TECH_ABBREV", "sense_note": "shorthand for Your Mileage May Vary", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.9703, "winksense_ms": 0.074, "winksense_ok": true, "v53_pred": "TECH_ABBREV", "v53_conf": 0.9868, "v53_ms": 1.334, "v53_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v5.3 at ~1.1 ms single-thread CPU with zero cloud calls."}, {"id": "canary_0829", "rep_id": 29, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "lgtm", "sentence": "const lgtm = pullRequest.reviews.every((rev) => rev.state === 'APPROVED');", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "JavaScript variable identifier inside source code", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": false, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5724, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8793, "v53_ms": 1.382, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}, {"id": "canary_0830", "rep_id": 30, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "make_do", "sentence": "for (int i = 0; i < max_items; i++) { status |= make_do_fallback(items[i]); }", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "C-style loop and function call inside source code", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6842, "winksense_ms": 0.058, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.878, "v53_ms": 1.524, "v53_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v5.3 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards."}, {"id": "canary_0831", "rep_id": 31, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "french_fr", "lang": "fr", "span": "pour de bon", "sentence": "Apres deux ans a Lyon, Claire a ferme son atelier pour de bon afin de rejoindre sa famille.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "French sentence that must not trigger English idiom popups", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": false, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.9404, "winksense_ms": 0.065, "winksense_ok": true, "v53_pred": "LITERAL_OR_NEGATIVE", "v53_conf": 0.8592, "v53_ms": 1.442, "v53_ok": true, "verdict_note": "WinkLang v5.3 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error."}];
+const CASES = [{"id": "canary_0801", "rep_id": 1, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "for good", "sentence": "After ten exhausting winters in Chicago, Maya packed her apartment and moved to Lisbon for good.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning permanently or forever", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.5125, "winksense_ms": 0.092, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9346, "v60_ms": 1.303, "v60_ok": true}, {"id": "canary_0802", "rep_id": 2, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "for good", "sentence": "The charity auction raised over forty thousand dollars for good causes across the county.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal prepositional phrase modifying good causes", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5642, "winksense_ms": 0.083, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9221, "v60_ms": 1.034, "v60_ok": true}, {"id": "canary_0803", "rep_id": 3, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "as long as", "sentence": "You can borrow my studio microphone over the weekend as long as you return it before Monday morning.", "gold_label": "IDIOM_PHRASE", "sense_note": "conditional conjunction meaning provided that", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6759, "winksense_ms": 0.083, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.942, "v60_ms": 1.22, "v60_ok": true}, {"id": "canary_0804", "rep_id": 4, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "as long as", "sentence": "The cedar dining table we built in the garage is nearly as long as the entire hallway.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical length comparison", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.477, "winksense_ms": 0.067, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.8707, "v60_ms": 1.203, "v60_ok": true}, {"id": "canary_0805", "rep_id": 5, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGTM", "sentence": "Left two tiny naming nits on the parser tests, otherwise LGTM — feel free to squash and merge.", "gold_label": "TECH_ABBREV", "sense_note": "engineering review shorthand for Looks Good To Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.8744, "winksense_ms": 0.073, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "TECH_ABBREV", "v60_conf": 0.9201, "v60_ms": 1.69, "v60_ok": true}, {"id": "canary_0806", "rep_id": 6, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "LGFM", "sentence": "Checked the mobile Safari layout and the memory trace on my end, LGFM to ship in tonight's release.", "gold_label": "TECH_ABBREV", "sense_note": "engineering approval shorthand for Looks Good For Me", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.984, "winksense_ms": 0.072, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "TECH_ABBREV", "v60_conf": 0.9125, "v60_ms": 1.386, "v60_ok": true}, {"id": "canary_0807", "rep_id": 7, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "might as well call it a day", "sentence": "Our staging cluster is frozen until midnight, so we might as well call it a day and grab dinner.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning decide to stop working for the rest of the day", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9279, "winksense_ms": 0.078, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9404, "v60_ms": 1.403, "v60_ok": true}, {"id": "canary_0808", "rep_id": 8, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "take it with a grain of salt", "sentence": "That anonymous hardware leak sounds exciting, but I would take it with a grain of salt until benchmarks drop.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning treat a claim with healthy skepticism", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9789, "winksense_ms": 0.082, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9342, "v60_ms": 1.398, "v60_ok": true}, {"id": "canary_0809", "rep_id": 9, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "grain of salt", "sentence": "Under the macro lens, a single grain of salt looks like a translucent cubic crystal.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical salt crystal", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.8768, "winksense_ms": 0.067, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9184, "v60_ms": 1.169, "v60_ok": true}, {"id": "canary_0810", "rep_id": 10, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "bear with me", "sentence": "The projector dongle keeps dropping HDMI signal, so please bear with me for two more minutes.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom asking the listener to remain patient", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8224, "winksense_ms": 0.073, "winksense_ok": true, "verdict_note": "Fixed in WinkLang v6.0 (previously missed by v5.3): calibrated contrastive gold + FP32 head resolved 'bear with me' despite hardware context tokens ('projector dongle', 'HDMI signal').", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.7281, "v60_ms": 1.261, "v60_ok": true}, {"id": "canary_0811", "rep_id": 11, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "no cap", "sentence": "That tiny ramen stall behind the train station served the richest broth I have ever tasted, no cap.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang emphasizing truthfulness or no exaggeration", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8489, "winksense_ms": 0.078, "winksense_ok": true, "verdict_note": "Honest v6.0 single miss (1/31): predicted IDIOM_PHRASE (0.92) instead of SLANG_COLLOQUIAL. UX impact is benign (still triggers a popup card); Stage 1 WinkSense tagged SLANG_COLLOQUIAL (0.85).", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9208, "v60_ms": 1.234, "v60_ok": false}, {"id": "canary_0812", "rep_id": 12, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "no cap", "sentence": "Because the reusable flask had no cap in my backpack, cold tea soaked every notebook inside.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal missing bottle lid", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.5416, "winksense_ms": 0.076, "winksense_ok": false, "verdict_note": "Stage 1 WinkSense (213 KB TF-IDF) tripped on lexical cues, and Stage 2 Ettin-17M INT4 v6.0 (10.46 MiB) resolved the full-sentence context cleanly in ~1.1 ms.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.8694, "v60_ms": 1.161, "v60_ok": true}, {"id": "canary_0813", "rep_id": 13, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "slapped", "sentence": "Honestly, the live brass arrangement during the third act of the concert absolutely slapped.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning sounded or felt extraordinarily good", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.8019, "winksense_ms": 0.069, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "SLANG_COLLOQUIAL", "v60_conf": 0.9233, "v60_ms": 1.037, "v60_ok": true}, {"id": "canary_0814", "rep_id": 14, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "slapped", "sentence": "Sitting on the porch at dusk, Owen suddenly slapped a mosquito that landed on his forearm.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical striking motion", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.901, "winksense_ms": 0.067, "winksense_ok": false, "verdict_note": "Blind distillation collapsed here while WinkLang v6.0 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.8664, "v60_ms": 1.136, "v60_ok": true}, {"id": "canary_0815", "rep_id": 15, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "touch grass", "sentence": "You have been arguing about keyboard switches on Reddit for six straight hours; go outside and touch grass.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "internet slang urging someone to disconnect and return to real life", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9021, "winksense_ms": 0.074, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "SLANG_COLLOQUIAL", "v60_conf": 0.9236, "v60_ms": 1.205, "v60_ok": true}, {"id": "canary_0816", "rep_id": 16, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "touch grass", "sentence": "The barefoot toddler giggled as she crouched in the backyard to touch grass covered in morning dew.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical act of touching lawn grass", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6213, "winksense_ms": 0.07, "winksense_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v6.0 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9206, "v60_ms": 1.248, "v60_ok": true}, {"id": "canary_0817", "rep_id": 17, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "pull your own weight", "sentence": "On a four-person startup team, everyone has to pull your own weight when launch week hits.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning contribute a fair share of effort", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.7773, "winksense_ms": 0.075, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9248, "v60_ms": 1.253, "v60_ok": true}, {"id": "canary_0818", "rep_id": 18, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "hard pass", "sentence": "Paying forty dollars a month for a calendar app without offline sync is a hard pass from me.", "gold_label": "IDIOM_PHRASE", "sense_note": "colloquial idiom meaning an emphatic refusal", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": false, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": false, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8711, "winksense_ms": 0.066, "winksense_ok": true, "verdict_note": "WinkLang v6.0 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9166, "v60_ms": 1.217, "v60_ok": true}, {"id": "canary_0819", "rep_id": 19, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "hard pass", "sentence": "The point guard fired a hard pass across the paint to beat the double team.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal forceful ball pass in sports", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": false, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6206, "winksense_ms": 0.058, "winksense_ok": true, "verdict_note": "Fixed in WinkLang v6.0 (previously missed by v5.3): expanded contrastive literals resolved basketball 'hard pass across the paint' as LITERAL_OR_NEGATIVE (0.86) in 1.06 ms.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.8589, "v60_ms": 1.061, "v60_ok": true}, {"id": "canary_0820", "rep_id": 20, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "all for it", "sentence": "If the design team wants to simplify the onboarding flow down to two screens, I am all for it.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning enthusiastically in favor", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.6463, "winksense_ms": 0.067, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9274, "v60_ms": 1.249, "v60_ok": true}, {"id": "canary_0821", "rep_id": 21, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "make do", "sentence": "Our main espresso grinder broke before the rush, so we had to make do with the backup hand mill.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning manage with whatever limited means are available", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8334, "winksense_ms": 0.07, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9266, "v60_ms": 1.337, "v60_ok": true}, {"id": "canary_0822", "rep_id": 22, "cat_code": "B", "cat_label": "Cat B · Slang", "raw_category": "slang", "lang": "en", "span": "let him cook", "sentence": "His refactor looks strange right now, but he solved three race conditions last sprint — let him cook.", "gold_label": "SLANG_COLLOQUIAL", "sense_note": "slang meaning give someone room to do brilliant creative work", "teacher_30b_pred": "SLANG_COLLOQUIAL", "teacher_30b_ok": true, "blind_distill_pred": "SLANG_COLLOQUIAL", "blind_distill_ok": true, "gold_ref_fp32_pred": "SLANG_COLLOQUIAL", "gold_ref_fp32_ok": true, "winksense_pred": "SLANG_COLLOQUIAL", "winksense_conf": 0.9673, "winksense_ms": 0.075, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "SLANG_COLLOQUIAL", "v60_conf": 0.9106, "v60_ms": 1.277, "v60_ok": true}, {"id": "canary_0823", "rep_id": 23, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "cook", "sentence": "Simmer the tomato sauce on low heat and let the onions cook until they turn golden.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal culinary cooking action", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6187, "winksense_ms": 0.059, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9186, "v60_ms": 1.074, "v60_ok": true}, {"id": "canary_0824", "rep_id": 24, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "on the fence", "sentence": "Several committee members are still on the fence about switching the curriculum to project-based grading.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning undecided between two options", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.9364, "winksense_ms": 0.077, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.934, "v60_ms": 1.18, "v60_ok": true}, {"id": "canary_0825", "rep_id": 25, "cat_code": "D", "cat_label": "Cat D · Hard Literal", "raw_category": "hard_literal", "lang": "en", "span": "on the fence", "sentence": "A small bluebird perched quietly on the fence while the gardener watered the hydrangeas.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "literal physical position atop a wooden fence", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "LITERAL_OR_NEGATIVE", "blind_distill_ok": true, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.743, "winksense_ms": 0.082, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9173, "v60_ms": 1.263, "v60_ok": true}, {"id": "canary_0826", "rep_id": 26, "cat_code": "A", "cat_label": "Cat A · Idioms", "raw_category": "idiom", "lang": "en", "span": "cut corners", "sentence": "Contractors who cut corners on waterproofing almost always cause expensive structural damage later.", "gold_label": "IDIOM_PHRASE", "sense_note": "idiom meaning sacrifice quality to save time or money", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": true, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": true, "gold_ref_fp32_pred": "IDIOM_PHRASE", "gold_ref_fp32_ok": true, "winksense_pred": "IDIOM_PHRASE", "winksense_conf": 0.8542, "winksense_ms": 0.079, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "IDIOM_PHRASE", "v60_conf": 0.9204, "v60_ms": 1.079, "v60_ok": true}, {"id": "canary_0827", "rep_id": 27, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "PTAL", "sentence": "I rebased the quantization pipeline onto main and fixed the tokenizer edge case — PTAL when you have a moment.", "gold_label": "TECH_ABBREV", "sense_note": "workplace shorthand for Please Take A Look", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.6264, "winksense_ms": 0.083, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "TECH_ABBREV", "v60_conf": 0.9158, "v60_ms": 1.367, "v60_ok": true}, {"id": "canary_0828", "rep_id": 28, "cat_code": "C", "cat_label": "Cat C · Tech Abbrev", "raw_category": "tech_abbrev", "lang": "en", "span": "YMMV", "sentence": "Switching my MacBook to low-power mode added three hours of battery life during travel, though YMMV.", "gold_label": "TECH_ABBREV", "sense_note": "shorthand for Your Mileage May Vary", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": true, "gold_ref_fp32_pred": "TECH_ABBREV", "gold_ref_fp32_ok": true, "winksense_pred": "TECH_ABBREV", "winksense_conf": 0.9703, "winksense_ms": 0.074, "winksense_ok": true, "verdict_note": "Clean agreement across gold and WinkLang v6.0 at ~1.1 ms single-thread CPU with zero cloud calls.", "v60_pred": "TECH_ABBREV", "v60_conf": 0.9189, "v60_ms": 1.404, "v60_ok": true}, {"id": "canary_0829", "rep_id": 29, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "lgtm", "sentence": "const lgtm = pullRequest.reviews.every((rev) => rev.state === 'APPROVED');", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "JavaScript variable identifier inside source code", "teacher_30b_pred": "TECH_ABBREV", "teacher_30b_ok": false, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.5724, "winksense_ms": 0.058, "winksense_ok": true, "verdict_note": "WinkLang v6.0 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.929, "v60_ms": 1.414, "v60_ok": true}, {"id": "canary_0830", "rep_id": 30, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "normal_code", "lang": "code", "span": "make_do", "sentence": "for (int i = 0; i < max_items; i++) { status |= make_do_fallback(items[i]); }", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "C-style loop and function call inside source code", "teacher_30b_pred": "LITERAL_OR_NEGATIVE", "teacher_30b_ok": true, "blind_distill_pred": "TECH_ABBREV", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.6842, "winksense_ms": 0.058, "winksense_ok": true, "verdict_note": "Blind distillation collapsed here while WinkLang v6.0 contrastive gold stayed accurate. Explicit literal/code negative anchors prevent false popup cards.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9302, "v60_ms": 1.51, "v60_ok": true}, {"id": "canary_0831", "rep_id": 31, "cat_code": "E", "cat_label": "Cat E · Code & Non-EN", "raw_category": "french_fr", "lang": "fr", "span": "pour de bon", "sentence": "Apres deux ans a Lyon, Claire a ferme son atelier pour de bon afin de rejoindre sa famille.", "gold_label": "LITERAL_OR_NEGATIVE", "sense_note": "French sentence that must not trigger English idiom popups", "teacher_30b_pred": "IDIOM_PHRASE", "teacher_30b_ok": false, "blind_distill_pred": "IDIOM_PHRASE", "blind_distill_ok": false, "gold_ref_fp32_pred": "LITERAL_OR_NEGATIVE", "gold_ref_fp32_ok": true, "winksense_pred": "LITERAL_OR_NEGATIVE", "winksense_conf": 0.9404, "winksense_ms": 0.065, "winksense_ok": true, "verdict_note": "WinkLang v6.0 beats Qwen3-30B-FP8 and blind distillation here. The 30B zero-shot teacher misfired on domain/boundary context and blind distillation copied the error.", "v60_pred": "LITERAL_OR_NEGATIVE", "v60_conf": 0.9179, "v60_ms": 1.459, "v60_ok": true}];
 
 const CATEGORIES = [
   { code: "ALL", label: "All (31)" },
@@ -1026,7 +1026,7 @@ const CATEGORIES = [
   { code: "C", label: "C · Tech Abbrev (4)" },
   { code: "D", label: "D · Hard Literal (9)" },
   { code: "E", label: "E · Code & Non-EN (3)" },
-  { code: "DIFF", label: "Disagreements Only (9)", isDiff: true }
+  { code: "DIFF", label: "Disagreements Only (8)", isDiff: true }
 ];
 
 let state = {
@@ -1053,12 +1053,12 @@ function getFiltered() {
   const q = state.query.trim().toLowerCase();
   return CASES.filter(c => {
     if (state.cat === "DIFF") {
-      if (c.teacher_30b_ok && c.blind_distill_ok && c.winksense_ok && c.v53_ok) return false;
+      if (c.teacher_30b_ok && c.blind_distill_ok && c.winksense_ok && c.v60_ok) return false;
     } else if (state.cat !== "ALL" && c.cat_code !== state.cat) {
       return false;
     }
     if (!q) return true;
-    const hay = [c.span, c.sentence, c.sense_note, c.cat_label, c.raw_category, c.gold_label, c.teacher_30b_pred, c.v53_pred, c.lang].join(" ").toLowerCase();
+    const hay = [c.span, c.sentence, c.sense_note, c.cat_label, c.raw_category, c.gold_label, c.teacher_30b_pred, c.v60_pred, c.lang].join(" ").toLowerCase();
     return hay.includes(q);
   });
 }
@@ -1098,7 +1098,7 @@ function renderList(filtered) {
           <div class="ci-dots">
             <span class="dot ${c.teacher_30b_ok ? "ok" : "fail"}" title="Qwen3-30B-FP8">30B</span>
             <span class="dot ${c.blind_distill_ok ? "ok" : "fail"}" title="Blind 30B Distill INT4">Dst</span>
-            <span class="dot ${c.v53_ok ? "ok" : "fail"}" title="WinkLang v5.3 INT4">v5.3</span>
+            <span class="dot ${c.v60_ok ? "ok" : "fail"}" title="WinkLang v6.0 INT4">v6.0</span>
           </div>
         </div>
         <div class="ci-sent">${escHtml(c.sentence)}</div>
@@ -1171,14 +1171,14 @@ function renderInspector(filtered) {
         <div class="mc-foot">Confidence: ${(cur.winksense_conf * 100).toFixed(1)}% · Local TF-IDF + INT8</div>
       </div>
 
-      <div class="model-card ${cur.v53_ok ? "ok" : "fail"}">
+      <div class="model-card ${cur.v60_ok ? "ok" : "fail"}">
         <div class="mc-head">
-          <span class="mc-name">WinkLang v5.3 INT4 ★</span>
-          <span class="mc-spec">10.25 MiB · ${cur.v53_ms.toFixed(2)} ms</span>
+          <span class="mc-name">WinkLang v6.0 INT4 ★</span>
+          <span class="mc-spec">10.46 MiB · ${cur.v60_ms.toFixed(2)} ms</span>
         </div>
-        <div class="mc-pred ${cur.v53_ok ? "ok" : "fail"}">${cur.v53_ok ? "PASS" : "MISS"} · ${escHtml(cur.v53_pred)}</div>
-        <div class="conf-bar"><div class="conf-fill ${cur.v53_ok ? "" : "fail"}" style="width:${Math.round(cur.v53_conf * 100)}%"></div></div>
-        <div class="mc-foot">Confidence: ${(cur.v53_conf * 100).toFixed(1)}% · Macro-F1 0.9277 (+8.0 vs 30B)</div>
+        <div class="mc-pred ${cur.v60_ok ? "ok" : "fail"}">${cur.v60_ok ? "PASS" : "MISS"} · ${escHtml(cur.v60_pred)}</div>
+        <div class="conf-bar"><div class="conf-fill ${cur.v60_ok ? "" : "fail"}" style="width:${Math.round(cur.v60_conf * 100)}%"></div></div>
+        <div class="mc-foot">Confidence: ${(cur.v60_conf * 100).toFixed(1)}% · Macro-F1 0.9455 (+9.79 vs 30B · 30/31)</div>
       </div>
     </div>
 
@@ -1250,14 +1250,14 @@ const CARD_SPECS = [
   {
     id: "card-05-block32-quantization",
     filename: "winklang-card-05-block32-int4-math.png",
-    title: "Card 05 · Block-32 INT4 Compression (6.3x)",
+    title: "Card 05 · Block-32 INT4 + FP32 Head (6.2x)",
     channel: "DEV.to / ML Community",
     draw: drawCard5
   },
   {
     id: "card-06-opencore-and-corpus",
     filename: "winklang-card-06-opencore-1574-study.png",
-    title: "Card 06 · Apache-2.0 Open-Core + 1,574-Movie Study",
+    title: "Card 06 · Open-Core v6.0 + ZIPA GOP & 1,574-Movie Study",
     channel: "X Reply / Brand Anchor",
     draw: drawCard6
   }
@@ -1325,7 +1325,7 @@ function drawShell(ctx, kicker, slideNum) {
 
   ctx.fillStyle = "#111827";
   ctx.font = '700 17px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText("WinkLang V5 · Open-Core Local NLP", 102, H - 31);
+  ctx.fillText("WinkLang v6.0 · Open-Core Local NLP", 102, H - 31);
 
   ctx.fillStyle = "#6B7280";
   ctx.textAlign = "right";
@@ -1335,22 +1335,22 @@ function drawShell(ctx, kicker, slideNum) {
 }
 
 function drawCard1(ctx) {
-  drawShell(ctx, "WinkLang V5 Benchmark · 200-Sentence Strict Blind Holdout", "01 / 06");
+  drawShell(ctx, "WinkLang v6.0 Benchmark · 200-Sentence Strict Blind Holdout", "01 / 06");
 
   ctx.fillStyle = "#111827";
   ctx.font = '700 50px Georgia, serif';
-  ctx.fillText("10.25 MiB INT4 Beat a 30B FP8", 64, 154);
-  ctx.fillText("Model by +8.0 F1 in 1.13 ms", 64, 214);
+  ctx.fillText("10.46 MiB INT4 Beat a 30B FP8", 64, 154);
+  ctx.fillText("Model by +9.79 F1 in 1.097 ms", 64, 214);
 
   ctx.fillStyle = "#374151";
   ctx.font = '400 22px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText("Curated contrastive minimal pairs flipped the leaderboard on contextual idiom disambiguation.", 64, 262);
+  ctx.fillText("9,700 zero-leak contrastive gold rows flipped the board on contextual idiom disambiguation.", 64, 262);
 
   // 3 big metric tiles
   const tiles = [
-    { x: 64,  label: "BUNDLED INT4 (v5.3)", val: "0.9277", sub: "+8.01 F1 vs 30B · 0.9465 FP32 ref", accent: "#047857", bg: "#ECFDF5" },
-    { x: 454, label: "MODEL FOOTPRINT",     val: "10.25 MiB", sub: "3,117x smaller than Qwen3-30B FP8", accent: "#B45309", bg: "#FFF7E6" },
-    { x: 844, label: "SINGLE-THREAD CPU",   val: "1.13 ms", sub: "16/16 code silent · 14/14 FR silent", accent: "#111827", bg: "#FFFFFF" }
+    { x: 64,  label: "BUNDLED INT4 (v6.0)", val: "0.9455", sub: "+9.79 F1 vs 30B · 30/31 hard reps", accent: "#047857", bg: "#ECFDF5" },
+    { x: 454, label: "MODEL FOOTPRINT",     val: "10.46 MiB", sub: "3,054x smaller than Qwen3-30B FP8", accent: "#B45309", bg: "#FFF7E6" },
+    { x: 844, label: "SINGLE-THREAD CPU",   val: "1.097 ms", sub: "25/26 literal · 16/16 code · 14/14 FR", accent: "#111827", bg: "#FFFFFF" }
   ];
   tiles.forEach(t => {
     rr(ctx, t.x, 304, 372, 162, 16);
@@ -1381,7 +1381,7 @@ function drawCard1(ctx) {
   ctx.stroke();
 
   const rows = [
-    { y: 534, name: "WinkLang v5.3 INT4 (10.25 MiB)", score: "0.9277", w: 690, col: "#047857" },
+    { y: 534, name: "WinkLang v6.0 INT4 (10.46 MiB)", score: "0.9455", w: 710, col: "#047857" },
     { y: 568, name: "Qwen3-30B-A3B-FP8 (31.20 GB)",   score: "0.8476", w: 505, col: "#D97706" },
     { y: 602, name: "Blind 30B Distill INT4",         score: "0.7901", w: 370, col: "#B91C1C" }
   ];
@@ -1450,16 +1450,16 @@ function drawCard2(ctx) {
 
   ctx.fillStyle = "#047857";
   ctx.font = '700 54px Georgia, serif';
-  ctx.fillText("0.9277 F1", 690, 354);
+  ctx.fillText("0.9455 F1", 690, 354);
 
   const rightPts = [
-    "Same 17M encoder, same 10.25 MiB INT4 file.",
+    "Same 17M encoder, 10.46 MiB Block-32 INT4.",
     "Paired every span with literal & domain traps:",
     "",
     "• Source-code silent: 16 / 16 (100%)",
-    "• French text silent: 14 / 14 (100%)",
-    "• +13.8 F1 over blind distill, +8.0 vs 30B",
-    "• v5.2 peak: 0.9375 (30/31) · Gold ref: 0.9465"
+    "• French silent: 14 / 14 · Hard literal: 25 / 26",
+    "• +15.5 F1 over blind distill, +9.79 vs 30B",
+    "• 30 / 31 hard reps · p50 1.097 ms on 1 CPU"
   ];
   ctx.fillStyle = "#1F2937";
   ctx.font = '500 20px -apple-system, sans-serif';
@@ -1475,7 +1475,7 @@ function drawCard3(ctx) {
 
   ctx.fillStyle = "#374151";
   ctx.font = '400 22px -apple-system, sans-serif';
-  ctx.fillText("Filter webpage noise in 35 microseconds before touching the 10.25 MiB transformer.", 64, 198);
+  ctx.fillText("Filter webpage noise in 35 microseconds before touching the 10.46 MiB transformer.", 64, 198);
 
   const stages = [
     {
@@ -1491,9 +1491,9 @@ function drawCard3(ctx) {
       bg: "#FFFFFF", bd: "rgba(17,24,39,0.16)", col: "#B45309"
     },
     {
-      x: 852, tag: "STAGE 2 · CONTEXT BRAIN", name: "Ettin-17M INT4",
-      size: "10.25 MiB ONNX", lat: "1.13 ms p50", f1: "0.9277 F1 (+8.0 vs 30B)",
-      desc: ["Block-32 INT4 ModernBERT.", "Resolves hard minimal pairs", "with 16/16 code rejection."],
+      x: 852, tag: "STAGE 2 · CONTEXT BRAIN", name: "Ettin-17M INT4 v6",
+      size: "10.46 MiB ONNX", lat: "1.097 ms p50", f1: "0.9455 F1 (+9.79 vs 30B)",
+      desc: ["Block-32 INT4 + FP32 head.", "30/31 hard minimal pairs", "with 16/16 code rejection."],
       bg: "#ECFDF5", bd: "#047857", col: "#047857"
     }
   ];
@@ -1632,7 +1632,7 @@ function drawCard5(ctx) {
 
   ctx.fillStyle = "#111827";
   ctx.font = '700 46px Georgia, serif';
-  ctx.fillText("Shrinking ModernBERT 6.3x", 64, 150);
+  ctx.fillText("Shrinking ModernBERT 6.2x", 64, 150);
   ctx.fillText("Without Falling Off the Gather Cliff", 64, 206);
 
   ctx.fillStyle = "#374151";
@@ -1641,10 +1641,10 @@ function drawCard5(ctx) {
 
   // 4 step horizontal ladder
   const steps = [
-    { x: 64,  label: "1. FP32 ONNX",       size: "64.51 MiB", f1: "0.9285 F1", note: "Too large for MV3",     bg: "#FFFFFF", col: "#4B5563" },
-    { x: 358, label: "2. Dynamic INT8",    size: "53.64 MiB", f1: "0.9285 F1", note: "Gather untouched",      bg: "#FFFFFF", col: "#4B5563" },
-    { x: 652, label: "3. Per-Tensor INT8", size: "16.38 MiB", f1: "0.8685 F1", note: "Outlier cliff (-6pt!)", bg: "#FEF2F2", col: "#B91C1C" },
-    { x: 946, label: "4. Block-32 INT4 ★", size: "10.25 MiB", f1: "0.9277 F1", note: "6.3x smaller, 1.13ms",  bg: "#ECFDF5", col: "#047857" }
+    { x: 64,  label: "1. FP32 ONNX",       size: "64.51 MiB", f1: "0.9418 F1", note: "Too large for MV3",      bg: "#FFFFFF", col: "#4B5563" },
+    { x: 358, label: "2. Dynamic INT8",    size: "53.64 MiB", f1: "0.9285 F1", note: "Gather untouched",       bg: "#FFFFFF", col: "#4B5563" },
+    { x: 652, label: "3. Per-Tensor INT8", size: "16.38 MiB", f1: "0.8685 F1", note: "Outlier cliff (-6pt!)",  bg: "#FEF2F2", col: "#B91C1C" },
+    { x: 946, label: "4. Block-32 INT4 ★", size: "10.46 MiB", f1: "0.9455 F1", note: "6.2x smaller, 1.097ms",  bg: "#ECFDF5", col: "#047857" }
   ];
   steps.forEach((s, i) => {
     rr(ctx, s.x, 294, 270, 210, 16);
@@ -1683,7 +1683,7 @@ function drawCard5(ctx) {
   ctx.fillText("MatMulNBits (block_size=32, 4-bit) + GatherBlockQuantized (block_size=32, 4-bit)", 224, 566);
   ctx.fillStyle = "#9CA3AF";
   ctx.font = '500 15.5px ui-monospace, Menlo, monospace';
-  ctx.fillText("Local 32-weight scales protect embedding vectors from single-token outliers -> 4e-6 pre-quant parity.", 92, 598);
+  ctx.fillText("Block-32 sym scales + FP32 classification head protect outliers -> 3e-6 pre-quant parity, 30/31 reps.", 92, 598);
 }
 
 function drawCard6(ctx) {
@@ -1708,11 +1708,11 @@ function drawCard6(ctx) {
     "# onnxruntime + tokenizers + numpy only",
     "",
     "$ python3 demo/run_demo.py --benchmark",
-    "WinkSense 213KB : Macro-F1 0.8326 (0.06 ms)",
-    "Ettin-17M INT4  : Macro-F1 0.9277 (1.13 ms)",
-    "Code silent     : 16/16  |  FR silent: 14/14",
+    "Ettin-17M v6 INT4: F1 0.9455 (1.097ms, 30/31)",
+    "Code silent 16/16 | FR 14/14 | Lit 25/26",
+    "Head D ZIPA GOP  : Spearman 0.6827 (22.3ms)",
     "",
-    "Compliance audit: 0 AGPL · 0 CC-BY-NC"
+    "Compliance audit : 0 AGPL · 0 CC-BY-NC"
   ];
   ctx.fillStyle = "#F9FAFB";
   ctx.font = '500 18px ui-monospace, Menlo, monospace';

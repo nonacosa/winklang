@@ -5,11 +5,11 @@
 > **Live Interactive Playground (Zero-Install, Offline HTML):** [Try all 31 failure-vs-fix cases & launch cards →](https://nonacosa.github.io/winklang/) · Built by [WinkLingo](https://winklingo.com) ([1,574-Movie Speaking Speed Study](https://winklingo.com/en/data/movie-speaking-speed-study))
 
 
-**How a 10.25 MiB 17M-parameter encoder beat a 30B FP8 zero-shot teacher by up to +9.0 F1 on contextual idiom disambiguation, and why blind LLM distillation caused a -15.6pt collapse.**
+**How a 10.46 MiB 17M-parameter encoder beat a 30B FP8 zero-shot teacher by +9.79 F1 on contextual idiom disambiguation, and why blind LLM distillation caused a -15.6pt collapse.**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Size](https://img.shields.io/badge/Ettin--17M_INT4-10.25_MiB-047857.svg)](models/ettin_17m_int4.onnx)
-[![Latency](https://img.shields.io/badge/CPU_p50-1.13_ms-D97706.svg)](demo/run_demo.py)
+[![Size](https://img.shields.io/badge/Ettin--17M_INT4_v6-10.46_MiB-047857.svg)](models/ettin_17m_int4.onnx)
+[![Latency](https://img.shields.io/badge/CPU_p50-1.097_ms-D97706.svg)](demo/run_demo.py)
 [![Compliance](https://img.shields.io/badge/AGPL_%2F_NC-0_Hits-047857.svg)](COMPLIANCE.md)
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Compliance & License Audit](COMPLIANCE.md) | [NOTICE](NOTICE)
@@ -28,7 +28,7 @@ We tested that assumption on a real A100 GPU canary (`1.08 CU`, `Qwen/Qwen3-30B-
 
 1. **Zero-shot 30B FP8 capped out at `Macro-F1 = 0.8476`**: `Qwen3-30B-FP8` nailed literal English twins (`26/26`), yet misfired badly on source-code identifiers like `const lgtm = ...` (**`7/16`**) and French sentences like `pour de bon` (**`10/14`**).
 2. **Blind hard-label distillation collapsed `-15.6pt`**: Distilling those noisy 30B labels directly into `Ettin-17M` dragged the student down to **`0.8185`** (INT8, `53.64 MiB`) and **`0.7901`** (INT4, `10.25 MiB`, **`25/31`** reps, source code rejection collapsing to **`1/16`**).
-3. **Curated contrastive gold flipped the leaderboard (+8.0 to +9.9 F1 over 30B)**: Training the exact same **17M encoder (`jhu-clsp/ettin-encoder-17m`, MIT)** on contrastive idiomatic-vs-literal gold pairs with code and non-English negatives hit **`0.9465`** on the A100 gold reference (**`+9.9 F1`** vs. 30B), peaked at **`0.9375`** (**`+9.0 F1`**, `30/31` reps, `1.13 ms`) in `v5.2` Block-32 INT4 (`10.25 MiB`), and ships here as the bundled `v5.3` zero-false-positive INT4 checkpoint at **`0.9277`** (**`+8.0 F1`** vs. 30B, **`+13.8 F1`** vs. blind distillation, **`16/16`** code silent, **`14/14`** French silent, **`1.13 ms`** single-thread CPU).
+3. **Curated contrastive gold flipped the leaderboard (+9.79 F1 over 30B)**: Training the exact same **17M encoder (`jhu-clsp/ettin-encoder-17m`, MIT)** on 9,700 deduped zero-leak contrastive gold rows with code and non-English negatives hit **`0.9465`** on the A100 FP32 gold reference (**`+9.89 F1`** vs. 30B), and ships here as the bundled **`v6.0` Block-32 INT4 + FP32 head** checkpoint (`models/ettin_17m_int4.onnx`, **`10.46 MiB`**) at **`0.9455` Macro-F1** (**`+9.79 F1`** vs. 30B, **`+15.54 F1`** vs. blind distillation, **`30/31`** hard reps, **`25/26`** hard literal, **`16/16`** code silent, **`14/14`** French silent, **`1.097 ms`** single-thread CPU).
 
 **Takeaway**: For ultra-compact edge NLP, data calibration beats parameter count. Never feed raw zero-shot LLM hard labels straight into a small student without negative anchors and agreement filtering.
 
@@ -45,11 +45,13 @@ All rows below are evaluated on the exact same `200`-sentence holdout (`demo/hol
 | `Ettin-17M` INT8 (Blind 30B Distill) | 30B hard labels (800 rows) | `53.64 MiB` INT8 | `0.8185` | `-2.91` | `28 / 31` | `23 / 26` | `3/16` · `14/14` | `0.82 ms` (VM) |
 | `Ettin-17M` FP32 (A100 Gold Ref) | 800 curated gold rows | PyTorch FP32 | **`0.9465`** | **`+9.89 F1`** | `27 / 31` | `17 / 26` | `16/16` · `14/14` | A100 ref |
 | `Ettin-17M` INT4 (`v5.2` Peak) | 8,000 balanced contrastive gold | `10.25 MiB` INT4 | **`0.9375`** | **`+8.99 (+9.0) F1`** | **`30 / 31`** | — | — | `1.13 ms` |
-| **`Ettin-17M` INT4 (`v5.3`, Bundled ★)** | 9,700 contrastive gold rows | **`10.25 MiB` ONNX** | **`0.9277`** | **`+8.01 F1` (+13.8 vs distill)** | **`29 / 31`** | **`23 / 26`** | **`16/16` · `14/14`** | **`1.13 ms`** |
+| **`Ettin-17M` INT4 (`v6.0`, Bundled ★)** | 9,700 zero-leak contrastive gold + FP32 head | **`10.46 MiB` ONNX** | **`0.9455`** | **`+9.79 F1` (+15.5 vs distill)** | **`30 / 31`** | **`25 / 26`** | **`16/16` · `14/14`** | **`1.097 ms`** |
+| `Ettin-17M` INT4 (`v5.3`, prior) | 9,700 contrastive gold rows | `10.25 MiB` ONNX | `0.9277` | `+8.01 F1` (+13.8 vs distill) | `29 / 31` | `23 / 26` | `16/16` · `14/14` | `1.13 ms` |
 | **`WinkSense` Gatekeeper (Bundled ★)** | 8,000 balanced contrastive gold | **`212.59 KB` JSON** | `0.8326` | Stage-1 fast filter | `29 / 31` | `21 / 26` | `14/16` · `14/14` | **`0.063 ms`** |
 | **`WinkDOM` Filter (Bundled ★)** | 1,536 HTML DOM snippets | **`34.20 KB` JSON** | `0.8880` (`384` test) | Stage-0 DOM filter | — | — | — | **`0.035 ms`** |
+| **`Head D · ZIPA GOP` Calibration (Bundled ★)** | 2,500 SpeechOcean762 utterances | **`4.15 KB` JSON** (+ 67.4 MiB ZIPA) | **`0.6827` Spearman ρ** | vs human total (`MAE 0.88`) | — | — | `CC-BY-4.0` clean | **`22.3 ms`** |
 
-> **Why Block-32 INT4 (`10.25 MiB`)?** In ModernBERT `ettin-encoder-17m`, the `50,368 x 256` token embedding table accounts for 76% of all weights (`51.5 MiB` in FP32). Naive per-tensor `QUInt8` on `Gather` dropped Macro-F1 to `0.8685` (`16.38 MiB`). Applying Block-32 4-bit quantization to both `MatMul` and `Gather` (`MatMulNBits` + `GatherBlockQuantized`) shrinks the full ONNX graph **6.3x** (`64.51 MiB -> 10.25 MiB`) while preserving accuracy.
+> **Why Block-32 INT4 + FP32 Head (`10.46 MiB`)?** In ModernBERT `ettin-encoder-17m`, the `50,368 x 256` token embedding table accounts for 76% of all weights (`51.5 MiB` in FP32). Naive per-tensor `QUInt8` on `Gather` dropped Macro-F1 to `0.8685` (`16.38 MiB`). Applying symmetric Block-32 4-bit quantization to both `MatMul` and `Gather` (`MatMulNBits` + `GatherBlockQuantized`) while keeping `/inner/head/dense/MatMul` in FP32 shrinks the full ONNX graph **6.2x** (`64.51 MiB -> 10.46 MiB`) while holding `0.9455` Macro-F1 (`3e-6` pre-quant parity).
 
 ---
 
@@ -73,7 +75,7 @@ Only three lightweight packages are required (`onnxruntime`, `tokenizers`, `nump
 ```bash
 pip install -r requirements.txt
 
-# 1. Run the 3-stage showcase (WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 10.25MiB)
+# 1. Run the 3-stage showcase (WinkDOM 34KB -> WinkSense 213KB -> Ettin-17M INT4 v6.0 10.46MiB)
 python3 demo/run_demo.py
 
 # 2. Reproduce the exact 200-sentence blind holdout benchmark & CPU latency locally
@@ -100,7 +102,7 @@ Everything in this repository is licensed under **Apache-2.0** (`LICENSE`, `NOTI
 
 WinkLang is the open-core local NLP engine extracted from **[WinkLingo](https://winklingo.com)**, a context-first English learning platform built around real cinema and web reading:
 
-- **Open-Core (this repo, Apache-2.0)**: `WinkDOM` (`34.20 KB`), `WinkSense` (`212.59 KB`), `Ettin-17M INT4` (`10.25 MiB`), fast tokenizer, zero-PyTorch Python inference demo, 200-sentence blind holdout benchmark, and commercial license audit.
+- **Open-Core (this repo, Apache-2.0)**: `WinkDOM` (`34.20 KB`), `WinkSense` (`212.59 KB`), `Ettin-17M INT4 v6.0` (`10.46 MiB`, `0.9455` F1, `30/31` reps), `ZIPA GOP Calibration` (`Spearman 0.6827`, `22.3 ms`), fast tokenizer, zero-PyTorch Python inference demo, 200-sentence blind holdout benchmark, and commercial license audit.
 - **Private ([WinkLingo](https://winklingo.com))**: 1.89M curated movie/TV dialogue clips, 333M YouTube bilingual subtitle index, cinematic sense-alignment heads, and personalized FSRS spaced-repetition workflows.
 
 If you want to experience contextual idiom, slang, and movie-clip learning end-to-end without building your own extension, try **[WinkLingo](https://winklingo.com)**.

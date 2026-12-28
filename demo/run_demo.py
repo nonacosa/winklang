@@ -7,7 +7,7 @@ ZERO PyTorch, ZERO scikit-learn, and ZERO network access:
 
   Stage 0 · WinkDOM   (34.20 KB JSON)  : HTML main-content vs. boilerplate/noise filter
   Stage 1 · WinkSense (212.59 KB JSON) : Sub-millisecond TF-IDF + INT8 linear gatekeeper
-  Stage 2 · Ettin-17M (10.25 MiB ONNX) : Block-32 INT4 contextual idiom/slang/abbrev brain
+  Stage 2 · Ettin-17M (10.46 MiB ONNX) : Block-32 INT4 v6.0 contextual idiom/slang/abbrev brain
 
 Usage:
   python3 demo/run_demo.py
@@ -198,7 +198,7 @@ class WinkSenseGatekeeper:
 
 
 class EttinINT4Classifier:
-    """Stage 2: 10.25 MiB Block-32 INT4 ModernBERT ONNX contextual brain."""
+    """Stage 2: 10.46 MiB Block-32 INT4 v6.0 ModernBERT ONNX contextual brain."""
 
     LABELS = [
         "IDIOM_PHRASE",
