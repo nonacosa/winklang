@@ -1,5 +1,7 @@
 # WinkLang
 
+> **v6.0 Wave 1 Update (Dec 28, 2026):** `ettin_17m_int4.onnx` upgraded on **9,700 deduped zero-leak gold rows** (`Macro-F1: 0.9277 → 0.9455`, `30/31` representative hard cases, `hard_literal 25/26`, `code 16/16`, `French 14/14`, `CPU p50 = 1.097ms`, `10.46 MiB` INT4). Also added `models/zipa_gop_calibration_v1.json` (CC-BY-4.0 `zipa-small-crctc-500k` + `speechocean762`, **Spearman `0.6827`** vs human total score, `22.3ms` CPU).
+
 > **Live Interactive Playground (Zero-Install, Offline HTML):** [Try all 31 failure-vs-fix cases & launch cards →](https://nonacosa.github.io/winklang/) · Built by [WinkLingo](https://winklingo.com) ([1,574-Movie Speaking Speed Study](https://winklingo.com/en/data/movie-speaking-speed-study))
 
 

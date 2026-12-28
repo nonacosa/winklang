@@ -1,0 +1,214 @@
+{
+  "format": "zipa-gop-calibration-v1",
+  "execution_backend": "local_apple_silicon_cpu_int8_onnx_0cu_fallback_after_colab_503",
+  "model_repo": "anyspeech/zipa-small-crctc-500k",
+  "model_file": "model.int8.onnx",
+  "model_int8_size_mib": 67.4,
+  "model_license": "CC-BY-4.0",
+  "dataset_repo": "mispeech/speechocean762",
+  "dataset_source": "OpenSLR-101 speechocean762 (CC-BY-4.0)",
+  "dataset_license": "CC-BY-4.0",
+  "compliance_audit": {
+    "status": "PASS",
+    "checked_repos": [
+      "anyspeech/zipa-small-crctc-500k",
+      "mispeech/speechocean762"
+    ],
+    "blocked_tokens": [
+      "-ns-",
+      "openpronounce",
+      "wav2vec2-base-phones-en",
+      "agpl",
+      "nc-sa"
+    ],
+    "installed_packages_scanned": 71,
+    "violations": 0
+  },
+  "hf_licenses_verified": {
+    "anyspeech/zipa-small-crctc-500k": {
+      "license": "cc-by-4.0",
+      "gated": false
+    },
+    "mispeech/speechocean762": {
+      "license": "apache-2.0",
+      "gated": false
+    }
+  },
+  "ort_provider": "CPUExecutionProvider_4t",
+  "splits": {
+    "train_utterances": 2500,
+    "test_utterances": 2500
+  },
+  "feature_names": [
+    "ctc_gop_llr_per_phone",
+    "ctc_gop_per_phone",
+    "ipa_match_1_minus_per",
+    "ipa_per",
+    "emitted_mean_conf",
+    "emitted_p10_conf",
+    "emitted_min_conf",
+    "frame_entropy",
+    "blank_ratio",
+    "abs_len_ratio_err",
+    "emitted_phones_per_sec"
+  ],
+  "standardizer_mean": [
+    -1.815259,
+    -2.931265,
+    0.562119,
+    0.447247,
+    0.734844,
+    0.493663,
+    0.375957,
+    0.576934,
+    0.737927,
+    0.165306,
+    6.001118
+  ],
+  "standardizer_std": [
+    1.538599,
+    1.968686,
+    0.277694,
+    0.301021,
+    0.088731,
+    0.103267,
+    0.114049,
+    0.197924,
+    0.078847,
+    0.16468,
+    1.628392
+  ],
+  "ridge_weights": [
+    0.102767,
+    0.948554,
+    0.381492,
+    0.495342,
+    -0.463544,
+    0.19441,
+    0.137724,
+    -0.293717,
+    -0.355225,
+    0.019843,
+    -0.006982
+  ],
+  "ridge_intercept": 7.618404,
+  "isotonic_curve": {
+    "raw_score_x": [
+      4.4327,
+      4.6836,
+      4.9344,
+      5.1852,
+      5.4361,
+      5.6869,
+      5.9378,
+      6.1886,
+      6.4395,
+      6.6903,
+      6.9412,
+      7.192,
+      7.4429,
+      7.6937,
+      7.9446,
+      8.1954,
+      8.4462,
+      8.6971,
+      8.9479,
+      9.1988,
+      9.4496
+    ],
+    "calibrated_accuracy_0_10": [
+      4.441,
+      4.627,
+      4.627,
+      4.908,
+      5.032,
+      5.032,
+      5.6,
+      6.0,
+      6.549,
+      6.646,
+      7.063,
+      7.384,
+      7.775,
+      7.837,
+      8.194,
+      8.257,
+      8.536,
+      8.648,
+      8.75,
+      8.955,
+      8.955
+    ],
+    "calibrated_score_0_100": [
+      44.4,
+      46.3,
+      46.3,
+      49.1,
+      50.3,
+      50.3,
+      56.0,
+      60.0,
+      65.5,
+      66.5,
+      70.6,
+      73.8,
+      77.7,
+      78.4,
+      81.9,
+      82.6,
+      85.4,
+      86.5,
+      87.5,
+      89.5,
+      89.5
+    ]
+  },
+  "traffic_light_thresholds_0_100": {
+    "green_min": 80.0,
+    "amber_min": 60.0,
+    "red_below": 60.0
+  },
+  "sample_decodes": [
+    {
+      "utt_id": "000030012",
+      "text": "MARK IS GOING TO SEE ELEPHANT",
+      "human_accuracy": 9,
+      "ref_ipa": "mɑɹkɪzgoʊɪŋtusiɛlɪfənt",
+      "hyp_ipa": "mɑɹkɪzgoʊɪntusiɛləfənt",
+      "ctc_gop": -0.948,
+      "per": 0.091
+    },
+    {
+      "utt_id": "000030024",
+      "text": "KATE LOVES CHINA",
+      "human_accuracy": 7,
+      "ref_ipa": "kɛtləvztʃaɪnə",
+      "hyp_ipa": "keɪtənləvztʃaɪnə",
+      "ctc_gop": -2.369,
+      "per": 0.308
+    },
+    {
+      "utt_id": "000030040",
+      "text": "TWO SIX FOUR EIGHT",
+      "human_accuracy": 9,
+      "ref_ipa": "tusɪksfɔɹeɪt",
+      "hyp_ipa": "tusɪksfɔɹeɪt",
+      "ctc_gop": -0.331,
+      "per": 0.0
+    }
+  ],
+  "test_metrics": {
+    "calibrated_vs_human_accuracy_pearson_r": 0.6487,
+    "calibrated_vs_human_accuracy_spearman_rho": 0.6502,
+    "calibrated_vs_human_total_pearson_r": 0.6822,
+    "calibrated_vs_human_total_spearman_rho": 0.6827,
+    "pure_ctc_gop_pearson_r": 0.5208,
+    "pure_ctc_gop_spearman_rho": 0.5526,
+    "mae_0_10": 0.8825,
+    "rmse_0_10": 1.192,
+    "latency_mean_ms": 25.37,
+    "latency_p50_ms": 22.3,
+    "latency_p95_ms": 45.87,
+    "mean_rtf": 0.0067
+  }
+}
