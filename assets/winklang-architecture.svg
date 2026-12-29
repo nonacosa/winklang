@@ -1,134 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="WinkLang Open-Core Browser-Native Architecture and Wave 0 17M vs 30B Ablation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="WinkLang 3-Step Local English Context Pipeline and Benchmark Overview">
   <defs>
     <style>
       .bg { fill: #F6F4EF; }
-      .panel { fill: #FFFFFF; stroke: #D8D1C4; stroke-width: 1.5; rx: 14; }
-      .panel-amber { fill: #FFF9EC; stroke: #D97706; stroke-width: 1.8; rx: 14; }
-      .panel-green { fill: #ECFDF5; stroke: #047857; stroke-width: 1.6; rx: 14; }
-      .panel-red { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.4; rx: 14; }
-      .panel-private { fill: #FAF7F2; stroke: #9CA3AF; stroke-width: 1.5; stroke-dasharray: 6 5; rx: 14; }
-      .title { font: 700 21px Georgia, "Times New Roman", serif; fill: #111827; }
-      .subtitle { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4B5563; }
-      .sec-label { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1px; fill: #B45309; }
-      .sec-label-priv { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1px; fill: #6B7280; }
-      .box-title { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
-      .box-sub { font: 500 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
-      .metric { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
-      .metric-amber { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
-      .metric-red { font: 700 11.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B91C1C; }
-      .pill { fill: #F2EDE3; rx: 6; }
+      .panel { fill: #FFFFFF; stroke: #D8D1C4; stroke-width: 1.5; }
+      .panel-amber { fill: #FFFBF0; stroke: #D97706; stroke-width: 2; }
+      .panel-green { fill: #ECFDF5; stroke: #047857; stroke-width: 1.6; }
+      .panel-slate { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.5; }
+      .panel-soft { fill: #FDFCF9; stroke: #E5DEC9; stroke-width: 1.5; }
+      .title { font: 700 22px Georgia, "Times New Roman", serif; fill: #111827; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4B5563; }
+      .sec-label { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.6px; fill: #B45309; }
+      .box-title { font: 700 15px Georgia, "Times New Roman", serif; fill: #111827; }
+      .box-sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+      .metric { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
+      .metric-amber { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
+      .metric-red { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B91C1C; }
+      .pill { fill: #F2EDE3; }
       .pill-txt { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .arrow { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
-      .arrow-soft { stroke: #9CA3AF; stroke-width: 1.6; stroke-dasharray: 4 4; fill: none; marker-end: url(#arrowhead-soft); }
-      .foot { font: 500 11.2px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
+      .arrow { stroke: #D97706; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .foot { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
     </style>
     <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#374151" />
-    </marker>
-    <marker id="arrowhead-soft" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#9CA3AF" />
+      <polygon points="0 0, 9 3.5, 0 7" fill="#D97706" />
     </marker>
   </defs>
 
-  <rect width="1120" height="660" class="bg" />
+  <rect width="1120" height="640" class="bg" />
+  <rect x="0" y="0" width="1120" height="6" fill="#B45309" />
 
   <!-- Header -->
-  <text x="36" y="42" class="title">WinkLang v6.0 Open-Core: 10.46 MiB Local Cascade Beating 30B Zero-Shot by +9.79 F1</text>
-  <text x="36" y="64" class="subtitle">Apache-2.0 Open Weights &amp; Demo | Zero Cloud API | 1.097 ms CPU p50 | Head D ZIPA GOP Spearman 0.6827</text>
+  <text x="36" y="42" class="title">WinkLang: Popup Idioms &amp; Slang. Stay Quiet on Everything Else.</text>
+  <text x="36" y="64" class="subtitle">10.5 MB local ONNX engine · ~1.1 ms single-core CPU · Apache-2.0 · Zero cloud APIs · Zero PyTorch</text>
 
-  <!-- Open-Core Outer Container -->
-  <rect x="28" y="82" width="1064" height="422" fill="#FDFCF9" stroke="#E5DEC9" stroke-width="1.5" rx="18" />
-  <text x="46" y="106" class="sec-label">OPEN-CORE PUBLIC RUNTIME (APACHE-2.0 / MIT / CC-BY-4.0)  ·  LOCAL CPU &amp; CHROME MV3 / OPFS / WASM SIMD</text>
+  <!-- Pipeline Outer Container -->
+  <rect x="28" y="84" width="1064" height="232" rx="16" ry="16" class="panel-soft" />
+  <text x="46" y="108" class="sec-label">3-STEP LOCAL PIPELINE (RUNS IN YOUR BROWSER OR ON LOCAL CPU)</text>
 
-  <!-- Stage 0: WinkDOM -->
-  <rect x="46" y="124" width="206" height="154" class="panel" />
-  <rect x="58" y="136" width="66" height="20" class="pill" />
-  <text x="66" y="150" class="pill-txt">STAGE 0</text>
-  <text x="58" y="178" class="box-title">WinkDOM Filter</text>
-  <text x="58" y="197" class="box-sub">34.20 KB INT8 DOM model</text>
-  <text x="58" y="214" class="box-sub">+ defuddle (MIT) &amp; code strip</text>
-  <text x="58" y="238" class="metric">F1 0.888 | 0.035 ms CPU</text>
-  <text x="58" y="256" class="metric">100% Recall | 0% Code Leak</text>
+  <!-- Step 1: WinkDOM -->
+  <rect x="46" y="124" width="218" height="172" rx="14" ry="14" class="panel" />
+  <rect x="60" y="138" width="98" height="20" rx="6" ry="6" class="pill" />
+  <text x="68" y="152" class="pill-txt">STEP 1 · 34 KB</text>
+  <text x="60" y="182" class="box-title">WinkDOM</text>
+  <text x="60" y="202" class="box-sub">Filter non-body &amp; code</text>
+  <text x="60" y="220" class="box-sub">Strips navs, cookie bars,</text>
+  <text x="60" y="236" class="box-sub">and &lt;pre&gt;/&lt;code&gt; blocks.</text>
+  <text x="60" y="274" class="metric">0.035 ms CPU · F1 0.89</text>
 
-  <!-- Arrow 0 -> 1 -->
-  <path d="M 252 201 L 284 201" class="arrow" />
+  <path d="M 264 210 L 296 210" class="arrow" />
 
-  <!-- Stage 1: WinkSense -->
-  <rect x="288" y="124" width="224" height="154" class="panel" />
-  <rect x="300" y="136" width="66" height="20" class="pill" />
-  <text x="308" y="150" class="pill-txt">STAGE 1</text>
-  <text x="300" y="178" class="box-title">WinkSense Gatekeeper</text>
-  <text x="300" y="197" class="box-sub">Word+Char TF-IDF + INT8 Linear</text>
-  <text x="300" y="214" class="box-sub">Zero sklearn · Pure NumPy/JS</text>
-  <text x="300" y="238" class="metric">212.59 KB | 0.063 ms p50</text>
-  <text x="300" y="256" class="metric-amber">F1 0.8326 | Reps 29/31</text>
+  <!-- Step 2: WinkSense -->
+  <rect x="298" y="124" width="218" height="172" rx="14" ry="14" class="panel" />
+  <rect x="312" y="138" width="106" height="20" rx="6" ry="6" class="pill" />
+  <text x="320" y="152" class="pill-txt">STEP 2 · 213 KB</text>
+  <text x="312" y="182" class="box-title">WinkSense</text>
+  <text x="312" y="202" class="box-sub">Fast first check</text>
+  <text x="312" y="220" class="box-sub">Lightweight text gate</text>
+  <text x="312" y="236" class="box-sub">screens easy cases fast.</text>
+  <text x="312" y="274" class="metric">0.06 ms CPU · F1 0.83</text>
 
-  <!-- Arrow 1 -> 2 -->
-  <path d="M 512 201 L 544 201" class="arrow" />
+  <path d="M 516 210 L 548 210" class="arrow" />
 
-  <!-- Stage 2: Ettin-17M INT4 ONNX -->
-  <rect x="548" y="124" width="276" height="154" class="panel-amber" />
-  <rect x="560" y="136" width="136" height="20" fill="#FEF3C7" rx="6" />
-  <text x="568" y="150" class="pill-txt" style="fill:#92400E;">STAGE 2 · HERO BRAIN</text>
-  <text x="560" y="178" class="box-title">Ettin-17M INT4 v6.0 (MIT)</text>
-  <text x="560" y="197" class="box-sub">ModernBERT · Block-32 INT4 + FP32 head</text>
-  <text x="560" y="214" class="box-sub">9,700 zero-leak contrastive gold (0 CU)</text>
-  <text x="560" y="238" class="metric-amber">10.46 MiB (6.2x) | 1.097 ms p50</text>
-  <text x="560" y="256" class="metric">F1 0.9455 (+9.79 vs 30B | 30/31)</text>
+  <!-- Step 3: Ettin-17M -->
+  <rect x="550" y="124" width="254" height="172" rx="14" ry="14" class="panel-amber" />
+  <rect x="564" y="138" width="136" height="20" rx="6" ry="6" fill="#FEF3C7" />
+  <text x="572" y="152" class="pill-txt" fill="#92400E">STEP 3 · 10.5 MB</text>
+  <text x="564" y="182" class="box-title">Ettin-17M (ONNX)</text>
+  <text x="564" y="202" class="box-sub">Idiom vs. literal context</text>
+  <text x="564" y="220" class="box-sub">Reads the full sentence to</text>
+  <text x="564" y="236" class="box-sub">tell idioms from literal text.</text>
+  <text x="564" y="274" class="metric">1.1 ms CPU · F1 0.9455</text>
 
-  <!-- Arrow 2 -> Output -->
-  <path d="M 824 201 L 856 201" class="arrow" />
+  <path d="M 804 210 L 836 210" class="arrow" />
 
-  <!-- Output Card -->
-  <rect x="860" y="124" width="212" height="154" class="panel-green" />
-  <rect x="872" y="136" width="96" height="20" fill="#D1FAE5" rx="6" />
-  <text x="880" y="150" class="pill-txt" style="fill:#065F46;">UI DELIVERY</text>
-  <text x="872" y="178" class="box-title">Quiet Context Card</text>
-  <text x="872" y="197" class="box-sub">"for good" -> permanently</text>
-  <text x="872" y="214" class="box-sub">"for good causes" -> silent</text>
-  <text x="872" y="238" class="metric">Code Neg: 16/16 (100%)</text>
-  <text x="872" y="256" class="metric">French Neg: 14/14 (100%)</text>
+  <!-- Outputs -->
+  <rect x="838" y="124" width="236" height="80" rx="12" ry="12" class="panel-green" />
+  <rect x="850" y="134" width="84" height="18" rx="6" ry="6" fill="#047857" />
+  <text x="858" y="147" class="pill-txt" fill="#FFFFFF">POPUP CARD</text>
+  <text x="850" y="170" class="box-sub">Idioms, slang, tech shorthand</text>
+  <text x="850" y="189" class="metric">"moved to Lisbon for good"</text>
 
-  <!-- Wave 0 A100 Reversal Finding Box (Bottom Left) -->
-  <rect x="46" y="302" width="590" height="182" class="panel-red" />
-  <rect x="60" y="316" width="290" height="20" fill="#FEE2E2" rx="6" />
-  <text x="68" y="330" class="pill-txt" style="fill:#991B1B;">WAVE 0 A100 ABLATION (1.08 CU REAL RUN)</text>
-  <text x="60" y="356" class="box-title">Why Curated Gold Beats Blind 30B Distillation by +13.8 to +15.6 F1</text>
+  <rect x="838" y="216" width="236" height="80" rx="12" ry="12" class="panel-slate" />
+  <rect x="850" y="226" width="88" height="18" rx="6" ry="6" fill="#4B5563" />
+  <text x="858" y="239" class="pill-txt" fill="#FFFFFF">STAY SILENT</text>
+  <text x="850" y="262" class="box-sub">Literal English, code, other langs</text>
+  <text x="850" y="281" class="box-sub">"for good causes" · const lgtm</text>
 
-  <!-- Mini Horizontal Bars inside Ablation Box -->
-  <text x="60" y="382" class="box-sub">Blind 30B Distill -> Ettin-17M INT4 (10.25 MiB)</text>
-  <rect x="355" y="370" width="150" height="14" rx="4" fill="#EF4444" />
-  <text x="512" y="382" class="metric-red">0.7901 (-15.6pt)</text>
+  <!-- Bottom Left: 200-Sentence Blind Test -->
+  <rect x="28" y="336" width="604" height="252" rx="16" ry="16" class="panel" />
+  <text x="48" y="362" class="sec-label">200-SENTENCE BLIND TEST (0 TRAINING OVERLAP)</text>
+  <text x="48" y="388" class="box-title">Curated Local Data Beats 30B Zero-Shot and Blind Distillation</text>
 
-  <text x="60" y="408" class="box-sub">Qwen3-30B-A3B-FP8 Zero-Shot (40,831 tok/s)</text>
-  <rect x="355" y="396" width="168" height="14" rx="4" fill="#9CA3AF" />
-  <text x="530" y="408" class="box-sub" style="font-weight:700;">0.8476 (code 7/16)</text>
+  <text x="48" y="424" class="box-sub">WinkLang Local (10.5 MB ONNX · 1.1 ms CPU)</text>
+  <rect x="48" y="432" width="388" height="16" rx="5" ry="5" fill="#047857" />
+  <text x="446" y="445" class="metric">0.9455 F1 (Code 16/16)</text>
 
-  <text x="60" y="434" class="box-sub">WinkLang v5.3 INT4 (prior · 10.25 MiB)</text>
-  <rect x="355" y="422" width="196" height="14" rx="4" fill="#D97706" />
-  <text x="558" y="434" class="metric-amber">0.9277 (+8.0 F1)</text>
+  <text x="48" y="476" class="box-sub">Qwen3-30B Zero-Shot (31.2 GB Cloud)</text>
+  <rect x="48" y="484" width="280" height="16" rx="5" ry="5" fill="#D97706" />
+  <text x="338" y="497" class="metric-amber">0.8476 F1 (Code 7/16)</text>
 
-  <text x="60" y="460" class="box-sub">Bundled Ettin-17M v6.0 INT4 (10.46 MiB)</text>
-  <rect x="355" y="448" width="206" height="14" rx="4" fill="#047857" />
-  <text x="568" y="460" class="metric">0.9455 (+9.79 F1)</text>
+  <text x="48" y="528" class="box-sub">Blind 30B Distillation into 17M (10.3 MB)</text>
+  <rect x="48" y="536" width="216" height="16" rx="5" ry="5" fill="#DC2626" />
+  <text x="274" y="549" class="metric-red">0.7901 F1 (Code 1/16)</text>
 
-  <!-- Compliance & Optional Speech Box (Bottom Right) -->
-  <rect x="654" y="302" width="418" height="182" class="panel" />
-  <rect x="668" y="316" width="218" height="20" class="pill" />
-  <text x="676" y="330" class="pill-txt">COMMERCIAL COMPLIANCE GUARD</text>
-  <text x="668" y="356" class="box-title">Zero AGPL · Zero CC-BY-NC Contamination</text>
-  <text x="668" y="382" class="metric">PASS: Apache-2.0 / MIT / BSD / CC-BY-4.0</text>
-  <text x="668" y="404" class="box-sub">Speech lane: sherpa-onnx (Apache-2.0)</text>
-  <text x="668" y="422" class="box-sub">+ anyspeech/zipa-small-crctc-500k (CC-BY-4.0)</text>
-  <text x="668" y="440" class="box-sub">+ SpeechOcean762 (CC-BY-4.0 / Apache-2.0)</text>
-  <text x="668" y="466" class="metric-red">BLOCKED: AGPL wav2vec2 &amp; ZIPA -ns- (NC-SA)</text>
+  <text x="48" y="574" class="foot">Bar scale: 0.50 to 1.00 Macro-F1. Reproduce locally with python3 demo/run_demo.py --benchmark</text>
 
-  <!-- Private Moat Separation -->
-  <rect x="28" y="522" width="1064" height="100" class="panel-private" />
-  <text x="46" y="546" class="sec-label-priv">OPEN-CORE BOUNDARY: PRIVATE WINKLINGO COMMERCIAL MOAT (NOT IN THIS REPO)</text>
-  <text x="46" y="572" class="box-title">WinkLingo Learning Platform (https://winklingo.com)</text>
-  <text x="46" y="594" class="box-sub">1.89M Curated Movie Clips  ·  333M YouTube Bilingual Subtitles  ·  Cinematic Sense-Alignment Head  ·  Personal FSRS Memory Flywheel</text>
-  <text x="46" y="612" class="foot">Zero API keys, zero private hostnames, zero user PII inside this Apache-2.0 open-core repository.</text>
+  <!-- Bottom Right: Compliance & Pronunciation -->
+  <rect x="652" y="336" width="440" height="252" rx="16" ry="16" class="panel" />
+  <text x="672" y="362" class="sec-label">LICENSE SAFETY &amp; OPTIONAL SPEECH SCORING</text>
+  <text x="672" y="388" class="box-title">Apache-2.0 · Zero AGPL · Zero CC-BY-NC</text>
 
-  <text x="36" y="644" class="foot">WinkLang Open-Core Release · Verified locally on 200-sentence blind holdout (0 train overlap) and Wave 0 A100 canary (1.08 CU).</text>
+  <text x="672" y="420" class="metric">Approved stack: Apache-2.0 / MIT / BSD / CC-BY-4.0</text>
+  <text x="672" y="446" class="box-sub">• Base encoder: Ettin-17M (MIT) + ONNX Runtime (MIT)</text>
+  <text x="672" y="468" class="box-sub">• Pronunciation calibration: zipa-small-crctc-500k (CC-BY-4.0)</text>
+  <text x="672" y="490" class="box-sub">  Spearman 0.6827 vs human scores (22.3 ms CPU)</text>
+  <text x="672" y="522" class="metric-red">Excluded: AGPL wav2vec2 &amp; CC-BY-NC ZIPA -ns- weights</text>
+  <text x="672" y="556" class="foot">Open-core local engine extracted from WinkLingo (winklingo.com).</text>
+  <text x="672" y="574" class="foot">Full dependency audit in COMPLIANCE.md and NOTICE.</text>
+
+  <text x="36" y="618" class="foot">WinkLang Open-Core · Apache-2.0 · https://nonacosa.github.io/winklang/</text>
 </svg>

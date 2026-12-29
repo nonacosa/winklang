@@ -13,10 +13,11 @@ Every bundled file and recommended companion component has been audited directly
 | Component | Source / Upstream | Verified SPDX License | Artifact / Footprint | Commercial Safe | Bundled Here |
 | --- | --- | --- | --- | --- | --- |
 | **WinkLang Runtime, Demo & Docs** | `winklingo/winklang` | `Apache-2.0` | Python / ONNX demo + eval | Yes | Yes |
-| **Ettin-17M INT4 ONNX** | Fine-tuned from `jhu-clsp/ettin-encoder-17m` (`gated=False`) | `MIT` (base) / `Apache-2.0` (release) | `10.25 MiB` (`models/ettin_17m_int4.onnx`) | Yes | Yes |
+| **Ettin-17M INT4 ONNX** | Fine-tuned from `jhu-clsp/ettin-encoder-17m` (`gated=False`) | `MIT` (base) / `Apache-2.0` (release) | `10.46 MiB` (`models/ettin_17m_int4.onnx`) | Yes | Yes |
 | **Ettin Fast Tokenizer** | `jhu-clsp/ettin-encoder-17m` | `MIT` | `3.42 MiB` (`models/ettin_tokenizer/`) | Yes | Yes |
 | **WinkSense Gatekeeper** | Compact TF-IDF + INT8 linear classifier | `Apache-2.0` | `212.59 KB` (`models/winksense_230kb.json`) | Yes | Yes |
 | **WinkDOM Classifier** | Compact HTML structural + INT8 linear classifier | `Apache-2.0` | `34.20 KB` (`models/winkdom_45kb.json`) | Yes | Yes |
+| **ZIPA GOP Calibration** | Ridge calibration fitted on SpeechOcean762 + base ZIPA | `Apache-2.0` | `4.15 KB` (`models/zipa_gop_calibration_v1.json`) | Yes | Yes |
 | **ONNX Runtime** | `microsoft/onnxruntime` / `onnxruntime-web` | `MIT` | Runtime dependency | Yes | Pip / npm dep |
 | **HF Tokenizers** | `huggingface/tokenizers` | `Apache-2.0` | Runtime dependency | Yes | Pip dep |
 | **NumPy** | `numpy/numpy` | `BSD-3-Clause` | Runtime dependency | Yes | Pip dep |
@@ -56,7 +57,7 @@ If you enable the optional local speech pronunciation lane alongside WinkLang:
 
 | Layer | Public Open-Core (`Apache-2.0`) | Private Commercial Moat (`WinkLingo`) |
 | --- | --- | --- |
-| **Local Runtime & Models** | `WinkDOM` (`34.20 KB`), `WinkSense` (`212.59 KB`), `Ettin-17M INT4` (`10.25 MiB`), tokenizer, zero-PyTorch Python demo, browser MV3/OPFS architecture | Multi-sense cinematic alignment heads & continuous user-feedback tuning |
+| **Local Runtime & Models** | `WinkDOM` (`34.20 KB`), `WinkSense` (`212.59 KB`), `Ettin-17M INT4` (`10.46 MiB`), `ZIPA GOP Calibration` (`4.15 KB`), tokenizer, zero-PyTorch Python demo, browser MV3/OPFS architecture | Multi-sense cinematic alignment heads & continuous user-feedback tuning |
 | **Evaluation & Benchmarks** | 200-sentence strict holdout benchmark (`demo/holdout_200.jsonl`), 31 hard representative cases, reproducible evaluation harness | 1.89M curated movie/TV dialogue clips, 333M YouTube bilingual subtitle corpus, personal FSRS memory graphs |
 | **Operations & Security** | Clean, zero-secret, self-contained repository ready for public GitHub release | Production backend APIs, user accounts, billing, WAF/anti-crawler rules, cloud infrastructure |
 
