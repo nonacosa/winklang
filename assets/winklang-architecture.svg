@@ -1,121 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="WinkLang 3-Step Local English Context Pipeline and Benchmark Overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="1400" height="780" role="img" aria-label="WinkLang v2.0.0 Local Language Engine Overview and Real CPU Benchmarks">
   <defs>
     <style>
-      .bg { fill: #F6F4EF; }
-      .panel { fill: #FFFFFF; stroke: #D8D1C4; stroke-width: 1.5; }
-      .panel-amber { fill: #FFFBF0; stroke: #D97706; stroke-width: 2; }
-      .panel-green { fill: #ECFDF5; stroke: #047857; stroke-width: 1.6; }
-      .panel-slate { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.5; }
-      .panel-soft { fill: #FDFCF9; stroke: #E5DEC9; stroke-width: 1.5; }
-      .title { font: 700 22px Georgia, "Times New Roman", serif; fill: #111827; }
-      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4B5563; }
-      .sec-label { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.6px; fill: #B45309; }
-      .box-title { font: 700 15px Georgia, "Times New Roman", serif; fill: #111827; }
-      .box-sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+      .bg { fill: #F6F3EC; }
+      .card { fill: #FFFFFF; stroke: #DDD5C7; stroke-width: 1.5; }
+      .card-soft { fill: #FBF9F4; stroke: #E3DBCC; stroke-width: 1.5; }
+      .card-amber { fill: #FFFBF0; stroke: #D97706; stroke-width: 2; }
+      .card-green { fill: #ECFDF5; stroke: #047857; stroke-width: 1.6; }
+      .card-slate { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.5; }
+      .card-blue { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.5; }
+      .kicker { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.9px; fill: #B45309; }
+      .title { font: 700 30px Georgia, "Times New Roman", serif; fill: #111827; }
+      .subtitle { font: 400 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4B5563; }
+      .sec-label { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.7px; fill: #B45309; }
+      .box-title { font: 700 18px Georgia, "Times New Roman", serif; fill: #111827; }
+      .box-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+      .box-muted { font: 500 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
       .metric { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
+      .metric-lg { font: 700 13.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
       .metric-amber { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
-      .metric-red { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B91C1C; }
+      .metric-blue { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1D4ED8; }
       .pill { fill: #F2EDE3; }
-      .pill-txt { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .arrow { stroke: #D97706; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
-      .foot { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
+      .pill-amber { fill: #FEF3C7; }
+      .pill-green { fill: #047857; }
+      .pill-blue { fill: #DBEAFE; }
+      .pill-txt { font: 700 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .pill-txt-amber { font: 700 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #92400E; }
+      .pill-txt-white { font: 700 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #FFFFFF; }
+      .pill-txt-blue { font: 700 10.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .arrow { stroke: #D97706; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .foot { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6B7280; }
     </style>
     <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
       <polygon points="0 0, 9 3.5, 0 7" fill="#D97706" />
     </marker>
   </defs>
 
-  <rect width="1120" height="640" class="bg" />
-  <rect x="0" y="0" width="1120" height="6" fill="#B45309" />
+  <rect width="1400" height="780" class="bg" />
+  <rect x="0" y="0" width="1400" height="7" fill="#B45309" />
 
-  <!-- Header -->
-  <text x="36" y="42" class="title">WinkLang: Popup Idioms &amp; Slang. Stay Quiet on Everything Else.</text>
-  <text x="36" y="64" class="subtitle">10.5 MB local ONNX engine · ~1.1 ms single-core CPU · Apache-2.0 · Zero cloud APIs · Zero PyTorch</text>
+  <!-- Top Header -->
+  <text x="42" y="40" class="kicker">WINKLANG v2.0.0 · OPEN-CORE LOCAL LANGUAGE ENGINE · APACHE-2.0</text>
+  <text x="42" y="76" class="title">Local NLP for English Reading, Intent Search &amp; Speech.</text>
+  <text x="42" y="104" class="subtitle">Zero cloud APIs · Zero PyTorch · Measured on Apple M6 (12-core ARM64) and Intel Xeon E3-1270 v6 (4C/8T x86_64).</text>
 
-  <!-- Pipeline Outer Container -->
-  <rect x="28" y="84" width="1064" height="232" rx="16" ry="16" class="panel-soft" />
-  <text x="46" y="108" class="sec-label">3-STEP LOCAL PIPELINE (RUNS IN YOUR BROWSER OR ON LOCAL CPU)</text>
+  <!-- Right Header Badge -->
+  <rect x="1064" y="32" width="294" height="68" rx="14" class="card-green" />
+  <text x="1211" y="60" text-anchor="middle" class="metric-lg">34 KB to 113 MiB · CPU Native</text>
+  <text x="1211" y="82" text-anchor="middle" class="box-muted">0.02 ms JS · 0.89–12.1 ms ONNX (4T)</text>
 
-  <!-- Step 1: WinkDOM -->
-  <rect x="46" y="124" width="218" height="172" rx="14" ry="14" class="panel" />
-  <rect x="60" y="138" width="98" height="20" rx="6" ry="6" class="pill" />
-  <text x="68" y="152" class="pill-txt">STEP 1 · 34 KB</text>
-  <text x="60" y="182" class="box-title">WinkDOM</text>
-  <text x="60" y="202" class="box-sub">Filter non-body &amp; code</text>
-  <text x="60" y="220" class="box-sub">Strips navs, cookie bars,</text>
-  <text x="60" y="236" class="box-sub">and &lt;pre&gt;/&lt;code&gt; blocks.</text>
-  <text x="60" y="274" class="metric">0.035 ms CPU · F1 0.89</text>
+  <!-- Upper Band: Context Pipeline (Stages 0 -> 1 -> 2 -> Decision) -->
+  <rect x="42" y="126" width="1316" height="254" rx="18" class="card-soft" />
+  <text x="64" y="152" class="sec-label">READING &amp; SUBTITLE CONTEXT CASCADE (POPUP IDIOMS &amp; SLANG · STAY SILENT ON LITERAL ENGLISH, CODE, OTHER LANGUAGES)</text>
 
-  <path d="M 264 210 L 296 210" class="arrow" />
+  <!-- Stage 0: WinkDOM (x=64, w=230 -> end 294) -->
+  <rect x="64" y="170" width="230" height="190" rx="14" class="card" />
+  <rect x="78" y="184" width="126" height="22" rx="6" class="pill" />
+  <text x="88" y="199" class="pill-txt">STAGE 0 · 34.2 KB</text>
+  <text x="78" y="230" class="box-title">WinkDOM</text>
+  <text x="78" y="252" class="box-sub">Webpage body vs. noise</text>
+  <text x="78" y="272" class="box-muted">Drops navs, cookie bars,</text>
+  <text x="78" y="289" class="box-muted">and &lt;pre&gt;/&lt;code&gt; blocks.</text>
+  <rect x="78" y="310" width="202" height="32" rx="8" fill="#ECFDF5" />
+  <text x="179" y="330" text-anchor="middle" class="metric">0.005ms M6 JS · 0.888 F1</text>
 
-  <!-- Step 2: WinkSense -->
-  <rect x="298" y="124" width="218" height="172" rx="14" ry="14" class="panel" />
-  <rect x="312" y="138" width="106" height="20" rx="6" ry="6" class="pill" />
-  <text x="320" y="152" class="pill-txt">STEP 2 · 213 KB</text>
-  <text x="312" y="182" class="box-title">WinkSense</text>
-  <text x="312" y="202" class="box-sub">Fast first check</text>
-  <text x="312" y="220" class="box-sub">Lightweight text gate</text>
-  <text x="312" y="236" class="box-sub">screens easy cases fast.</text>
-  <text x="312" y="274" class="metric">0.06 ms CPU · F1 0.83</text>
+  <path d="M 294 265 L 320 265" class="arrow" />
 
-  <path d="M 516 210 L 548 210" class="arrow" />
+  <!-- Stage 1: WinkSense-v4 (x=324, w=248 -> end 572) -->
+  <rect x="324" y="170" width="248" height="190" rx="14" class="card" />
+  <rect x="338" y="184" width="142" height="22" rx="6" class="pill" />
+  <text x="348" y="199" class="pill-txt">STAGE 1 · 220.7 KB</text>
+  <text x="338" y="230" class="box-title">WinkSense-v4</text>
+  <text x="338" y="252" class="box-sub">Pure-JS micro context gate</text>
+  <text x="338" y="272" class="box-muted">TF-IDF + INT8 linear filter</text>
+  <text x="338" y="289" class="box-muted">screens easy sentences fast.</text>
+  <rect x="338" y="310" width="220" height="32" rx="8" fill="#ECFDF5" />
+  <text x="448" y="330" text-anchor="middle" class="metric">0.02ms M6 JS · 0.841 (30/31)</text>
 
-  <!-- Step 3: Ettin-17M -->
-  <rect x="550" y="124" width="254" height="172" rx="14" ry="14" class="panel-amber" />
-  <rect x="564" y="138" width="136" height="20" rx="6" ry="6" fill="#FEF3C7" />
-  <text x="572" y="152" class="pill-txt" fill="#92400E">STEP 3 · 10.5 MB</text>
-  <text x="564" y="182" class="box-title">Ettin-17M (ONNX)</text>
-  <text x="564" y="202" class="box-sub">Idiom vs. literal context</text>
-  <text x="564" y="220" class="box-sub">Reads the full sentence to</text>
-  <text x="564" y="236" class="box-sub">tell idioms from literal text.</text>
-  <text x="564" y="274" class="metric">1.1 ms CPU · F1 0.9455</text>
+  <path d="M 572 265 L 598 265" class="arrow" />
 
-  <path d="M 804 210 L 836 210" class="arrow" />
+  <!-- Stage 2: Ettin v8 Multi-Scale (x=602, w=456 -> end 1058) -->
+  <rect x="602" y="170" width="456" height="190" rx="14" class="card-amber" />
+  <rect x="618" y="184" width="232" height="22" rx="6" class="pill-amber" />
+  <text x="628" y="199" class="pill-txt-amber">STAGE 2 · BLOCK-32 INT4 ONNX (4T)</text>
+  <text x="618" y="230" class="box-title">Ettin-17M / 32M / 68M v8</text>
+  <text x="618" y="250" class="box-sub">Pick your speed vs. accuracy tier (all 31/31 tough pairs):</text>
+  <text x="618" y="275" class="metric">17M (10.5 MiB) · 0.9471 F1 · 0.89ms M6 / 2.22ms Xeon</text>
+  <text x="618" y="297" class="metric">32M (19.9 MiB) · 0.9520 F1 · 1.92ms M6 / 4.70ms Xeon</text>
+  <text x="618" y="319" class="metric-amber">68M (43.2 MiB) · 0.9703 F1 · 9.61ms M6 / 12.1ms Xeon</text>
+  <text x="618" y="344" class="box-muted">16/16 code silent · 14/14 French silent · 26/26 hard literal (32M/68M)</text>
 
-  <!-- Outputs -->
-  <rect x="838" y="124" width="236" height="80" rx="12" ry="12" class="panel-green" />
-  <rect x="850" y="134" width="84" height="18" rx="6" ry="6" fill="#047857" />
-  <text x="858" y="147" class="pill-txt" fill="#FFFFFF">POPUP CARD</text>
-  <text x="850" y="170" class="box-sub">Idioms, slang, tech shorthand</text>
-  <text x="850" y="189" class="metric">"moved to Lisbon for good"</text>
+  <path d="M 1058 265 L 1084 265" class="arrow" />
 
-  <rect x="838" y="216" width="236" height="80" rx="12" ry="12" class="panel-slate" />
-  <rect x="850" y="226" width="88" height="18" rx="6" ry="6" fill="#4B5563" />
-  <text x="858" y="239" class="pill-txt" fill="#FFFFFF">STAY SILENT</text>
-  <text x="850" y="262" class="box-sub">Literal English, code, other langs</text>
-  <text x="850" y="281" class="box-sub">"for good causes" · const lgtm</text>
+  <!-- Decision Output (x=1088, w=250 -> end 1338) -->
+  <rect x="1088" y="170" width="250" height="90" rx="12" class="card-green" />
+  <rect x="1102" y="181" width="96" height="20" rx="6" class="pill-green" />
+  <text x="1111" y="195" class="pill-txt-white">POPUP CARD</text>
+  <text x="1102" y="219" class="box-sub">Idioms, slang, dev shorthand</text>
+  <text x="1102" y="241" class="metric">"moved to Lisbon for good"</text>
 
-  <!-- Bottom Left: 200-Sentence Blind Test -->
-  <rect x="28" y="336" width="604" height="252" rx="16" ry="16" class="panel" />
-  <text x="48" y="362" class="sec-label">200-SENTENCE BLIND TEST (0 TRAINING OVERLAP)</text>
-  <text x="48" y="388" class="box-title">Curated Local Data Beats 30B Zero-Shot and Blind Distillation</text>
+  <rect x="1088" y="270" width="250" height="90" rx="12" class="card-slate" />
+  <rect x="1102" y="281" width="96" height="20" rx="6" fill="#4B5563" />
+  <text x="1111" y="295" class="pill-txt-white">STAY SILENT</text>
+  <text x="1102" y="319" class="box-sub">Literal English, code, other langs</text>
+  <text x="1102" y="341" class="box-muted">"for good causes" · const lgtm</text>
 
-  <text x="48" y="424" class="box-sub">WinkLang Local (10.5 MB ONNX · 1.1 ms CPU)</text>
-  <rect x="48" y="432" width="388" height="16" rx="5" ry="5" fill="#047857" />
-  <text x="446" y="445" class="metric">0.9455 F1 (Code 16/16)</text>
+  <!-- Lower Left: 200-Sentence Blind Holdout Bar Comparison -->
+  <rect x="42" y="400" width="668" height="328" rx="18" class="card" />
+  <text x="66" y="428" class="sec-label">200-SENTENCE BLIND TEST (0 OVERLAP · SCALE 0.50–1.00 MACRO-F1)</text>
+  <text x="66" y="456" class="box-title">Multi-Scale Local Models Beat 30B Zero-Shot on CPU</text>
 
-  <text x="48" y="476" class="box-sub">Qwen3-30B Zero-Shot (31.2 GB Cloud)</text>
-  <rect x="48" y="484" width="280" height="16" rx="5" ry="5" fill="#D97706" />
-  <text x="338" y="497" class="metric-amber">0.8476 F1 (Code 7/16)</text>
+  <!-- Bar 1: Ettin-68M 0.9703 -> (0.4703/0.50)*430 = 404 -->
+  <text x="66" y="492" class="box-sub" style="font-weight:700;">Ettin-68M v8 INT4 (43.2 MiB · Release v2.0.0)</text>
+  <rect x="66" y="501" width="404" height="18" rx="6" fill="#047857" />
+  <text x="480" y="515" class="metric">0.9703 F1 · 31/31</text>
 
-  <text x="48" y="528" class="box-sub">Blind 30B Distillation into 17M (10.3 MB)</text>
-  <rect x="48" y="536" width="216" height="16" rx="5" ry="5" fill="#DC2626" />
-  <text x="274" y="549" class="metric-red">0.7901 F1 (Code 1/16)</text>
+  <!-- Bar 2: Ettin-32M 0.9520 -> (0.452/0.50)*430 = 389 -->
+  <text x="66" y="544" class="box-sub" style="font-weight:700;">Ettin-32M v8 INT4 (19.9 MiB · Release v2.0.0)</text>
+  <rect x="66" y="553" width="389" height="18" rx="6" fill="#059669" />
+  <text x="465" y="567" class="metric">0.9520 F1 · 31/31</text>
 
-  <text x="48" y="574" class="foot">Bar scale: 0.50 to 1.00 Macro-F1. Reproduce locally with python3 demo/run_demo.py --benchmark</text>
+  <!-- Bar 3: Ettin-17M 0.9471 -> (0.4471/0.50)*430 = 385 -->
+  <text x="66" y="596" class="box-sub" style="font-weight:700;">Ettin-17M v8 INT4 (10.5 MiB · Bundled in Git)</text>
+  <rect x="66" y="605" width="385" height="18" rx="6" fill="#10B981" />
+  <text x="461" y="619" class="metric">0.9471 F1 · 31/31</text>
 
-  <!-- Bottom Right: Compliance & Pronunciation -->
-  <rect x="652" y="336" width="440" height="252" rx="16" ry="16" class="panel" />
-  <text x="672" y="362" class="sec-label">LICENSE SAFETY &amp; OPTIONAL SPEECH SCORING</text>
-  <text x="672" y="388" class="box-title">Apache-2.0 · Zero AGPL · Zero CC-BY-NC</text>
+  <!-- Bar 4: Qwen3-30B 0.8476 -> (0.3476/0.50)*430 = 299 -->
+  <text x="66" y="648" class="box-sub">Qwen3-30B-A3B-FP8 Zero-Shot (31.2 GB Cloud)</text>
+  <rect x="66" y="657" width="299" height="16" rx="6" fill="#D97706" />
+  <text x="375" y="670" class="metric-amber">0.8476 F1 · Code 7/16</text>
 
-  <text x="672" y="420" class="metric">Approved stack: Apache-2.0 / MIT / BSD / CC-BY-4.0</text>
-  <text x="672" y="446" class="box-sub">• Base encoder: Ettin-17M (MIT) + ONNX Runtime (MIT)</text>
-  <text x="672" y="468" class="box-sub">• Pronunciation calibration: zipa-small-crctc-500k (CC-BY-4.0)</text>
-  <text x="672" y="490" class="box-sub">  Spearman 0.6827 vs human scores (22.3 ms CPU)</text>
-  <text x="672" y="522" class="metric-red">Excluded: AGPL wav2vec2 &amp; CC-BY-NC ZIPA -ns- weights</text>
-  <text x="672" y="556" class="foot">Open-core local engine extracted from WinkLingo (winklingo.com).</text>
-  <text x="672" y="574" class="foot">Full dependency audit in COMPLIANCE.md and NOTICE.</text>
+  <!-- Bar 5: WinkSense-v4 0.8410 -> (0.3410/0.50)*430 = 293 -->
+  <text x="66" y="694" class="box-sub">WinkSense-v4 (220.7 KB · Pure JS 0.020 ms)</text>
+  <rect x="66" y="702" width="293" height="14" rx="5" fill="#6B7280" />
+  <text x="369" y="714" class="box-muted" style="font-weight:700;">0.8410 F1 · 30/31</text>
 
-  <text x="36" y="618" class="foot">WinkLang Open-Core · Apache-2.0 · https://nonacosa.github.io/winklang/</text>
+  <!-- Lower Right: Two New v2.0.0 Companion Heads -->
+  <rect x="732" y="400" width="626" height="154" rx="18" class="card-blue" />
+  <rect x="754" y="418" width="234" height="22" rx="6" class="pill-blue" />
+  <text x="764" y="433" class="pill-txt-blue">HEAD B v5 · 112.9 MiB INT8 ONNX</text>
+  <text x="754" y="464" class="box-title">WinkIntent v5 (5-Locale Spoken Intent Search)</text>
+  <text x="754" y="486" class="box-sub">Type "别太当真" / "気にしないで" / "tómatelo con calma" -&gt; finds "take it with a grain of salt".</text>
+  <text x="754" y="512" class="metric-blue">Blind MRR 0.7901 (zh 0.8234 · ja 0.7080) · es200 0.5415</text>
+  <text x="754" y="534" class="box-muted">1.04 ms M6 (4T, 13 tok) · 3.12 ms Xeon E3-1270 v6 (4T) · 384-dim L2 embedding</text>
+
+  <rect x="732" y="574" width="626" height="154" rx="18" class="card" />
+  <rect x="754" y="592" width="246" height="22" rx="6" class="pill" />
+  <text x="764" y="607" class="pill-txt">HEAD D v3 · 511.4 KB ONNX (BUNDLED)</text>
+  <text x="754" y="638" class="box-title">WinkPronounce v3 (Speech Scoring Head)</text>
+  <text x="754" y="660" class="box-sub">Scores accuracy, fluency, prosody, completeness, and total (0–10) on ZIPA features.</text>
+  <text x="754" y="686" class="metric">SpeechOcean762 (n=2,500): Total r=0.7637 · ρ=0.7321 · Fluency ρ=0.7747</text>
+  <text x="754" y="708" class="box-muted">Head: 0.014 ms M6 / 0.033 ms Xeon (1T) · Base ZIPA-small INT8 (CC-BY-4.0): 22.3 ms M6 (4T)</text>
+
+  <!-- Footer -->
+  <text x="42" y="758" class="foot">WinkLang v2.0.0 · Open-Core Local NLP by WinkLingo (winklingo.com) · Apache-2.0 / MIT / CC-BY-4.0 · 0 AGPL · 0 CC-BY-NC</text>
+  <text x="1358" y="758" text-anchor="end" class="foot">Raw benchmarks: benchmarks/cpu_benchmarks.json</text>
 </svg>

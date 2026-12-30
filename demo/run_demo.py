@@ -5,13 +5,15 @@
 Runs the full 3-stage browser-native cascade locally on CPU with ZERO cloud APIs,
 ZERO PyTorch, ZERO scikit-learn, and ZERO network access:
 
-  Stage 0 · WinkDOM   (34.20 KB JSON)  : HTML main-content vs. boilerplate/noise filter
-  Stage 1 · WinkSense (212.59 KB JSON) : Sub-millisecond TF-IDF + INT8 linear gatekeeper
-  Stage 2 · Ettin-17M (10.46 MiB ONNX) : Block-32 INT4 v6.0 contextual idiom/slang/abbrev brain
+  Stage 0 · WinkDOM      (34.20 KB JSON)  : HTML main-content vs. boilerplate/noise filter
+  Stage 1 · WinkSense-v4 (220.72 KB JSON) : Sub-millisecond TF-IDF + INT8 linear gatekeeper
+  Stage 2 · Ettin-17M v8 (10.46 MiB ONNX) : Block-32 INT4 contextual idiom/slang/abbrev brain
+            (also supports Ettin-32M v8 and Ettin-68M v8 from Release v2.0.0 via --model)
 
 Usage:
   python3 demo/run_demo.py
   python3 demo/run_demo.py --benchmark
+  python3 demo/run_demo.py --benchmark --model /path/to/ettin_68m_v8_int4.onnx --threads 4
   python3 demo/run_demo.py --span "for good" --sentence "Maya moved to Lisbon for good."
 """
 from __future__ import annotations
@@ -154,7 +156,7 @@ class WinkDOMClassifier:
 
 
 class WinkSenseGatekeeper:
-    """Stage 1: 212.59 KB TF-IDF + INT8 linear fast triage gatekeeper."""
+    """Stage 1: 220.72 KB WinkSense-v4 TF-IDF + INT8 linear fast triage gatekeeper."""
 
     def __init__(self, path: pathlib.Path) -> None:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -198,7 +200,7 @@ class WinkSenseGatekeeper:
 
 
 class EttinINT4Classifier:
-    """Stage 2: 10.46 MiB Block-32 INT4 v6.0 ModernBERT ONNX contextual brain."""
+    """Stage 2: Block-32 INT4 v8 ModernBERT ONNX contextual brain (17M / 32M / 68M)."""
 
     LABELS = [
         "IDIOM_PHRASE",
@@ -208,6 +210,8 @@ class EttinINT4Classifier:
     ]
 
     def __init__(self, onnx_path: pathlib.Path, tokenizer_json: pathlib.Path, threads: int = 1) -> None:
+        self.model_name = onnx_path.name
+        self.threads = threads
         self.size_mib = round(onnx_path.stat().st_size / (1024 * 1024), 2)
         self.tokenizer = Tokenizer.from_file(str(tokenizer_json))
         self.tokenizer.enable_truncation(max_length=160)
@@ -253,7 +257,7 @@ def run_showcase(winkdom: WinkDOMClassifier, winksense: WinkSenseGatekeeper, ett
     print("WinkLang Open-Core Local CPU Showcase (0 Cloud API · 0 PyTorch · 0 scikit-learn)")
     print(
         f"Loaded weights: WinkDOM={winkdom.size_kb} KB | "
-        f"WinkSense={winksense.size_kb} KB | Ettin-17M INT4={ettin.size_mib} MiB"
+        f"WinkSense-v4={winksense.size_kb} KB | {ettin.model_name}={ettin.size_mib} MiB"
     )
     print("=" * 84)
 
@@ -363,14 +367,16 @@ def run_benchmark(winksense: WinkSenseGatekeeper, ettin: EttinINT4Classifier, ho
             "cpu_1t_p50_ms": round(ws_lats[len(ws_lats) // 2], 3),
             "cpu_1t_mean_ms": round(sum(ws_lats) / len(ws_lats), 3),
         },
-        "ettin_17m_int4": {
+        "ettin_int4": {
+            "model": ettin.model_name,
+            "threads": ettin.threads,
             "size_mib": ettin.size_mib,
             "macro_f1": et_f1,
             "accuracy": et_acc,
             "slices": _slice_stats(et_preds),
-            "cpu_1t_p50_ms": round(et_lats[len(et_lats) // 2], 3),
-            "cpu_1t_mean_ms": round(sum(et_lats) / len(et_lats), 3),
-            "cpu_1t_p95_ms": round(et_lats[int(len(et_lats) * 0.95)], 3),
+            "p50_ms": round(et_lats[len(et_lats) // 2], 3),
+            "mean_ms": round(sum(et_lats) / len(et_lats), 3),
+            "p95_ms": round(et_lats[int(len(et_lats) * 0.95)], 3),
         },
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
@@ -382,13 +388,14 @@ def main() -> int:
     ap.add_argument("--span", type=str, default="", help="Custom span to classify")
     ap.add_argument("--sentence", type=str, default="", help="Custom sentence context")
     ap.add_argument("--threads", type=int, default=1, help="ONNX Runtime intra-op CPU threads (default: 1)")
+    ap.add_argument("--model", type=pathlib.Path, default=MODELS_DIR / "ettin_17m_int4.onnx", help="Path to Ettin v8 INT4 ONNX model (17M / 32M / 68M)")
     ap.add_argument("--holdout", type=pathlib.Path, default=DEFAULT_HOLDOUT, help="Path to 200-row holdout JSONL")
     args = ap.parse_args()
 
     winkdom = WinkDOMClassifier(MODELS_DIR / "winkdom_45kb.json")
     winksense = WinkSenseGatekeeper(MODELS_DIR / "winksense_230kb.json")
     ettin = EttinINT4Classifier(
-        MODELS_DIR / "ettin_17m_int4.onnx",
+        args.model,
         MODELS_DIR / "ettin_tokenizer" / "tokenizer.json",
         threads=args.threads,
     )

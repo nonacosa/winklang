@@ -1,4 +1,4 @@
-WinkLang (Open-Core Browser-Native Language Understanding Runtime)
+WinkLang (Open-Core Local Language Engine)
 Copyright 2026 WinkLingo (https://winklingo.com)
 
 This product includes software and open weights developed by WinkLingo
@@ -8,29 +8,36 @@ and licensed under the Apache License, Version 2.0.
 Third-Party Open-Source & Open-Weight Attributions
 ========================================================================
 
-1. Ettin Encoder 17M (`jhu-clsp/ettin-encoder-17m`)
+1. Ettin Encoders 17M / 32M / 68M (`jhu-clsp/ettin-encoder-{17m,32m,68m}`)
    - Upstream: Johns Hopkins University CLSP (ModernBERT architecture)
    - License: MIT License
-   - Modifications: Fine-tuned on contrastive multi-word expression (MWE)
-     gold corpora and exported to Block-32 INT4 ONNX (`MatMulNBits` +
-     `GatherBlockQuantized`).
+   - Modifications: Fine-tuned on curated contrastive multi-word expression
+     (MWE) datasets and exported to Block-32 INT4 ONNX (`MatMulNBits` +
+     `GatherBlockQuantized`) with an FP32 classification head.
 
-2. ONNX Runtime (`microsoft/onnxruntime`) & Hugging Face Tokenizers
+2. Multilingual E5 Small (`intfloat/multilingual-e5-small`) & BGE-M3 (`BAAI/bge-m3`)
+   - Upstream: intfloat (`multilingual-e5-small`, MIT License) and BAAI
+     (`bge-m3`, MIT License, offline teacher only).
+   - Modifications: Distilled for 5-locale spoken intent retrieval
+     (`zh`, `zh-TW`, `ja`, `es`, `en`) and exported to per-channel INT8 ONNX
+     (`winkintent_v5_small_int8.onnx`, Release v2.0.0).
+
+3. ONNX Runtime (`microsoft/onnxruntime`) & Hugging Face Tokenizers
    - `onnxruntime` / `onnxruntime-web`: MIT License
    - `tokenizers`: Apache License, Version 2.0
    - `numpy`: BSD-3-Clause License
 
-3. Browser Webpage Denoising Stack (Recommended Companion Libraries)
+4. Browser Webpage Denoising Stack (Recommended Companion Libraries)
    - `defuddle`: MIT License
    - `@mozilla/readability`: Apache License, Version 2.0
    - `trafilatura` (offline Python ETL): Apache License, Version 2.0
 
-4. Offline Teacher Baseline Reference (Evaluation Only — Not Bundled)
+5. Offline Teacher Baseline Reference (Evaluation Only — Not Bundled)
    - `Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`: Apache License, Version 2.0
-   - Used strictly for offline A100 Wave 0 benchmarking and distillation
-     ablation; never bundled in the WinkLang runtime.
+   - Used strictly for offline benchmarking and distillation ablation;
+     never bundled in the WinkLang runtime.
 
-5. Optional Local Speech Pronunciation Lane (Not Bundled; Referenced in COMPLIANCE.md)
+6. Optional Local Speech Pronunciation Lane (Head D v3 + Base ZIPA)
    - `k2-fsa/sherpa-onnx`: Apache License, Version 2.0
    - `anyspeech/zipa-small-crctc-500k` (and base `300k` / `large-500k` / `noncausal-500k`):
      Creative Commons Attribution 4.0 International (CC BY 4.0)

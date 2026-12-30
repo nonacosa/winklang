@@ -1,0 +1,1156 @@
+{
+  "schema": "winklang-v2-cpu-benchmarks-v1",
+  "release": "v2.0.0",
+  "generated_at": "2026-12-30T01:15:00Z",
+  "methodology": {
+    "batch_size": 1,
+    "provider": "CPUExecutionProvider",
+    "holdout_context_set": "demo/holdout_200.jsonl (200 blind sentences, 0 training overlap; token length min=21, p50=27, mean=27.7, max=42)",
+    "intent_query_set": "25 real 5-locale spoken intent queries (5 each of zh, zh-TW, ja, es, en with 'query: ' prefix; token length min=10, p50=13, mean=13.4, max=18) plus fixed seq_len=24 and seq_len=32",
+    "dom_html_set": "4 representative HTML blocks (article, cookie modal, nav sidebar, tech docs; mean 196 chars)",
+    "pronunciation_input": "float32[1, 96] standardized ZIPA acoustic/GOP/prosody feature vector (scoring head only; ZIPA acoustic encoder reported separately)"
+  },
+  "verified_quality_metrics": {
+    "winkdom_45kb": {
+      "artifact": "winkdom_45kb.json",
+      "size_bytes": 35020,
+      "size_kb": 34.2,
+      "sha256": "4b3b8521a9df91572a040a91912b2a724a71c34137f824aa041983733b63531b",
+      "eval_set": "384 HTML snippets (main_content vs noise)",
+      "macro_f1": 0.888
+    },
+    "winksense_v4": {
+      "artifact": "winksense_v4_240kb.json",
+      "repo_path": "models/winksense_230kb.json",
+      "size_bytes": 226021,
+      "size_kb": 220.72,
+      "sha256": "d5701a8a3f9af2f6afb6afb1e0f42d863a5965eb9c8c5426a9530b7c5f282696",
+      "holdout_200_macro_f1": 0.841,
+      "holdout_200_accuracy": 0.84,
+      "rep31": "30/31",
+      "slices": {
+        "hard_literal": {
+          "correct": 24,
+          "total": 26,
+          "acc": 0.9231
+        },
+        "normal_code": {
+          "correct": 13,
+          "total": 16,
+          "acc": 0.8125
+        },
+        "french_fr": {
+          "correct": 14,
+          "total": 14,
+          "acc": 1.0
+        },
+        "idiom": {
+          "correct": 41,
+          "total": 52,
+          "acc": 0.7885
+        },
+        "slang": {
+          "correct": 37,
+          "total": 48,
+          "acc": 0.7708
+        },
+        "tech_abbrev": {
+          "correct": 39,
+          "total": 44,
+          "acc": 0.8864
+        }
+      }
+    },
+    "ettin_17m_v8_int4": {
+      "artifact": "ettin_17m_v8_int4.onnx",
+      "repo_path": "models/ettin_17m_int4.onnx",
+      "size_bytes": 10969909,
+      "size_mib": 10.46,
+      "sha256": "f9e7e22fd166dea664489f8ff3784e322af364d2e428b0e36508433fe94c4750",
+      "holdout_200_macro_f1_x86_64": 0.9471,
+      "holdout_200_macro_f1_arm64_ort132": 0.9469,
+      "holdout_200_accuracy": 0.945,
+      "rep31": "31/31",
+      "test_ece": 0.02785,
+      "slices": {
+        "hard_literal": {
+          "correct": 24,
+          "total": 26,
+          "acc": 0.9231
+        },
+        "normal_code": {
+          "correct": 16,
+          "total": 16,
+          "acc": 1.0
+        },
+        "french_fr": {
+          "correct": 14,
+          "total": 14,
+          "acc": 1.0
+        },
+        "idiom": {
+          "correct": 50,
+          "total": 52,
+          "acc": 0.9615
+        },
+        "slang": {
+          "correct": 43,
+          "total": 48,
+          "acc": 0.8958
+        },
+        "tech_abbrev": {
+          "correct": 42,
+          "total": 44,
+          "acc": 0.9545
+        }
+      }
+    },
+    "ettin_32m_v8_int4": {
+      "artifact": "ettin_32m_v8_int4.onnx",
+      "size_bytes": 20827014,
+      "size_mib": 19.86,
+      "sha256": "e338cff7cb861f1270de706bbc29a4b73a750fe9167801965724a8c0b172beb3",
+      "holdout_200_macro_f1": 0.952,
+      "holdout_200_accuracy": 0.95,
+      "rep31": "31/31",
+      "test_ece": 0.03817,
+      "slices": {
+        "hard_literal": {
+          "correct": 26,
+          "total": 26,
+          "acc": 1.0
+        },
+        "normal_code": {
+          "correct": 16,
+          "total": 16,
+          "acc": 1.0
+        },
+        "french_fr": {
+          "correct": 14,
+          "total": 14,
+          "acc": 1.0
+        },
+        "idiom": {
+          "correct": 47,
+          "total": 52,
+          "acc": 0.9038
+        },
+        "slang": {
+          "correct": 43,
+          "total": 48,
+          "acc": 0.8958
+        },
+        "tech_abbrev": {
+          "correct": 44,
+          "total": 44,
+          "acc": 1.0
+        }
+      }
+    },
+    "ettin_68m_v8_int4": {
+      "artifact": "ettin_68m_v8_int4.onnx",
+      "size_bytes": 45314007,
+      "size_mib": 43.21,
+      "sha256": "ebafb614fa9d3d28b6cc401b5b641b30958423ec2d28282f512f8dccd372eea4",
+      "holdout_200_macro_f1": 0.9703,
+      "holdout_200_accuracy": 0.97,
+      "rep31": "31/31",
+      "test_ece": 0.01287,
+      "slices": {
+        "hard_literal": {
+          "correct": 26,
+          "total": 26,
+          "acc": 1.0
+        },
+        "normal_code": {
+          "correct": 16,
+          "total": 16,
+          "acc": 1.0
+        },
+        "french_fr": {
+          "correct": 14,
+          "total": 14,
+          "acc": 1.0
+        },
+        "idiom": {
+          "correct": 51,
+          "total": 52,
+          "acc": 0.9808
+        },
+        "slang": {
+          "correct": 43,
+          "total": 48,
+          "acc": 0.8958
+        },
+        "tech_abbrev": {
+          "correct": 44,
+          "total": 44,
+          "acc": 1.0
+        }
+      }
+    },
+    "head_b_v5_winkintent_int8": {
+      "artifact": "winkintent_v5_small_int8.onnx",
+      "size_bytes": 118377938,
+      "size_mib": 112.89,
+      "sha256": "f45701f877c32e95417790070f5cb28c69938e1e980dd9abd862f5809b949ebd",
+      "quant_mode": "per_channel_qint8",
+      "pt_cos_parity": 0.98975,
+      "blind_val_128_dictionary_pack_query_masked": {
+        "overall": {
+          "n": 128,
+          "top1": 0.7266,
+          "top3": 0.8125,
+          "top5": 0.8672,
+          "mrr": 0.7901
+        },
+        "ja": {
+          "n": 37,
+          "top1": 0.6216,
+          "top3": 0.7297,
+          "top5": 0.8108,
+          "mrr": 0.708
+        },
+        "zh": {
+          "n": 91,
+          "top1": 0.7692,
+          "top3": 0.8462,
+          "top5": 0.8901,
+          "mrr": 0.8234
+        }
+      },
+      "blind_val_128_strict_no_nuance_query_masked": {
+        "overall": {
+          "n": 128,
+          "top1": 0.7188,
+          "top3": 0.8047,
+          "top5": 0.8594,
+          "mrr": 0.7858
+        },
+        "ja": {
+          "n": 37,
+          "top1": 0.6216,
+          "top3": 0.7297,
+          "top5": 0.8108,
+          "mrr": 0.7105
+        },
+        "zh": {
+          "n": 91,
+          "top1": 0.7582,
+          "top3": 0.8352,
+          "top5": 0.8791,
+          "mrr": 0.8164
+        }
+      },
+      "blind_val_128_pure_cross_lingual_en_only": {
+        "overall": {
+          "n": 128,
+          "top1": 0.6094,
+          "top3": 0.7812,
+          "top5": 0.8516,
+          "mrr": 0.7108
+        },
+        "ja": {
+          "n": 37,
+          "top1": 0.4324,
+          "top3": 0.6216,
+          "top5": 0.7568,
+          "mrr": 0.5673
+        },
+        "zh": {
+          "n": 91,
+          "top1": 0.6813,
+          "top3": 0.8462,
+          "top5": 0.8901,
+          "mrr": 0.7692
+        }
+      },
+      "blind_val_es_200_pure_cross_lingual_en_only": {
+        "overall": {
+          "n": 200,
+          "top1": 0.425,
+          "top3": 0.6,
+          "top5": 0.66,
+          "mrr": 0.5415
+        },
+        "es": {
+          "n": 200,
+          "top1": 0.425,
+          "top3": 0.6,
+          "top5": 0.66,
+          "mrr": 0.5415
+        }
+      }
+    },
+    "head_d_v3_winkpronounce": {
+      "artifact": "head_d_pronunciation_v3.onnx",
+      "repo_path": "models/head_d_pronunciation_v3.onnx",
+      "size_bytes": 523661,
+      "size_kb": 511.39,
+      "sha256": "12a90075239b6785fe17fb6a0162b3ccc312d3fed24809100fc313a5473cfac2",
+      "eval_set": "mispeech/speechocean762 test split (2,500 non-native EN utterances)",
+      "standalone_neural_onnx_metrics": {
+        "accuracy": {
+          "pearson_r": 0.7442,
+          "spearman_rho": 0.7046,
+          "mae_0_10": 0.7693,
+          "rmse_0_10": 1.0372
+        },
+        "fluency": {
+          "pearson_r": 0.7904,
+          "spearman_rho": 0.7747,
+          "mae_0_10": 0.6281,
+          "rmse_0_10": 0.8771
+        },
+        "prosody": {
+          "pearson_r": 0.7794,
+          "spearman_rho": 0.7628,
+          "mae_0_10": 0.6522,
+          "rmse_0_10": 0.9007
+        },
+        "completeness": {
+          "pearson_r": 0.188,
+          "spearman_rho": 0.0794,
+          "mae_0_10": 0.111,
+          "rmse_0_10": 0.5049
+        },
+        "total": {
+          "pearson_r": 0.7637,
+          "spearman_rho": 0.7321,
+          "mae_0_10": 0.7402,
+          "rmse_0_10": 1.0091
+        }
+      },
+      "zipa_acoustic_encoder_reference": {
+        "model_repo": "anyspeech/zipa-small-crctc-500k",
+        "license": "CC-BY-4.0",
+        "int8_cpu_4t_apple_m6": {
+          "latency_p50_ms": 22.3,
+          "latency_mean_ms": 25.37,
+          "latency_p95_ms": 45.87,
+          "mean_rtf": 0.0067
+        },
+        "fp32_multiscale_extraction_eval": {
+          "mean_ms": 348.15,
+          "p50_ms": 429.47,
+          "p95_ms": 438.59,
+          "mean_rtf": 0.0971
+        }
+      }
+    }
+  },
+  "machines": {
+    "apple_m6_12core_arm64": {
+      "cpu": {
+        "brand": "Apple M6",
+        "arch": "arm64",
+        "os": "Darwin 27.2.0",
+        "logical_cores": 12,
+        "python": "3.12.14",
+        "onnxruntime": "1.32.0",
+        "numpy": "2.5.5",
+        "topology": "12-core (2 Super + 4 Performance + 6 Efficiency)"
+      },
+      "node_js": {
+        "runtime": "Node.js v26.13.0",
+        "platform": "darwin arm64",
+        "cpu_model": "Apple M6",
+        "logical_cores": 12,
+        "winkdom_js": {
+          "artifact": "winkdom_45kb.json",
+          "size_bytes": 35020,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "4 real HTML snippets (article/cookie/nav/docs), mean 196 chars",
+          "sample_predictions": [
+            "main_content",
+            "noise",
+            "noise",
+            "main_content"
+          ],
+          "runs": 2000,
+          "mean_ms": 0.0054,
+          "p50_ms": 0.0045,
+          "p95_ms": 0.0072,
+          "p99_ms": 0.0281,
+          "throughput_ops_s": 184189.6
+        },
+        "winksense_v4_js": {
+          "artifact": "winksense_v4_240kb.json",
+          "version": "v4-mega-distilled-30b-deberta-ettin",
+          "size_bytes": 226021,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "200 real holdout sentences (mean 18.6 words / 107 chars), 5 passes",
+          "holdout_200_macro_f1": 0.841,
+          "rep31": "30/31",
+          "runs": 1000,
+          "mean_ms": 0.0205,
+          "p50_ms": 0.0195,
+          "p95_ms": 0.0259,
+          "p99_ms": 0.0527,
+          "throughput_ops_s": 48668.2
+        }
+      },
+      "python_and_onnx": {
+        "winkdom_py": {
+          "artifact": "winkdom_45kb.json",
+          "size_bytes": 35020,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "4 real HTML snippets (article/cookie/nav/docs)",
+          "runs": 1000,
+          "mean_ms": 0.0152,
+          "p50_ms": 0.0142,
+          "p95_ms": 0.0187,
+          "p99_ms": 0.02,
+          "throughput_ops_s": 65636.4
+        },
+        "winksense_v4_py": {
+          "artifact": "winksense_v4_240kb.json",
+          "version": "v4-mega-distilled-30b-deberta-ettin",
+          "size_bytes": 226021,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "200 real holdout sentences (3 passes = 600 runs)",
+          "holdout_200_macro_f1": 0.841,
+          "holdout_200_accuracy": 0.84,
+          "rep31": "30/31",
+          "runs": 600,
+          "mean_ms": 0.0429,
+          "p50_ms": 0.0427,
+          "p95_ms": 0.0517,
+          "p99_ms": 0.0575,
+          "throughput_ops_s": 23299.3
+        },
+        "ettin_17m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_17m_v8_int4.onnx",
+            "size_bytes": 10969909,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9469,
+            "holdout_200_accuracy": 0.945,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 1.1005,
+              "p50_ms": 1.1076,
+              "p95_ms": 1.3089,
+              "p99_ms": 1.4566,
+              "throughput_ops_s": 908.7
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 1.1252,
+              "p50_ms": 1.1315,
+              "p95_ms": 1.3382,
+              "p99_ms": 1.4912,
+              "throughput_ops_s": 888.7
+            }
+          },
+          "4t": {
+            "artifact": "ettin_17m_v8_int4.onnx",
+            "size_bytes": 10969909,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9469,
+            "holdout_200_accuracy": 0.945,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 0.911,
+              "p50_ms": 0.8939,
+              "p95_ms": 1.1341,
+              "p99_ms": 1.1907,
+              "throughput_ops_s": 1097.7
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 0.9368,
+              "p50_ms": 0.921,
+              "p95_ms": 1.1682,
+              "p99_ms": 1.2258,
+              "throughput_ops_s": 1067.4
+            }
+          }
+        },
+        "ettin_32m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_32m_v8_int4.onnx",
+            "size_bytes": 20827014,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.952,
+            "holdout_200_accuracy": 0.95,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 2.4177,
+              "p50_ms": 2.3918,
+              "p95_ms": 2.9902,
+              "p99_ms": 3.3449,
+              "throughput_ops_s": 413.6
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 2.4457,
+              "p50_ms": 2.4165,
+              "p95_ms": 3.0274,
+              "p99_ms": 3.3805,
+              "throughput_ops_s": 408.9
+            }
+          },
+          "4t": {
+            "artifact": "ettin_32m_v8_int4.onnx",
+            "size_bytes": 20827014,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.952,
+            "holdout_200_accuracy": 0.95,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 1.9672,
+              "p50_ms": 1.9159,
+              "p95_ms": 2.494,
+              "p99_ms": 2.8804,
+              "throughput_ops_s": 508.3
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 1.9949,
+              "p50_ms": 1.9423,
+              "p95_ms": 2.5279,
+              "p99_ms": 2.9173,
+              "throughput_ops_s": 501.3
+            }
+          }
+        },
+        "ettin_68m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_68m_v8_int4.onnx",
+            "size_bytes": 45314007,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9703,
+            "holdout_200_accuracy": 0.97,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 10.7685,
+              "p50_ms": 10.4925,
+              "p95_ms": 13.3405,
+              "p99_ms": 15.6635,
+              "throughput_ops_s": 92.9
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 10.8131,
+              "p50_ms": 10.5283,
+              "p95_ms": 13.381,
+              "p99_ms": 15.7049,
+              "throughput_ops_s": 92.5
+            }
+          },
+          "4t": {
+            "artifact": "ettin_68m_v8_int4.onnx",
+            "size_bytes": 45314007,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9703,
+            "holdout_200_accuracy": 0.97,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 9.769,
+              "p50_ms": 9.6066,
+              "p95_ms": 12.0177,
+              "p99_ms": 13.6812,
+              "throughput_ops_s": 102.4
+            },
+            "e2e_with_tokenizer": {
+              "runs": 200,
+              "mean_ms": 9.816,
+              "p50_ms": 9.6594,
+              "p95_ms": 12.0697,
+              "p99_ms": 13.7299,
+              "throughput_ops_s": 101.9
+            }
+          }
+        },
+        "head_b_v5_winkintent_int8": {
+          "1t": {
+            "artifact": "winkintent_v5_small_int8.onnx",
+            "size_bytes": 118377938,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "embedding_dim": 384,
+            "sample_l2_norm": 1.0,
+            "real_5locale_seq_len_stats": {
+              "min": 10,
+              "p50": 13,
+              "mean": 13.4,
+              "max": 18
+            },
+            "real_5locale_onnx_only": {
+              "runs": 100,
+              "mean_ms": 1.5665,
+              "p50_ms": 1.5332,
+              "p95_ms": 2.061,
+              "p99_ms": 2.2234,
+              "throughput_ops_s": 638.4
+            },
+            "fixed_seq_onnx_only": {
+              "seq_24": {
+                "runs": 100,
+                "mean_ms": 2.6892,
+                "p50_ms": 2.5662,
+                "p95_ms": 3.2826,
+                "p99_ms": 5.3378,
+                "throughput_ops_s": 371.9
+              },
+              "seq_32": {
+                "runs": 100,
+                "mean_ms": 3.2136,
+                "p50_ms": 3.21,
+                "p95_ms": 3.267,
+                "p99_ms": 3.3069,
+                "throughput_ops_s": 311.2
+              }
+            },
+            "real_5locale_e2e_with_tokenizer": {
+              "runs": 100,
+              "mean_ms": 1.5828,
+              "p50_ms": 1.551,
+              "p95_ms": 2.0969,
+              "p99_ms": 2.2455,
+              "throughput_ops_s": 631.8
+            }
+          },
+          "4t": {
+            "artifact": "winkintent_v5_small_int8.onnx",
+            "size_bytes": 118377938,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "embedding_dim": 384,
+            "sample_l2_norm": 1.0,
+            "real_5locale_seq_len_stats": {
+              "min": 10,
+              "p50": 13,
+              "mean": 13.4,
+              "max": 18
+            },
+            "real_5locale_onnx_only": {
+              "runs": 100,
+              "mean_ms": 1.0641,
+              "p50_ms": 1.0382,
+              "p95_ms": 1.3067,
+              "p99_ms": 1.4509,
+              "throughput_ops_s": 939.8
+            },
+            "fixed_seq_onnx_only": {
+              "seq_24": {
+                "runs": 100,
+                "mean_ms": 1.6157,
+                "p50_ms": 1.578,
+                "p95_ms": 1.7726,
+                "p99_ms": 2.6567,
+                "throughput_ops_s": 618.9
+              },
+              "seq_32": {
+                "runs": 100,
+                "mean_ms": 1.9436,
+                "p50_ms": 1.9367,
+                "p95_ms": 2.1027,
+                "p99_ms": 2.261,
+                "throughput_ops_s": 514.5
+              }
+            },
+            "real_5locale_e2e_with_tokenizer": {
+              "runs": 100,
+              "mean_ms": 1.0811,
+              "p50_ms": 1.0525,
+              "p95_ms": 1.3242,
+              "p99_ms": 1.4826,
+              "throughput_ops_s": 925.0
+            }
+          }
+        },
+        "head_d_v3_winkpronounce": {
+          "1t": {
+            "artifact": "head_d_pronunciation_v3.onnx",
+            "size_bytes": 523661,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "input_shape": [
+              1,
+              96
+            ],
+            "output_shape": [
+              1,
+              5
+            ],
+            "note": "Neural 5-score head only (96 ZIPA acoustic features -> accuracy/fluency/prosody/completeness/total). Acoustic encoder latency (ZIPA-small INT8) is reported separately.",
+            "runs": 1000,
+            "mean_ms": 0.0138,
+            "p50_ms": 0.0139,
+            "p95_ms": 0.0142,
+            "p99_ms": 0.0146,
+            "throughput_ops_s": 72309.1
+          },
+          "4t": {
+            "artifact": "head_d_pronunciation_v3.onnx",
+            "size_bytes": 523661,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "input_shape": [
+              1,
+              96
+            ],
+            "output_shape": [
+              1,
+              5
+            ],
+            "note": "Neural 5-score head only (96 ZIPA acoustic features -> accuracy/fluency/prosody/completeness/total). Acoustic encoder latency (ZIPA-small INT8) is reported separately.",
+            "runs": 1000,
+            "mean_ms": 0.0117,
+            "p50_ms": 0.0107,
+            "p95_ms": 0.014,
+            "p99_ms": 0.0142,
+            "throughput_ops_s": 85108.9
+          }
+        }
+      }
+    },
+    "intel_xeon_e3_1270_v6_4c8t_x86_64": {
+      "cpu": {
+        "brand": "Intel(R) Xeon(R) CPU E3-1270 v6 @ 3.80GHz",
+        "arch": "x86_64",
+        "os": "Linux 6.8.0-88-generic",
+        "logical_cores": 8,
+        "python": "3.11.18",
+        "onnxruntime": "1.21.0",
+        "numpy": "2.4.6",
+        "topology": "4 cores / 8 threads (Intel Xeon E3-1270 v6 @ 3.80GHz)"
+      },
+      "node_js": {
+        "runtime": "Node.js v20.19.5",
+        "platform": "linux x64",
+        "cpu_model": "Intel(R) Xeon(R) CPU E3-1270 v6 @ 3.80GHz",
+        "logical_cores": 8,
+        "winkdom_js": {
+          "artifact": "winkdom_45kb.json",
+          "size_bytes": 35020,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "4 real HTML snippets (article/cookie/nav/docs), mean 196 chars",
+          "sample_predictions": [
+            "main_content",
+            "noise",
+            "noise",
+            "main_content"
+          ],
+          "runs": 2000,
+          "mean_ms": 0.0221,
+          "p50_ms": 0.0186,
+          "p95_ms": 0.0365,
+          "p99_ms": 0.0856,
+          "throughput_ops_s": 45347
+        },
+        "winksense_v4_js": {
+          "artifact": "winksense_v4_240kb.json",
+          "version": "v4-mega-distilled-30b-deberta-ettin",
+          "size_bytes": 226021,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "200 real holdout sentences (mean 18.6 words / 107 chars), 5 passes",
+          "holdout_200_macro_f1": 0.841,
+          "rep31": "30/31",
+          "runs": 1000,
+          "mean_ms": 0.0479,
+          "p50_ms": 0.0428,
+          "p95_ms": 0.0684,
+          "p99_ms": 0.1746,
+          "throughput_ops_s": 20862.4
+        }
+      },
+      "python_and_onnx": {
+        "winkdom_py": {
+          "artifact": "winkdom_45kb.json",
+          "size_bytes": 35020,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "4 real HTML snippets (article/cookie/nav/docs)",
+          "runs": 1000,
+          "mean_ms": 0.0672,
+          "p50_ms": 0.0623,
+          "p95_ms": 0.0891,
+          "p99_ms": 0.1094,
+          "throughput_ops_s": 14881.4
+        },
+        "winksense_v4_py": {
+          "artifact": "winksense_v4_240kb.json",
+          "version": "v4-mega-distilled-30b-deberta-ettin",
+          "size_bytes": 226021,
+          "threads": 1,
+          "batch_size": 1,
+          "input_desc": "200 real holdout sentences (3 passes = 600 runs)",
+          "holdout_200_macro_f1": 0.841,
+          "holdout_200_accuracy": 0.84,
+          "rep31": "30/31",
+          "runs": 600,
+          "mean_ms": 0.1627,
+          "p50_ms": 0.1609,
+          "p95_ms": 0.2018,
+          "p99_ms": 0.2217,
+          "throughput_ops_s": 6145.7
+        },
+        "ettin_17m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_17m_v8_int4.onnx",
+            "size_bytes": 10969909,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9471,
+            "holdout_200_accuracy": 0.945,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 4.3773,
+              "p50_ms": 4.2765,
+              "p95_ms": 6.0874,
+              "p99_ms": 6.7401,
+              "throughput_ops_s": 228.5
+            }
+          },
+          "4t": {
+            "artifact": "ettin_17m_v8_int4.onnx",
+            "size_bytes": 10969909,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9471,
+            "holdout_200_accuracy": 0.945,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 2.3758,
+              "p50_ms": 2.2157,
+              "p95_ms": 3.3312,
+              "p99_ms": 3.5895,
+              "throughput_ops_s": 420.9
+            }
+          }
+        },
+        "ettin_32m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_32m_v8_int4.onnx",
+            "size_bytes": 20827014,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.952,
+            "holdout_200_accuracy": 0.95,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 11.6475,
+              "p50_ms": 11.6042,
+              "p95_ms": 15.4013,
+              "p99_ms": 16.4684,
+              "throughput_ops_s": 85.9
+            }
+          },
+          "4t": {
+            "artifact": "ettin_32m_v8_int4.onnx",
+            "size_bytes": 20827014,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.952,
+            "holdout_200_accuracy": 0.95,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 5.1603,
+              "p50_ms": 4.6961,
+              "p95_ms": 7.3653,
+              "p99_ms": 11.9699,
+              "throughput_ops_s": 193.8
+            }
+          }
+        },
+        "ettin_68m_v8_int4": {
+          "1t": {
+            "artifact": "ettin_68m_v8_int4.onnx",
+            "size_bytes": 45314007,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9703,
+            "holdout_200_accuracy": 0.97,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 32.6363,
+              "p50_ms": 31.6885,
+              "p95_ms": 42.835,
+              "p99_ms": 54.2193,
+              "throughput_ops_s": 30.6
+            }
+          },
+          "4t": {
+            "artifact": "ettin_68m_v8_int4.onnx",
+            "size_bytes": 45314007,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "seq_len_stats": {
+              "min": 21,
+              "p50": 27,
+              "mean": 27.7,
+              "max": 42
+            },
+            "holdout_200_macro_f1": 0.9703,
+            "holdout_200_accuracy": 0.97,
+            "rep31": "31/31",
+            "onnx_only": {
+              "runs": 200,
+              "mean_ms": 12.2539,
+              "p50_ms": 12.0992,
+              "p95_ms": 15.0954,
+              "p99_ms": 17.2475,
+              "throughput_ops_s": 81.6
+            }
+          }
+        },
+        "head_b_v5_winkintent_int8": {
+          "1t": {
+            "artifact": "winkintent_v5_small_int8.onnx",
+            "size_bytes": 118377938,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "embedding_dim": 384,
+            "sample_l2_norm": 1.0,
+            "real_5locale_seq_len_stats": {
+              "min": 10,
+              "p50": 13,
+              "mean": 13.4,
+              "max": 18
+            },
+            "real_5locale_onnx_only": {
+              "runs": 100,
+              "mean_ms": 6.084,
+              "p50_ms": 6.0094,
+              "p95_ms": 7.5613,
+              "p99_ms": 7.6426,
+              "throughput_ops_s": 164.4
+            },
+            "fixed_seq_onnx_only": {
+              "seq_24": {
+                "runs": 100,
+                "mean_ms": 9.4863,
+                "p50_ms": 9.4949,
+                "p95_ms": 9.7136,
+                "p99_ms": 9.9061,
+                "throughput_ops_s": 105.4
+              },
+              "seq_32": {
+                "runs": 100,
+                "mean_ms": 12.2452,
+                "p50_ms": 12.1685,
+                "p95_ms": 12.703,
+                "p99_ms": 13.8251,
+                "throughput_ops_s": 81.7
+              }
+            }
+          },
+          "4t": {
+            "artifact": "winkintent_v5_small_int8.onnx",
+            "size_bytes": 118377938,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "embedding_dim": 384,
+            "sample_l2_norm": 1.0,
+            "real_5locale_seq_len_stats": {
+              "min": 10,
+              "p50": 13,
+              "mean": 13.4,
+              "max": 18
+            },
+            "real_5locale_onnx_only": {
+              "runs": 100,
+              "mean_ms": 3.2866,
+              "p50_ms": 3.1185,
+              "p95_ms": 4.3553,
+              "p99_ms": 5.2486,
+              "throughput_ops_s": 304.3
+            },
+            "fixed_seq_onnx_only": {
+              "seq_24": {
+                "runs": 100,
+                "mean_ms": 4.6306,
+                "p50_ms": 4.3678,
+                "p95_ms": 6.0737,
+                "p99_ms": 11.6599,
+                "throughput_ops_s": 216.0
+              },
+              "seq_32": {
+                "runs": 100,
+                "mean_ms": 6.1299,
+                "p50_ms": 5.5587,
+                "p95_ms": 9.3352,
+                "p99_ms": 10.6267,
+                "throughput_ops_s": 163.1
+              }
+            }
+          }
+        },
+        "head_d_v3_winkpronounce": {
+          "1t": {
+            "artifact": "head_d_pronunciation_v3.onnx",
+            "size_bytes": 523661,
+            "provider": "CPUExecutionProvider",
+            "threads": 1,
+            "batch_size": 1,
+            "input_shape": [
+              1,
+              96
+            ],
+            "output_shape": [
+              1,
+              5
+            ],
+            "note": "Neural 5-score head only (96 ZIPA acoustic features -> accuracy/fluency/prosody/completeness/total). Acoustic encoder latency (ZIPA-small INT8) is reported separately.",
+            "runs": 1000,
+            "mean_ms": 0.0349,
+            "p50_ms": 0.0333,
+            "p95_ms": 0.0468,
+            "p99_ms": 0.066,
+            "throughput_ops_s": 28671.5
+          },
+          "4t": {
+            "artifact": "head_d_pronunciation_v3.onnx",
+            "size_bytes": 523661,
+            "provider": "CPUExecutionProvider",
+            "threads": 4,
+            "batch_size": 1,
+            "input_shape": [
+              1,
+              96
+            ],
+            "output_shape": [
+              1,
+              5
+            ],
+            "note": "Neural 5-score head only (96 ZIPA acoustic features -> accuracy/fluency/prosody/completeness/total). Acoustic encoder latency (ZIPA-small INT8) is reported separately.",
+            "runs": 1000,
+            "mean_ms": 0.0397,
+            "p50_ms": 0.0426,
+            "p95_ms": 0.0565,
+            "p99_ms": 0.072,
+            "throughput_ops_s": 25186.3
+          }
+        }
+      }
+    },
+    "cloud_server_48vcpu_x86_64_reference": {
+      "source_report": "48-vCPU x86_64 evaluation host (CPUExecutionProvider, batch=1, demo/holdout_200.jsonl)",
+      "ettin_17m_v8_int4": {
+        "1t_p50_ms": 1.64,
+        "4t_p50_ms": 1.42,
+        "4t_p95_ms": 1.64
+      },
+      "ettin_32m_v8_int4": {
+        "1t_p50_ms": 3.99,
+        "4t_p50_ms": 2.66,
+        "4t_p95_ms": 3.09
+      },
+      "ettin_68m_v8_int4": {
+        "1t_p50_ms": 11.86,
+        "4t_p50_ms": 6.67,
+        "4t_p95_ms": 7.65
+      }
+    }
+  }
+}
